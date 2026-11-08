@@ -11,15 +11,17 @@ import type { BlogPost } from '@/lib/blogs';
 import MermaidDiagram, { extractText } from './MermaidDiagram';
 import TableOfContents, { buildToc } from './TableOfContents';
 import YouTubeShort from './YouTubeShort';
+import { INTERACTIVE_COMPONENTS } from './interactive';
 
 // ```mermaid fences arrive here as a <pre><code class="language-mermaid"> pair. They are
 // intercepted at the <pre> level so the diagram replaces the block entirely rather than
 // rendering an SVG inside a <pre>, which would inherit monospace and code-block styling.
-function isMermaidFence(children: React.ReactNode): boolean {
+function fenceLanguage(children: React.ReactNode): string | null {
   const child = Array.isArray(children) ? children[0] : children;
-  if (!child || typeof child !== 'object' || !('props' in child)) return false;
+  if (!child || typeof child !== 'object' || !('props' in child)) return null;
   const className = (child as { props?: { className?: string } }).props?.className ?? '';
-  return className.split(/\s+/).includes('language-mermaid');
+  const match = className.split(/\s+/).find((c) => c.startsWith('language-'));
+  return match ? match.slice('language-'.length) : null;
 }
 
 interface BlogPostContentProps {
@@ -95,12 +97,16 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeSlug, rehypeHighlight]}
             components={{
-              pre: ({ children, ...props }) =>
-                isMermaidFence(children) ? (
-                  <MermaidDiagram chart={extractText(children).trim()} />
-                ) : (
-                  <pre {...props}>{children}</pre>
-                ),
+              pre: ({ children, ...props }) => {
+                const lang = fenceLanguage(children);
+                if (lang === 'mermaid') return <MermaidDiagram chart={extractText(children).trim()} />;
+                // ```interactive fences name a React component from the registry.
+                if (lang === 'interactive') {
+                  const Component = INTERACTIVE_COMPONENTS[extractText(children).trim()];
+                  return Component ? <Component /> : null;
+                }
+                return <pre {...props}>{children}</pre>;
+              },
               // Wrapped so wide tables scroll horizontally on narrow screens instead
               // of pushing the whole page sideways.
               table: ({ children, ...props }) => (
