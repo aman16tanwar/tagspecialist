@@ -15,7 +15,7 @@ export default function YouTubeShort({ id, title }: YouTubeShortProps) {
 
   return (
     <figure className="not-prose mb-10 flex flex-col sm:flex-row sm:items-center gap-5 rounded-xl border border-gray-200 bg-gray-50 p-4">
-      <div className="relative w-full max-w-[220px] mx-auto sm:mx-0 aspect-[9/16] overflow-hidden rounded-lg bg-navy-900 flex-shrink-0">
+      <div className="relative w-full max-w-[340px] sm:w-[300px] lg:w-[340px] mx-auto sm:mx-0 aspect-[9/16] overflow-hidden rounded-lg bg-navy-900 flex-shrink-0">
         {playing ? (
           <iframe
             className="absolute inset-0 h-full w-full"
@@ -33,8 +33,14 @@ export default function YouTubeShort({ id, title }: YouTubeShortProps) {
           >
             {/* Plain <img>: the site is a static export, so next/image optimisation isn't available. */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
+            {/* oar2.jpg is the Short's own 1080x1920 vertical thumbnail. hqdefault.jpg is a 480x360
+                letterboxed frame (blurry when cropped to 9:16), kept only as a fallback. */}
             <img
-              src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+              src={`https://i.ytimg.com/vi/${id}/oar2.jpg`}
+              onError={(e) => {
+                const img = e.currentTarget;
+                if (!img.src.endsWith('/hqdefault.jpg')) img.src = `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+              }}
               alt=""
               loading="lazy"
               className="h-full w-full object-cover"
