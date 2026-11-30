@@ -227,7 +227,7 @@ const Navbar = () => {
                 </div>
 
                 <div className="text-center space-y-2 pb-4">
-                  <a href="mailto:hello@tagspecialist.ca" className="block text-[10px] font-black text-gray-400 uppercase tracking-widest">hello@tagspecialist.ca</a>
+                  <a href="mailto:hello@tagspecialist.io" className="block text-[10px] font-black text-gray-400 uppercase tracking-widest">hello@tagspecialist.io</a>
                   <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">📍 Vancouver, BC, Canada</p>
                 </div>
               </div>

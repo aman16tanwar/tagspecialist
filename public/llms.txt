@@ -46,7 +46,7 @@
 ## Contact
 
 - Website: https://tagspecialist.ca
-- Email: developer@tagspecialist.ca
+- Email: developer@tagspecialist.io
 - Location: Vancouver, BC, Canada
 - Book a Paid Debug Session ($150, 1 hour): https://tagspecialist.ca/book-audit
 

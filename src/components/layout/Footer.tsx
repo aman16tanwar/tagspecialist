@@ -93,13 +93,13 @@ const Footer = () => {
             <h4 className="text-sm font-black text-navy-900 mb-8 uppercase tracking-[0.2em] underline decoration-blue-600 decoration-2 underline-offset-8">Get in Touch</h4>
             <ul className="space-y-6 mb-10">
               <li>
-                <a href="mailto:developer@tagspecialist.ca" className="flex items-start gap-4 group">
+                <a href="mailto:developer@tagspecialist.io" className="flex items-start gap-4 group">
                   <div className="w-10 h-10 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
                     <HiMail size={20} />
                   </div>
                   <div>
                     <span className="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Email Us</span>
-                    <span className="text-navy-900 font-bold text-sm">developer@tagspecialist.ca</span>
+                    <span className="text-navy-900 font-bold text-sm">developer@tagspecialist.io</span>
                   </div>
                 </a>
               </li>

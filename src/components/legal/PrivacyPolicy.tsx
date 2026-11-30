@@ -176,7 +176,7 @@ const PrivacyPolicy = () => {
                   For any questions or concerns about this Privacy Policy or our data practices, please contact:
                 </p>
                 <div className="space-y-2 text-gray-700">
-                  <p><strong className="text-navy-900">Email:</strong> developer@tagspecialist.ca</p>
+                  <p><strong className="text-navy-900">Email:</strong> developer@tagspecialist.io</p>
                   <p><strong className="text-navy-900">Phone:</strong> +1 (236) 668-8922</p>
                   <p><strong className="text-navy-900">Address:</strong> Vancouver, BC, Canada</p>
                 </div>

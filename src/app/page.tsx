@@ -79,7 +79,7 @@ const structuredData = {
       "sameAs": ["https://github.com/tagspecialist"],
       "contactPoint": {
         "@type": "ContactPoint",
-        "email": "developer@tagspecialist.ca",
+        "email": "developer@tagspecialist.io",
         "contactType": "sales",
         "availableLanguage": "English"
       }

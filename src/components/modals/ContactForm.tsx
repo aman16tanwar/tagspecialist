@@ -80,7 +80,7 @@ const ContactForm = () => {
     } catch (error) {
       console.error('Error:', error);
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      alert(`Submission failed: ${errorMessage}\n\nPlease email us directly at developer@tagspecialist.ca`);
+      alert(`Submission failed: ${errorMessage}\n\nPlease email us directly at developer@tagspecialist.io`);
     } finally {
       setIsSubmitting(false);
     }

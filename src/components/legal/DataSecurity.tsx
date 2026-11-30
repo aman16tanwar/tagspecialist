@@ -103,7 +103,7 @@ const DataSecurity = () => {
 
             <div className="border-t border-gray-200 pt-8 mt-8">
                 <p className="text-gray-600 text-sm">
-                    For security audits or vendor questionnaires, please contact <a href="mailto:developer@tagspecialist.ca" className="text-blue-600 hover:underline">developer@tagspecialist.ca</a>.
+                    For security audits or vendor questionnaires, please contact <a href="mailto:developer@tagspecialist.io" className="text-blue-600 hover:underline">developer@tagspecialist.io</a>.
                 </p>
             </div>
 
