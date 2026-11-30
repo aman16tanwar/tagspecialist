@@ -104,7 +104,7 @@ const ShopifyBigQueryLanding = () => {
                         </div>
 
                         <p className="text-sm text-gray-400">
-                            1-hour debug session - $150 USD - Full refund if I can&apos;t help in the first 10 minutes
+                            1-hour debug session - $150 USD - Credited toward your project if you go ahead
                         </p>
                     </motion.div>
                 </div>
@@ -298,7 +298,7 @@ const ShopifyBigQueryLanding = () => {
                             },
                             {
                                 q: 'How do I get started?',
-                                a: 'Book a 1-hour Tracking Debug Session ($150 USD). We screen-share through your Shopify and BigQuery setup, and you leave with it working or with a clear plan for what\'s left. Larger projects are scoped after that session. If I can\'t help in the first 10 minutes, full refund.'
+                                a: 'Book a 1-hour Tracking Debug Session ($150 USD). We screen-share through your Shopify and BigQuery setup, and you leave with it working or with a clear plan for what\'s left. Larger projects are scoped after that session. The $150 is credited toward your project if you go ahead.'
                             },
                             {
                                 q: 'Do I need a Google Cloud account?',
@@ -361,7 +361,7 @@ const ShopifyBigQueryLanding = () => {
                     </Link>
 
                     <p className="text-sm text-gray-400 mt-4">
-                        1-hour debug session - $150 USD - Full refund if I can&apos;t help in the first 10 minutes
+                        1-hour debug session - $150 USD - Credited toward your project if you go ahead
                     </p>
                 </div>
             </section>

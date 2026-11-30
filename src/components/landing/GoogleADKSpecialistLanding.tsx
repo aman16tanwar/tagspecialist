@@ -540,7 +540,7 @@ export default function GoogleADKSpecialistLanding() {
             <p className="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
               Book a 1-hour paid session ($150 USD). We screen-share through your use case, and I&apos;ll tell you honestly
               if ADK is the right tool — or if a simpler approach would do the job. Larger projects are scoped after that
-              session. If I can&apos;t help in the first 10 minutes, full refund.
+              session. The $150 is credited toward your project if you go ahead.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

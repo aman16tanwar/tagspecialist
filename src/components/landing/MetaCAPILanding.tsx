@@ -709,8 +709,8 @@ export default function MetaCAPILanding() {
                   desc: 'If you need a full CAPI build, I scope it after the session.',
                 },
                 {
-                  title: '10-Minute Guarantee',
-                  desc: 'If I can\'t help in the first 10 minutes, full refund.',
+                  title: 'Credited to Your Project',
+                  desc: 'Go ahead with a project and the $150 comes off your setup fee.',
                 },
               ].map((item) => (
                 <div
@@ -729,7 +729,7 @@ export default function MetaCAPILanding() {
             </div>
 
             <p className="text-center text-gray-500 text-sm mt-8">
-              1-hour screen-share · $150 USD · Full refund if I can&apos;t help in the first 10 minutes
+              1-hour screen-share · $150 USD · Credited toward your project if you go ahead
             </p>
           </motion.div>
         </div>

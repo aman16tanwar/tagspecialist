@@ -128,7 +128,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
               <p className="text-[10px] font-black text-blue-400 uppercase tracking-[0.2em] mb-2">For Hands-On Implementers</p>
               <h3 className="text-lg font-bold mb-1">Stuck on this? Get it fixed live on a call.</h3>
               <p className="text-sm text-blue-100/80">
-                1-hour screen-share debug session with me: bring your broken GTM, sGTM, or GA4 setup and leave with it working. $150 USD. If I can&apos;t help in the first 10 minutes, full refund.
+                1-hour screen-share debug session with me: bring your broken GTM, sGTM, or GA4 setup and leave with it working. $150 USD. Credited toward your project if you go ahead.
               </p>
             </div>
             <a

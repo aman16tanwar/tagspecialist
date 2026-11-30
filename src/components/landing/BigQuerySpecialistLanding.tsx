@@ -538,7 +538,7 @@ export default function BigQuerySpecialistLanding() {
             <p className="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
               Book a 1-hour Tracking Debug Session ($150 USD). Bring your broken GA4 → BigQuery setup, we debug it live,
               and you leave with it working or with a clear plan for what&apos;s left. Larger warehouse projects are scoped
-              after that session. If I can&apos;t help in the first 10 minutes, full refund.
+              after that session. The $150 is credited toward your project if you go ahead.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link

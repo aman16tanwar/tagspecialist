@@ -592,7 +592,7 @@ export default function ManagedTrackingLanding() {
             Book a Paid Session
           </Link>
           <p className="mt-6 text-blue-300 text-sm">
-            1-hour Tracking Debug Session — $150 USD. If I can&apos;t help in the first 10 minutes, full refund.
+            1-hour Tracking Debug Session — $150 USD. Credited toward your project if you go ahead.
           </p>
         </div>
       </section>

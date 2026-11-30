@@ -28,7 +28,7 @@ const trackingBenefits = [
   },
   {
     title: '$150 USD, Paid at Booking',
-    description: "If I can't help in the first 10 minutes, full refund."
+    description: "Credited toward your project if you go ahead."
   }
 ];
 
@@ -47,7 +47,7 @@ const dataEngineeringBenefits = [
   },
   {
     title: '$150 USD, Paid at Booking',
-    description: "If I can't help in the first 10 minutes, full refund."
+    description: "Credited toward your project if you go ahead."
   }
 ];
 
@@ -328,7 +328,7 @@ function BookAuditContent() {
                     config={{ layout: 'month_view', useSlotsViewOnSmallScreen: 'true' }}
                   />
                   <p className="text-xs text-gray-400 text-center mt-4">
-                    $150 USD, paid when you book. If I can&apos;t help in the first 10 minutes, full refund.
+                    $150 USD, paid when you book. Credited toward your project if you go ahead.
                   </p>
                 </div>
               )}

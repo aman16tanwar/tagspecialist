@@ -188,7 +188,7 @@ const RetainerServices: React.FC = () => {
                                 <HiCheckCircle className="text-blue-400 text-lg" /> 1-Hour Debug Session · $150
                             </div>
                             <div className="flex items-center justify-center gap-2">
-                                <HiCheckCircle className="text-blue-400 text-lg" /> Full refund if I can&apos;t help in 10 min
+                                <HiCheckCircle className="text-blue-400 text-lg" /> Credited toward your project
                             </div>
                             <div className="flex items-center justify-center gap-2">
                                 <HiCheckCircle className="text-blue-400 text-lg" /> Direct Expert Access

@@ -238,7 +238,7 @@ const PricingSection: React.FC = () => {
                   </li>
                 </ul>
 
-                <p className="text-blue-300 text-[10px] font-black uppercase tracking-widest mb-8">$150 USD. If I can&apos;t help in the first 10 minutes, full refund.</p>
+                <p className="text-blue-300 text-[10px] font-black uppercase tracking-widest mb-8">$150 USD. Credited toward your project if you go ahead.</p>
 
                 <Link
                   href="/book-audit"
