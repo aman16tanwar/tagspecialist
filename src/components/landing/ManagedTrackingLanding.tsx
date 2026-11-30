@@ -50,57 +50,50 @@ export default function ManagedTrackingLanding() {
   const pricingTiers: PricingTier[] = [
     {
       name: 'Starter',
-      price: '$150',
-      setupFee: '$500',
-      description: '1 domain, up to 100K pageviews/mo',
-      bestFor: 'Small businesses, single brand DTC',
+      price: '$300',
+      setupFee: 'from $1,000',
+      description: '1 site, GA4 plus Meta and Google Ads',
+      bestFor: 'Single-brand stores and lead-gen sites',
       features: [
-        '1 domain included',
-        'Up to 100K pageviews/month',
-        'Server-side GTM container',
-        'Google Ads Enhanced Conversions',
-        'Meta Conversion API (CAPI)',
-        'Custom domain (first-party cookies)',
-        'Ad blocker bypass (Custom Loader)',
-        'Monthly performance report',
-        'Email support',
+        '1 site',
+        'Server-side GTM on your own first-party subdomain',
+        'GA4, Meta CAPI and Google Ads Enhanced Conversions',
+        'Automated monitoring and alerts',
+        'Monthly health report',
+        '1 hour/month of changes included',
+        'Email support, next-business-day response',
       ],
     },
     {
       name: 'Growth',
-      price: '$250',
-      setupFee: '$750',
-      description: 'Up to 3 domains, 500K pageviews/mo',
-      bestFor: 'Agencies, multi-brand businesses',
+      price: '$550',
+      setupFee: 'from $1,500',
+      description: 'Up to 3 sites, three ad platforms',
+      bestFor: 'Brands advertising on several platforms',
       features: [
-        'Up to 3 domains',
-        'Up to 500K pageviews/month',
+        'Up to 3 sites',
+        'Meta CAPI, Google Ads and one more platform',
+        'Consent Mode v2',
         'Everything in Starter, plus:',
-        'TikTok Events API',
-        'Pinterest Conversion API',
+        'Weekly tracking checks',
         'Cross-domain tracking',
-        'Bi-weekly performance reports',
-        'Priority support',
-        'Slack channel access',
+        '2 hours/month of changes included',
       ],
       popular: true,
     },
     {
-      name: 'Scale',
-      price: '$350',
-      setupFee: '$1,000',
-      description: 'Up to 5 domains, 1M pageviews/mo',
-      bestFor: 'Enterprise, booking engines, marketplaces',
+      name: 'Multi-property',
+      price: 'from $950',
+      setupFee: 'from $2,500',
+      description: 'Hotel groups, booking engines, Floodlight',
+      bestFor: 'Multi-site groups and booking engines',
       features: [
-        'Up to 5 domains',
-        'Up to 1M pageviews/month',
+        '4+ sites or booking engines',
+        'Floodlight (CM360) and any ad platform',
         'Everything in Growth, plus:',
-        'Dedicated server resources',
-        'Custom event tracking',
-        'Data enrichment pipelines',
-        'Weekly performance calls',
-        'Dedicated account manager',
-        '24/7 emergency support',
+        'Booking engine cross-domain tracking',
+        'Monthly review call',
+        '4 hours/month of changes included',
       ],
     },
   ];
@@ -132,7 +125,7 @@ export default function ManagedTrackingLanding() {
     },
     {
       q: 'Can I cancel anytime?',
-      a: 'There is a 6-month minimum commitment (12 months for Scale tier). After that, you can cancel with 30 days notice.',
+      a: 'All plans are billed monthly in advance with a 3-month minimum. After that, you can cancel with 30 days\' notice.',
     },
     {
       q: 'What if I don\'t see improvements?',
@@ -145,7 +138,7 @@ export default function ManagedTrackingLanding() {
   const recoveredValue = missedConversions * 50;
   const cpaSavings = Math.round(adSpend * 0.15);
   const totalBenefit = recoveredValue + cpaSavings;
-  const roi = Math.round(totalBenefit / 250);
+  const roi = Math.round(totalBenefit / 550);
 
   return (
     <div className="min-h-screen bg-white">
@@ -171,10 +164,10 @@ export default function ManagedTrackingLanding() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href="/book-audit"
+                  href="/quote"
                   className="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-orange-500/25 text-lg inline-block"
                 >
-                  Get Started - From $150/mo
+                  Get Your Quote - From $300/mo
                 </Link>
                 <a
                   href="#calculator"
@@ -385,8 +378,11 @@ export default function ManagedTrackingLanding() {
               Simple, Transparent Pricing
             </h2>
             <p className="text-xl text-gray-600">
-              6-month minimum.
+              USD, billed monthly in advance. 3-month minimum. Add BigQuery reporting to any plan for +$200/month.
             </p>
+            <Link href="/quote" className="inline-block mt-4 text-blue-600 font-semibold hover:underline">
+              Not sure which plan? Get a price range for your setup in 2 minutes →
+            </Link>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
@@ -421,7 +417,7 @@ export default function ManagedTrackingLanding() {
                     ))}
                   </ul>
                   <Link
-                    href="/book-audit"
+                    href="/quote"
                     className={`block w-full py-4 rounded-xl font-bold transition-all text-center ${
                       tier.popular
                         ? 'bg-orange-500 text-white hover:bg-orange-600 shadow-lg hover:shadow-orange-500/25'
@@ -442,13 +438,11 @@ export default function ManagedTrackingLanding() {
               <span className="text-blue-800 font-semibold">30-Day Performance Guarantee</span>
             </div>
             <p className="text-gray-500 text-sm">
-              Need more? Overage: $50 per additional 500K pageviews. <br />
-              <Link
-                href="/book-audit"
-                className="text-blue-600 font-semibold hover:underline"
-              >
-                Contact me for Enterprise pricing
-              </Link> (6+ domains or 1M+ pageviews).
+              Agencies managing several client sites:{' '}
+              <Link href="/agency-partners" className="text-blue-600 font-semibold hover:underline">
+                ask about partner pricing
+              </Link>
+              .
             </p>
           </div>
         </div>
@@ -533,7 +527,7 @@ export default function ManagedTrackingLanding() {
                 </ul>
                 <div className="mt-6 pt-6 border-t border-blue-200">
                   <p className="text-sm text-gray-600 mb-4">
-                    Then add managed hosting from <span className="font-semibold text-blue-600">$150/month</span> to keep it running.
+                    Then add managed hosting from <span className="font-semibold text-blue-600">$300/month</span> to keep it running.
                   </p>
                   <Link
                     href="/services"

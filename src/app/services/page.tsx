@@ -10,7 +10,7 @@ import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Server-Side Tracking & Data Engineering Services',
-  description: 'Expert server-side tagging, GA4 implementation, BigQuery data warehousing, and AI analytics services. From $150/month managed tracking to full enterprise data infrastructure.',
+  description: 'Expert server-side tagging, GA4 implementation, BigQuery data warehousing, and AI analytics services. From $300/month managed tracking to full enterprise data infrastructure.',
   keywords: 'server-side tracking services, GA4 implementation, BigQuery data warehouse, GTM specialist services, conversion tracking, Meta CAPI, data engineering services',
   alternates: {
     canonical: '/services',
@@ -66,7 +66,7 @@ export default function ServicesPage() {
             name: 'How much do your data engineering services cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The Enterprise Data & AI Warehouse is custom-quoted after an audit and includes GA4 to BigQuery pipelines, CRM & Shopify ETL, custom attribution models, and AI analytics. Managed tracking plans start at $150/month for ongoing server-side tracking.',
+              text: 'The Enterprise Data & AI Warehouse is custom-quoted after an audit and includes GA4 to BigQuery pipelines, CRM & Shopify ETL, custom attribution models, and AI analytics. Managed tracking plans start at $300/month for ongoing server-side tracking.',
             },
           },
           {

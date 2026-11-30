@@ -119,8 +119,8 @@ export default function MetaCAPILanding() {
       a: 'Ad platforms: Meta Conversion API (Facebook + Instagram), Google Ads Enhanced Conversions, GA4 server-side, TikTok Events API, Pinterest Conversion API, Snapchat CAPI, and LinkedIn Conversions API. E-commerce platforms: Shopify, Shopify Plus, WooCommerce, Magento, BigCommerce, and custom-built sites.',
     },
     {
-      q: 'Is the $150/month managed hosting required, or can I just pay the $1,500 setup?',
-      a: 'Managed hosting is required — they\'re sold as one bundled package, not separate optional tiers. The $1,500 covers building your Meta CAPI and Google Ads Enhanced Conversions setup; the $150/mo covers what keeps it running: cloud infrastructure on Google Cloud Run, 24/7 uptime monitoring, automatic scaling for traffic spikes, alert routing, monthly performance reviews, and unlimited tracking-issue support. Without managed hosting, the infrastructure has nowhere to live and no one watching it.',
+      q: 'Is the $300/month managed hosting required, or can I just pay the $1,500 setup?',
+      a: 'Managed hosting is required — they\'re sold as one bundled package, not separate optional tiers. The $1,500 covers building your Meta CAPI and Google Ads Enhanced Conversions setup; the $300/mo covers what keeps it running: cloud infrastructure on Google Cloud Run, 24/7 uptime monitoring, automatic scaling for traffic spikes, alert routing, monthly performance reviews, and unlimited tracking-issue support. Without managed hosting, the infrastructure has nowhere to live and no one watching it.',
     },
     {
       q: 'Why $1,500 — what is the catch?',
@@ -128,7 +128,7 @@ export default function MetaCAPILanding() {
     },
     {
       q: 'What if I want to cancel or move to my own setup later?',
-      a: 'Your plan includes a 6-month service term. After that, cancel anytime or migrate to your own Google Cloud account ($500 migration service to move everything over). If something goes wrong in the first 30 days of going live, I offer a full money-back guarantee. For early exits before the 6-month term, you can either pay out remaining months or use the migration service — whichever is lower.',
+      a: 'Your plan has a 3-month minimum, billed monthly in advance. After that, cancel with 30 days’ notice or migrate to your own Google Cloud account ($500 migration service to move everything over). If something goes wrong in the first 30 days of going live, I offer a full money-back guarantee. For early exits before the 3-month minimum, you can either pay out remaining months or use the migration service — whichever is lower.',
     },
   ];
 
@@ -157,7 +157,7 @@ export default function MetaCAPILanding() {
             </h1>
             <p className="text-gray-300 text-lg lg:text-xl max-w-3xl mx-auto mb-4 leading-relaxed">
               Done-for-you Meta Conversion API + Google Ads Enhanced Conversions setup.{' '}
-              <strong className="text-white">$1,500 setup + $150/mo managed hosting.</strong> Delivered in
+              <strong className="text-white">$1,500 setup + $300/mo managed hosting.</strong> Delivered in
               1 week, no Google Cloud account needed.
             </p>
             <p className="text-gray-400 text-base max-w-2xl mx-auto mb-8">
@@ -486,7 +486,7 @@ export default function MetaCAPILanding() {
                 <span className="text-gray-500 ml-2">one-time setup</span>
               </div>
               <div className="mb-6 pb-6 border-b border-gray-200">
-                <span className="text-2xl font-bold text-navy-900">+ $150</span>
+                <span className="text-2xl font-bold text-navy-900">+ $300</span>
                 <span className="text-gray-500 ml-2">/mo managed hosting</span>
               </div>
               <p className="text-gray-600 text-sm mb-6 leading-relaxed">
@@ -510,7 +510,7 @@ export default function MetaCAPILanding() {
                   <HiCheck className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /> Full documentation handover
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-700">
-                  <HiCheck className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /> 6-month minimum service term
+                  <HiCheck className="w-4 h-4 text-green-500 flex-shrink-0 mt-0.5" /> 3-month minimum, billed monthly in advance
                 </li>
               </ul>
               <Link
@@ -552,7 +552,7 @@ export default function MetaCAPILanding() {
                   <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> Save $80/mo vs. two single-site plans
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-300">
-                  <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> 6-month minimum service term
+                  <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> 3-month minimum, billed monthly in advance
                 </li>
               </ul>
               <Link
@@ -783,7 +783,7 @@ export default function MetaCAPILanding() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1 min-w-0">
             <p className="font-bold text-sm text-navy-900 truncate">Recover Lost Conversions</p>
-            <p className="text-xs text-gray-500 truncate">$1,500 + $150/mo · 1-week delivery</p>
+            <p className="text-xs text-gray-500 truncate">$1,500 + $300/mo · 1-week delivery</p>
           </div>
           <Link
             href="/book-audit?service=conversion-api"

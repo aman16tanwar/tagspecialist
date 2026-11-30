@@ -73,7 +73,7 @@ export default function SSTSpecialistLanding() {
       icon: HiShieldCheck,
       title: 'Managed Server-Side Tracking',
       description:
-        'Ongoing monitoring, maintenance, and optimization of your server-side tracking infrastructure. Starting at $150/mo — I handle everything so you can focus on growth.',
+        'Ongoing monitoring, maintenance, and optimization of your server-side tracking infrastructure. Starting at $300/mo — I handle everything so you can focus on growth.',
       deliverables: [
         'Infrastructure monitoring & uptime',
         'Tag & event maintenance',
@@ -155,7 +155,7 @@ export default function SSTSpecialistLanding() {
     },
     {
       q: 'How much does server-side tagging implementation cost?',
-      a: 'Server-side tagging implementation typically ranges from $4,000 to $15,000 depending on scope. A basic server-side GTM setup with one or two conversion APIs starts around $4,000-$8,000. A full implementation with multiple CAPI integrations (Meta, Google Ads, TikTok, Pinterest), custom domain, first-party cookies, and parallel tracking validation runs $8,000-$15,000. Ongoing managed server-side tracking starts at $150/month. Cloud hosting on Google Cloud Run typically costs $30-$100/month depending on traffic. Larger projects are scoped after a 1-hour paid debug session ($150).',
+      a: 'Server-side tagging implementation typically ranges from $4,000 to $15,000 depending on scope. A basic server-side GTM setup with one or two conversion APIs starts around $4,000-$8,000. A full implementation with multiple CAPI integrations (Meta, Google Ads, TikTok, Pinterest), custom domain, first-party cookies, and parallel tracking validation runs $8,000-$15,000. Ongoing managed server-side tracking starts at $300/month. Cloud hosting on Google Cloud Run typically costs $30-$100/month depending on traffic. Larger projects are scoped after a 1-hour paid debug session ($150).',
     },
     {
       q: 'How much more data will server-side tagging capture?',
@@ -249,7 +249,7 @@ export default function SSTSpecialistLanding() {
               first-party cookies, and bypassing ad blockers. As of 2026, server-side tracking typically recovers
               <strong> 30-40% of conversion data</strong> lost to ad blockers and browser restrictions like ITP. Implementation
               takes <strong>2-4 weeks</strong> and costs between <strong>$4,000 and $15,000</strong>, with ongoing managed
-              tracking available from <strong>$150/month</strong>.
+              tracking available from <strong>$300/month</strong>.
             </p>
           </div>
         </div>

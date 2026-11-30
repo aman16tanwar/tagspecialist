@@ -146,7 +146,7 @@ export default function GTMSpecialistLanding() {
     },
     {
       q: 'How much does it cost to hire a Google Tag Manager expert?',
-      a: 'It depends on scope. A GTM audit and fix typically costs $1,500-$5,000. Full server-side GTM with conversion APIs typically runs $4,000-$15,000. Ongoing managed tracking plans start at $150/month. I quote transparent, fixed prices — no hourly billing surprises. Book a 1-hour paid debug session ($150) and I scope larger projects after that session.',
+      a: 'It depends on scope. A GTM audit and fix typically costs $1,500-$5,000. Full server-side GTM with conversion APIs typically runs $4,000-$15,000. Ongoing managed tracking plans start at $300/month. I quote transparent, fixed prices — no hourly billing surprises. Book a 1-hour paid debug session ($150) and I scope larger projects after that session.',
     },
     {
       q: 'Do I need a GTM specialist or can I do it myself?',
@@ -237,7 +237,7 @@ export default function GTMSpecialistLanding() {
         <div className="content-container">
           <div className="max-w-4xl mx-auto">
             <p className="text-gray-700 text-base leading-relaxed">
-              <strong>A Google Tag Manager specialist</strong> implements and manages tracking tags, conversion pixels, and analytics scripts across your website using GTM. Services include GTM container audits and fixes, server-side GTM implementation with Meta CAPI and Google Ads Enhanced Conversions, GA4 migration, e-commerce tracking for Shopify and WooCommerce, Consent Mode v2 setup, and cross-domain tracking. How much conversion signal you recover depends on how much your current setup is losing: Google reports Enhanced Conversions recover <strong>5-17% additional conversions</strong>, and Meta reports around <strong>13% lower cost per action</strong> for advertisers running the Conversions API alongside the Pixel. A GTM audit costs <strong>$1,500-$5,000</strong>, full server-side implementation typically runs <strong>$4,000-$15,000</strong>, and managed tracking plans start at <strong>$150/month</strong>.
+              <strong>A Google Tag Manager specialist</strong> implements and manages tracking tags, conversion pixels, and analytics scripts across your website using GTM. Services include GTM container audits and fixes, server-side GTM implementation with Meta CAPI and Google Ads Enhanced Conversions, GA4 migration, e-commerce tracking for Shopify and WooCommerce, Consent Mode v2 setup, and cross-domain tracking. How much conversion signal you recover depends on how much your current setup is losing: Google reports Enhanced Conversions recover <strong>5-17% additional conversions</strong>, and Meta reports around <strong>13% lower cost per action</strong> for advertisers running the Conversions API alongside the Pixel. A GTM audit costs <strong>$1,500-$5,000</strong>, full server-side implementation typically runs <strong>$4,000-$15,000</strong>, and managed tracking plans start at <strong>$300/month</strong>.
             </p>
           </div>
         </div>
@@ -382,7 +382,7 @@ export default function GTMSpecialistLanding() {
                 </tr>
                 <tr className="bg-gray-50">
                   <td className="px-6 py-4 font-semibold text-navy-900">Managed Tracking</td>
-                  <td className="px-6 py-4 text-orange-600 font-bold whitespace-nowrap">From $150/month</td>
+                  <td className="px-6 py-4 text-orange-600 font-bold whitespace-nowrap">From $300/month</td>
                   <td className="px-6 py-4 text-gray-700 whitespace-nowrap">Ongoing</td>
                   <td className="px-6 py-4 text-gray-600">Monitoring, maintenance, monthly fixes</td>
                 </tr>

@@ -58,7 +58,7 @@ export default function SSTSpecialistPage() {
               itemOffered: {
                 '@type': 'Service',
                 name: 'Managed Server-Side Tracking',
-                description: 'Ongoing managed server-side tracking infrastructure with monitoring, maintenance, and optimization starting at $150/month.',
+                description: 'Ongoing managed server-side tracking infrastructure with monitoring, maintenance, and optimization starting at $300/month.',
               },
             },
           ],
@@ -88,7 +88,7 @@ export default function SSTSpecialistPage() {
             name: 'How much does server-side tagging implementation cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Server-side tagging implementation typically ranges from $4,000 to $15,000 depending on complexity. This includes the server container setup, conversion API integrations, custom domain configuration, and testing. Ongoing managed tracking starts at $150/month for infrastructure hosting and monitoring.',
+              text: 'Server-side tagging implementation typically ranges from $4,000 to $15,000 depending on complexity. This includes the server container setup, conversion API integrations, custom domain configuration, and testing. Ongoing managed tracking starts at $300/month for infrastructure hosting and monitoring.',
             },
           },
           {
@@ -124,7 +124,7 @@ export default function SSTSpecialistPage() {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '[data-speakable]'],
         },
-        description: 'A server-side tagging specialist implements GTM server containers, conversion APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), and managed tracking infrastructure. Server-side tagging recovers 30-40% of conversion data lost to ad blockers and browser restrictions. Implementation typically takes 2-4 weeks and costs $4,000-$15,000 with managed tracking from $150/month.',
+        description: 'A server-side tagging specialist implements GTM server containers, conversion APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), and managed tracking infrastructure. Server-side tagging recovers 30-40% of conversion data lost to ad blockers and browser restrictions. Implementation typically takes 2-4 weeks and costs $4,000-$15,000 with managed tracking from $300/month.',
       },
     ],
   };

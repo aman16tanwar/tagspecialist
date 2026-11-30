@@ -68,7 +68,9 @@ const RefundPolicy = () => {
                       Retainer agreements are for reserving our capacity and monitoring your systems.
                   </p>
                   <ul className="list-disc list-inside text-gray-700 space-y-2">
-                      <li><strong>Cancellation:</strong> You may cancel any monthly retainer with <strong>30 days written notice</strong> via email.</li>
+                      <li><strong>Billing:</strong> Managed tracking plans are billed monthly in advance.</li>
+                      <li><strong>Minimum term:</strong> Managed tracking plans have a <strong>3-month minimum</strong>. Cancelling before the minimum ends means the remaining months of the minimum are still due.</li>
+                      <li><strong>Cancellation:</strong> After the minimum term, you may cancel any monthly retainer with <strong>30 days written notice</strong> via email.</li>
                       <li><strong>Unused Hours:</strong> Unused support hours do not roll over to the next month and are not refundable.</li>
                       <li><strong>Proration:</strong> If cancelled mid-month without notice, the full month&apos;s fee applies.</li>
                   </ul>

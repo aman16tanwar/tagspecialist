@@ -213,7 +213,7 @@ export default function BeforeAfterDashboard() {
             <div className="text-center sm:text-left">
               <p className="font-bold text-lg">Want this for your account?</p>
               <p className="text-gray-400 text-sm">
-                $1,500 setup + $150/mo managed hosting — delivered in 1 week.
+                $1,500 setup + $300/mo managed hosting — delivered in 1 week.
               </p>
             </div>
             <Link

@@ -84,7 +84,7 @@ const PricingSection: React.FC = () => {
     },
     {
       q: "How does the engagement work?",
-      a: "Every project starts with a fixed-scope audit, which is fully credited toward implementation if you proceed. Implementation is quoted as a fixed price after the audit — you approve it before any work begins. Managed tracking is billed monthly with no long-term contract.",
+      a: "Every project starts with a fixed-scope audit, which is fully credited toward implementation if you proceed. Implementation is quoted as a fixed price after the audit — you approve it before any work begins. Managed tracking is billed monthly in advance, with a 3-month minimum and 30 days' notice to cancel after that.",
     },
     {
       q: "How is this different from tools like Elevar or Littledata?",

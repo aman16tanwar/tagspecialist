@@ -195,7 +195,7 @@ export default function BlogPostContent({ post }: BlogPostContentProps) {
             ) : post.tags?.some(t => ['Server-Side Tracking', 'GTM Server Container'].includes(t)) ? (
               <Link href="/managed-tracking" className="block p-5 bg-gray-50 rounded-xl border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all group">
                 <p className="font-bold text-navy-900 text-sm group-hover:text-blue-600 transition-colors">Managed Tracking Plans</p>
-                <p className="text-gray-500 text-xs mt-1">From $150/mo — we handle the infrastructure</p>
+                <p className="text-gray-500 text-xs mt-1">From $300/mo — we handle the infrastructure</p>
               </Link>
             ) : (
               <Link href="/case-studies" className="block p-5 bg-gray-50 rounded-xl border border-gray-200 hover:border-blue-400 hover:shadow-md transition-all group">

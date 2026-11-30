@@ -4,15 +4,15 @@ import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Meta CAPI + Google Ads Enhanced Conversions Setup | $1,500 + $150/mo',
-  description: 'Done-for-you Meta Conversion API and Google Ads Enhanced Conversions setup, bundled with managed hosting. Per Meta, CAPI users see 13% lower CPA and 8% more attributed conversions. $1,500 setup + $150/mo managed, delivered in 1 week.',
+  title: 'Meta CAPI + Google Ads Enhanced Conversions Setup | $1,500 + $300/mo',
+  description: 'Done-for-you Meta Conversion API and Google Ads Enhanced Conversions setup, bundled with managed hosting. Per Meta, CAPI users see 13% lower CPA and 8% more attributed conversions. $1,500 setup + $300/mo managed, delivered in 1 week.',
   keywords: 'meta conversion api setup, google ads enhanced conversions setup, conversion api implementation, server-side tracking setup, recover lost conversions, capi setup service, facebook conversion api setup, server side tagging service, fix ad tracking, conversion api expert',
   alternates: {
     canonical: '/recover-conversions',
   },
   openGraph: {
-    title: 'Meta CAPI + Google Ads Enhanced Conversions Setup | $1,500 + $150/mo',
-    description: 'Done-for-you Meta CAPI + Google Ads Enhanced Conversions setup, bundled with managed hosting. $1,500 setup + $150/mo. Delivered in 1 week.',
+    title: 'Meta CAPI + Google Ads Enhanced Conversions Setup | $1,500 + $300/mo',
+    description: 'Done-for-you Meta CAPI + Google Ads Enhanced Conversions setup, bundled with managed hosting. $1,500 setup + $300/mo. Delivered in 1 week.',
     type: 'website',
     url: '/recover-conversions',
   },
@@ -86,10 +86,10 @@ export default function RecoverConversionsPage() {
           },
           {
             '@type': 'Question',
-            name: 'Is the $150/month managed hosting required, or can I just pay the $1,500 setup?',
+            name: 'Is the $300/month managed hosting required, or can I just pay the $1,500 setup?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: "Managed hosting is required — they're sold as one bundled package, not separate optional tiers. The $1,500 covers building your Meta CAPI and Google Ads Enhanced Conversions setup; the $150/mo covers what keeps it running: cloud infrastructure on Google Cloud Run, 24/7 uptime monitoring, automatic scaling for traffic spikes, alert routing, monthly performance reviews, and unlimited tracking-issue support. Without managed hosting, the infrastructure has nowhere to live and no one watching it.",
+              text: "Managed hosting is required — they're sold as one bundled package, not separate optional tiers. The $1,500 covers building your Meta CAPI and Google Ads Enhanced Conversions setup; the $300/mo covers what keeps it running: cloud infrastructure on Google Cloud Run, 24/7 uptime monitoring, automatic scaling for traffic spikes, alert routing, monthly performance reviews, and unlimited tracking-issue support. Without managed hosting, the infrastructure has nowhere to live and no one watching it.",
             },
           },
           {
@@ -105,7 +105,7 @@ export default function RecoverConversionsPage() {
             name: 'What if I want to cancel or move to my own setup later?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Your plan includes a 6-month service term. After that, cancel anytime or migrate to your own Google Cloud account ($500 migration service). If something goes wrong in the first 30 days of going live, I offer a full money-back guarantee. For early exits before the 6-month term, you can either pay out remaining months or use the $500 migration service — whichever is lower.',
+              text: 'Your plan has a 3-month minimum, billed monthly in advance. After that, cancel with 30 days’ notice or migrate to your own Google Cloud account ($500 migration service). If something goes wrong in the first 30 days of going live, I offer a full money-back guarantee. For early exits before the 3-month minimum, you can either pay out remaining months or use the $500 migration service — whichever is lower.',
             },
           },
         ],
@@ -125,7 +125,7 @@ export default function RecoverConversionsPage() {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '[data-speakable]'],
         },
-        description: "Done-for-you Meta Conversion API (CAPI) and Google Ads Enhanced Conversions setup, bundled with managed hosting. I deploy server-side tracking on my managed Cloud Run infrastructure — no Google Cloud account needed. 1-week delivery, $1,500 setup + $150/month managed hosting (1 site) or $220/month (2 sites). Per Meta's published averages, advertisers using CAPI alongside the Pixel see a 13% lower CPA and 8% more attributed conversions; Google reports up to 17% conversion lift from Enhanced Conversions on Search.",
+        description: "Done-for-you Meta Conversion API (CAPI) and Google Ads Enhanced Conversions setup, bundled with managed hosting. I deploy server-side tracking on my managed Cloud Run infrastructure — no Google Cloud account needed. 1-week delivery, $1,500 setup + $300/month managed (1 site, 3-month minimum); more sites move to the Growth plan at $550/month. Per Meta's published averages, advertisers using CAPI alongside the Pixel see a 13% lower CPA and 8% more attributed conversions; Google reports up to 17% conversion lift from Enhanced Conversions on Search.",
       },
     ],
   };
