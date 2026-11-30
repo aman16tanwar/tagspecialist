@@ -12,13 +12,67 @@ export interface Plan {
   monthly: number; // USD
   monthlyPrefix?: string; // e.g. "from"
   blurb: string;
+  includes: string[]; // what the monthly fee covers, shown on the quote result
 }
 
 export const PLANS: Record<PlanId, Plan> = {
-  starter: { id: 'starter', name: 'Starter', monthly: 300, blurb: 'One site, GA4 plus Meta CAPI and Google Ads Enhanced Conversions.' },
-  growth: { id: 'growth', name: 'Growth', monthly: 550, blurb: 'Several ad platforms, Consent Mode and weekly monitoring.' },
-  multi: { id: 'multi', name: 'Multi-property', monthly: 950, monthlyPrefix: 'from', blurb: 'Multiple sites, booking engines or Floodlight.' },
+  starter: {
+    id: 'starter',
+    name: 'Starter',
+    monthly: 300,
+    blurb: 'One site, GA4 plus Meta CAPI and Google Ads Enhanced Conversions.',
+    includes: [
+      'Server-side GTM hosting on your own first-party subdomain',
+      'GA4, Meta CAPI and Google Ads Enhanced Conversions kept running',
+      'Automated monitoring and alerts',
+      'Fixes when ad platforms or browsers change',
+      'Monthly health report',
+      '1 hour/month of changes',
+      'Email support, next-business-day response',
+    ],
+  },
+  growth: {
+    id: 'growth',
+    name: 'Growth',
+    monthly: 550,
+    blurb: 'Several ad platforms, Consent Mode and weekly monitoring.',
+    includes: [
+      'Server-side GTM hosting for up to 3 sites',
+      'Meta CAPI, Google Ads and one more platform kept running',
+      'Consent Mode v2 maintained',
+      'Automated monitoring plus weekly tracking checks',
+      'Fixes when ad platforms or browsers change',
+      'Monthly health report',
+      '2 hours/month of changes',
+      'Email support, next-business-day response',
+    ],
+  },
+  multi: {
+    id: 'multi',
+    name: 'Multi-property',
+    monthly: 950,
+    monthlyPrefix: 'from',
+    blurb: 'Multiple sites, booking engines or Floodlight.',
+    includes: [
+      'Server-side GTM hosting for 4+ sites or booking engines',
+      'Floodlight and any ad platform kept running',
+      'Booking engine cross-domain tracking maintained',
+      'Automated monitoring plus weekly tracking checks',
+      'Fixes when ad platforms or browsers change',
+      'Monthly review call',
+      '4 hours/month of changes',
+      'Email support, next-business-day response',
+    ],
+  },
 };
+
+/** What the BigQuery reporting add-on covers each month. */
+export const BIGQUERY_INCLUDES = [
+  'GA4 → BigQuery export health checks',
+  'Cost limits so a runaway query can’t surprise you',
+  'Clean reporting tables kept up to date',
+  'Dashboard upkeep',
+];
 
 const PLAN_RANK: Record<PlanId, number> = { starter: 0, growth: 1, multi: 2 };
 export const maxPlan = (a: PlanId, b: PlanId): PlanId => (PLAN_RANK[a] >= PLAN_RANK[b] ? a : b);

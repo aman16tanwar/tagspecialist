@@ -5,6 +5,7 @@ import { HiCheck, HiArrowRight, HiArrowLeft, HiExclamation, HiClipboardList } fr
 import {
   ACCESS_ITEMS,
   Answers,
+  BIGQUERY_INCLUDES,
   computeQuote,
   META_CAPI_CPR_REDUCTION,
   Question,
@@ -89,7 +90,7 @@ export default function QuoteConfigurator() {
       <div className="container mx-auto px-4 max-w-3xl">
         <div className="text-center mb-10">
           <p className="text-[10px] font-black text-blue-300 uppercase tracking-[0.2em] mb-2">Server-side tracking quote</p>
-          <h1 className="text-h1-mobile md:text-h1-desktop font-black uppercase tracking-tighter">What will it cost?</h1>
+          <h1 className="text-h1-mobile md:text-h1-desktop font-black uppercase tracking-tighter text-white">What will it cost?</h1>
           <p className="text-blue-100 mt-3">
             Answer a few questions about your setup and get a price range in about 2 minutes. No email needed.
           </p>
@@ -229,6 +230,30 @@ function Result({
         </div>
       </div>
 
+      <div className="mt-6 rounded-2xl border border-gray-200 p-5">
+        <p className="font-bold mb-3">What your {usd(quote.monthly)}/month includes</p>
+        <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-700">
+          {quote.plan.includes.map((item) => (
+            <li key={item} className="flex gap-2">
+              <HiCheck className="text-blue-600 mt-0.5 flex-shrink-0" /> {item}
+            </li>
+          ))}
+        </ul>
+        {quote.monthlyItems.some((m) => m.label === 'BigQuery reporting') && (
+          <>
+            <p className="font-semibold text-sm mt-4 mb-2">BigQuery reporting add-on</p>
+            <ul className="grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-gray-700">
+              {BIGQUERY_INCLUDES.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <HiCheck className="text-blue-600 mt-0.5 flex-shrink-0" /> {item}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <p className="text-xs text-gray-500 mt-4">Extra work beyond the included hours is billed hourly. Unused hours don’t roll over.</p>
+      </div>
+
       {quote.spendFloor >= 10000 && (
         <p className="mt-4 text-sm text-gray-700 rounded-2xl bg-gray-50 border border-gray-100 p-4">
           Meta reports that advertisers using the Conversions API alongside the pixel see on average{' '}
@@ -286,7 +311,7 @@ function Result({
       {/* Next step */}
       <div className="mt-8 rounded-2xl bg-gradient-to-r from-navy-900 to-blue-900 text-white p-6 md:p-8">
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-300 mb-2">Next step</p>
-        <h3 className="text-xl font-black uppercase tracking-tight">Book a {usd(SCOPING_FEE)} scoping session</h3>
+        <h3 className="text-xl font-black uppercase tracking-tight text-white">Book a {usd(SCOPING_FEE)} scoping session</h3>
         <ol className="mt-3 space-y-1 text-sm text-blue-100 list-decimal list-inside">
           <li>A 1-hour session on a screen-share to review your setup. Your answers are already attached.</li>
           <li>A fixed final quote and access checklist by email within 2 business days.</li>
