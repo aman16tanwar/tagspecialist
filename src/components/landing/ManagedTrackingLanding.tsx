@@ -105,7 +105,7 @@ export default function ManagedTrackingLanding() {
     },
     {
       q: 'What if I don\'t have tracking set up yet?',
-      a: 'Managed tracking covers the ongoing server-side hosting and maintenance. If you need a full tracking build from scratch (GTM setup, GA4 configuration, data layer, conversion tracking), that requires a one-time implementation package first. See the full pricing and setup packages at tagspecialist.ca/services for details.',
+      a: 'Managed tracking covers the ongoing server-side hosting and maintenance. If you need a full tracking build from scratch (GTM setup, GA4 configuration, data layer, conversion tracking), that requires a one-time implementation package first. See the setup packages on the Services page, or get a price range for your setup on the Quote page.',
     },
     {
       q: 'Do I own the tracking infrastructure?',
