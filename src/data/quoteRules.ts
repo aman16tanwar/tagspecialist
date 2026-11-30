@@ -122,9 +122,9 @@ export interface Question {
 export type Answers = Record<string, string | string[] | undefined>;
 
 export const SECTIONS = [
-  { id: 'setup', title: 'Your current setup' },
-  { id: 'platforms', title: 'Platforms & server-side' },
-  { id: 'data', title: 'Data & warehouse (optional)' },
+  { id: 'setup', title: 'Your setup' },
+  { id: 'platforms', title: 'Ad platforms' },
+  { id: 'data', title: 'Data (optional)' },
 ] as const;
 
 const has = (a: Answers, q: string, v: string) => {
