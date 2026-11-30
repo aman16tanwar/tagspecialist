@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { HiCheck, HiArrowRight, HiArrowLeft, HiShieldCheck, HiExclamation, HiClipboardList } from 'react-icons/hi';
+import { HiCheck, HiArrowRight, HiArrowLeft, HiExclamation, HiClipboardList } from 'react-icons/hi';
 import {
   ACCESS_ITEMS,
   Answers,
@@ -301,10 +301,6 @@ function Result({
         >
           Book scoping session <HiArrowRight />
         </a>
-        <p className="flex items-center gap-2 text-xs text-blue-200 mt-4">
-          <HiShieldCheck className="text-blue-300 text-base flex-shrink-0" />
-          If the final quote is above the range shown here, your {usd(SCOPING_FEE)} is refunded.
-        </p>
       </div>
 
       <div className="flex justify-between mt-6 text-sm font-bold">

@@ -29,8 +29,7 @@ export const BASE_SETUP = 750;
 /**
  * The range shown is the expected total -10% / +20%. Expected costs are summed, not
  * worst cases: independent overruns rarely all happen at once. Skewed upward because
- * projects overrun more often than they underrun, and the refund guarantee keys off
- * the top of the range.
+ * projects overrun more often than they underrun.
  */
 export const RANGE_BAND = { below: 0.1, above: 0.2 };
 
