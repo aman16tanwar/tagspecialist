@@ -22,16 +22,10 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Two services only: server-side tracking leads, BigQuery builds on it.
   const setupPackages = [
-    { name: 'Tracking Audit & Strategy', desc: 'Complete diagnosis with prioritized fixes — credited toward implementation', timeline: '5 business days', icon: '🔍', id: 'tracking-audit', popular: true, href: '/book-audit' },
-    { name: 'Implementation', desc: 'Server-side tracking, CAPI, BigQuery pipelines — fixed quote after your audit', timeline: '2-4 weeks', icon: '⚡', id: 'implementation', href: '/services' },
-    { name: 'Managed Tracking', desc: 'I host, monitor & maintain your tracking infrastructure', timeline: 'Monthly', icon: '🗄️', id: 'managed-tracking', href: '/managed-tracking' }
-  ];
-
-  const retainers = [
-    { name: 'Essentials Retainer', desc: 'Monitoring, troubleshooting & peace of mind', hours: 'Up to 10 hrs/mo', icon: '🔧', id: 'essentials' },
-    { name: 'Growth Retainer', desc: 'Proactive optimization for scaling brands', hours: 'Up to 25 hrs/mo', icon: '📈', id: 'growth', featured: true },
-    { name: 'Scale Retainer', desc: 'Your technical co-founder for data', hours: 'Up to 50 hrs/mo', icon: '🚀', id: 'scale' }
+    { name: 'Server-Side Tracking', desc: 'Meta CAPI, Google Ads and GA4 through your own subdomain. Managed from $300/mo.', timeline: 'Setup + monthly', icon: '⚡', id: 'server-side', popular: true, href: '/managed-tracking' },
+    { name: 'BigQuery Marketing Data', desc: 'GA4 and CRM data in BigQuery you own, with closed deals sent back to the ad platforms.', timeline: 'Add-on or project', icon: '🗄️', id: 'bigquery', href: '/bigquery-specialist' }
   ];
 
   return (
@@ -68,7 +62,7 @@ const Navbar = () => {
                     className="absolute top-full left-1/2 -translate-x-1/2 mt-0 w-[1000px] bg-white border border-gray-200 rounded-3xl shadow-2xl p-8 grid grid-cols-12 gap-8"
                   >
                     <div className="col-span-4 border-r border-gray-100 pr-8">
-                      <h3 className="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] mb-6">One-Time Setup Packages</h3>
+                      <h3 className="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] mb-6">Services</h3>
                       <div className="space-y-4">
                         {setupPackages.map((pkg) => (
                           <Link
@@ -91,28 +85,18 @@ const Navbar = () => {
                       </div>
                     </div>
 
-                    <div className="col-span-4 border-r border-gray-100 pr-8">
-                      <h3 className="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] mb-6">Monthly Retainers</h3>
-                      <div className="space-y-4">
-                        {retainers.map((pkg) => (
-                          <Link
-                            key={pkg.id}
-                            href={`/services#${pkg.id}`}
-                            className={`block p-4 rounded-2xl transition-all border ${pkg.featured ? 'bg-indigo-50/50 border-indigo-100' : 'hover:bg-gray-50 border-transparent'}`}
-                            onClick={() => setIsMegaMenuOpen(false)}
-                          >
-                            <div className="mb-1">
-                              <span className="text-lg">{pkg.icon}</span>
-                            </div>
-                            <div className="font-black text-navy-900 text-sm mb-1 uppercase tracking-tight flex items-center gap-2">
-                              {pkg.name}
-                              {pkg.featured && <span className="bg-indigo-600 text-white text-[8px] px-2 py-0.5 rounded-full">BEST VALUE</span>}
-                            </div>
-                            <p className="text-[11px] text-gray-500 font-bold leading-tight mb-2">{pkg.desc}</p>
-                            <span className="text-[10px] font-black text-indigo-600 uppercase tracking-widest">{pkg.hours}</span>
-                          </Link>
-                        ))}
-                      </div>
+                    <div className="col-span-4 border-r border-gray-100 pr-8 flex flex-col">
+                      <h3 className="text-[10px] font-black text-blue-600 uppercase tracking-[0.3em] mb-6">What Will It Cost?</h3>
+                      <p className="text-sm text-gray-600 font-medium leading-relaxed mb-6">
+                        Answer a few questions about your setup and get a price range for server-side tracking in about 2 minutes. No email needed.
+                      </p>
+                      <Link
+                        href="/quote"
+                        onClick={() => setIsMegaMenuOpen(false)}
+                        className="mt-auto inline-flex items-center justify-center gap-2 py-4 bg-blue-600 hover:bg-blue-700 text-white font-black rounded-xl uppercase text-[10px] tracking-widest"
+                      >
+                        Get a Quote <HiArrowRight />
+                      </Link>
                     </div>
 
                     <div className="col-span-4">
@@ -196,9 +180,8 @@ const Navbar = () => {
                 <div>
                   <h3 className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4">Services</h3>
                   <div className="grid grid-cols-1 gap-3">
-                    <Link href="/book-audit" onClick={() => setIsMobileMenuOpen(false)} className="block p-4 bg-blue-50 rounded-2xl font-black text-xs uppercase tracking-tight text-blue-700">Tracking Audit ⭐</Link>
-                    <Link href="/services" onClick={() => setIsMobileMenuOpen(false)} className="block p-4 bg-gray-50 rounded-2xl font-black text-xs uppercase tracking-tight">Implementation</Link>
-                    <Link href="/managed-tracking" onClick={() => setIsMobileMenuOpen(false)} className="block p-4 bg-gray-50 rounded-2xl font-black text-xs uppercase tracking-tight">Managed Tracking</Link>
+                    <Link href="/managed-tracking" onClick={() => setIsMobileMenuOpen(false)} className="block p-4 bg-blue-50 rounded-2xl font-black text-xs uppercase tracking-tight text-blue-700">Server-Side Tracking ⭐</Link>
+                    <Link href="/bigquery-specialist" onClick={() => setIsMobileMenuOpen(false)} className="block p-4 bg-gray-50 rounded-2xl font-black text-xs uppercase tracking-tight">BigQuery Marketing Data</Link>
                   </div>
                 </div>
 

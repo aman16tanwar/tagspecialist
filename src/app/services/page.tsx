@@ -1,23 +1,21 @@
 import type { Metadata } from 'next';
 import ServicesSection from '@/components/services/ServicesSection';
 import TrustedBy from '@/components/home/TrustedBy';
-import CapabilitiesSection from '@/components/services/CapabilitiesSection';
 import PricingSection from '@/components/pricing/PricingSection';
-import RetainerServices from '@/components/services/RetainerServices';
 import TestimonialsSection from '@/components/testimonials/TestimonialsSection';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Server-Side Tracking & Data Engineering Services',
-  description: 'Expert server-side tagging, GA4 implementation, BigQuery data warehousing, and AI analytics services. From $300/month managed tracking to full enterprise data infrastructure.',
+  title: 'Server-Side Tracking & BigQuery Marketing Data Services',
+  description: 'Two services: server-side tracking (Meta CAPI, Google Ads Enhanced Conversions, GA4) managed from $300/month, and BigQuery marketing data that joins GA4 with your CRM.',
   keywords: 'server-side tracking services, GA4 implementation, BigQuery data warehouse, GTM specialist services, conversion tracking, Meta CAPI, data engineering services',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
-    title: 'Server-Side Tracking & Data Engineering Services | Tag Specialist',
-    description: 'Expert server-side tagging, GA4 implementation, BigQuery data warehousing, and AI analytics services.',
+    title: 'Server-Side Tracking & BigQuery Marketing Data | Tag Specialist',
+    description: 'Server-side tracking managed from $300/month, plus BigQuery marketing data that joins GA4 with your CRM.',
     type: 'website',
     url: '/services',
   },
@@ -29,24 +27,24 @@ export default function ServicesPage() {
     '@graph': [
       {
         '@type': 'Service',
-        name: 'Server-Side Tracking & Data Engineering Services',
-        description: 'Expert server-side tagging, GA4 implementation, BigQuery data warehousing, and AI analytics.',
+        name: 'Server-Side Tracking & BigQuery Marketing Data',
+        description: 'Server-side tracking for Meta, Google Ads and GA4, and BigQuery marketing data pipelines.',
         provider: {
           '@type': 'Organization',
           name: 'Tag Specialist',
           url: SITE_URL,
         },
-        serviceType: 'Marketing Analytics & Data Engineering',
+        serviceType: 'Server-Side Tracking',
         offers: [
           {
             '@type': 'Offer',
-            name: 'Server-Side & Attribution Engine',
-            description: 'Full server-side GTM, Meta CAPI, Google Ads Enhanced Conversions, ad blocker bypass, and cross-channel attribution.',
+            name: 'Server-Side Tracking',
+            description: 'Server-side GTM on your own subdomain with Meta CAPI, Google Ads Enhanced Conversions, GA4 and Consent Mode v2. Managed plans from $300/month, or built in your own Google Cloud.',
           },
           {
             '@type': 'Offer',
-            name: 'Enterprise Data & AI Warehouse',
-            description: 'GA4 to BigQuery pipeline, CRM & Shopify ETL, custom SQL attribution, GenAI analytics agent, and executive dashboards.',
+            name: 'BigQuery Marketing Data',
+            description: 'GA4 to BigQuery export, CRM and GA4 joined in BigQuery, closed deals sent back to Google Ads and Meta, and Looker Studio reporting.',
           },
         ],
       },
@@ -58,15 +56,15 @@ export default function ServicesPage() {
             name: 'What server-side tracking services do you offer?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Full server-side GTM implementation including Google Ads Enhanced Conversions, Meta Conversion API (CAPI), ad blocker bypass, first-party identity stitching, cross-channel attribution, and Consent Mode v2. Implementation is fixed-quoted after a $1,200 audit and typically runs $4,000-$15,000 with a 2-4 week timeline.',
+              text: 'Full server-side GTM implementation including Google Ads Enhanced Conversions, Meta Conversion API (CAPI), ad blocker bypass, first-party identity stitching, cross-channel attribution, and Consent Mode v2. Managed plans start at $300/month plus a one-time setup from $1,000. Projects built in your own Google Cloud are fixed-quoted after a $150 paid session and typically run $4,000-$15,000.',
             },
           },
           {
             '@type': 'Question',
-            name: 'How much do your data engineering services cost?',
+            name: 'How much does BigQuery marketing data cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The Enterprise Data & AI Warehouse is custom-quoted after an audit and includes GA4 to BigQuery pipelines, CRM & Shopify ETL, custom attribution models, and AI analytics. Managed tracking plans start at $300/month for ongoing server-side tracking.',
+              text: 'BigQuery reporting can be added to any managed tracking plan for $200/month. Larger work, such as joining CRM data with GA4 or sending closed deals back to the ad platforms, is fixed-quoted after a $150 paid session. BigQuery runs in your own Google Cloud account, so the data stays yours.',
             },
           },
           {
@@ -94,9 +92,7 @@ export default function ServicesPage() {
       <JsonLd data={servicesSchema} />
       <ServicesSection />
       <TrustedBy />
-      <CapabilitiesSection />
       <PricingSection />
-      <RetainerServices />
       <TestimonialsSection />
     </div>
   );

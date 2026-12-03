@@ -86,7 +86,7 @@ const NewHeroSection: React.FC = () => {
              </Link>
           </motion.div>
 
-          {/* Right Column: Data Engineering */}
+          {/* Right Column: BigQuery Marketing Data */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
@@ -102,25 +102,25 @@ const NewHeroSection: React.FC = () => {
              </div>
 
              <h2 className="text-2xl md:text-3xl font-black text-white mb-4 uppercase tracking-tight">
-               Data Engineering & AI
+               BigQuery Marketing Data
              </h2>
              <p className="text-blue-100/80 mb-8 text-lg leading-relaxed font-medium">
-               Build your own data warehouse. Unlimited rows, real-time pipelines, and GenAI insights.
-               <span className="block mt-2 font-black text-blue-400 uppercase text-xs tracking-widest">Zero vendor lock-in.</span>
+               Put your GA4 and CRM data side by side, and send the deals that closed back to your ad platforms.
+               <span className="block mt-2 font-black text-blue-400 uppercase text-xs tracking-widest">In your own Google Cloud.</span>
              </p>
 
              <ul className="space-y-3 mb-8 text-white font-bold uppercase text-[10px] tracking-widest">
                <li className="flex items-center gap-2">
                  <span className="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
-                 Shopify to BigQuery Pipelines
+                 GA4 → BigQuery Reporting
                </li>
                <li className="flex items-center gap-2">
                  <span className="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
-                 Custom ETL/ELT (Python/SQL)
+                 CRM + GA4 Joined
                </li>
                <li className="flex items-center gap-2">
                  <span className="w-1.5 h-1.5 bg-blue-400 rounded-full"></span>
-                 AI Analytics Agents (LangChain)
+                 Closed Deals Back to Google Ads & Meta
                </li>
              </ul>
 
@@ -128,7 +128,7 @@ const NewHeroSection: React.FC = () => {
                href="/book-audit?service=data-engineering"
                className="mt-auto inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition-colors w-full sm:w-auto shadow-lg hover:shadow-blue-500/25"
              >
-               Build My Pipeline
+               Talk BigQuery
                <HiArrowRight className="ml-2 w-5 h-5" />
              </Link>
           </motion.div>

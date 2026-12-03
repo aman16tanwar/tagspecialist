@@ -2,233 +2,188 @@
 
 import React from 'react';
 import Link from 'next/link';
-import {
-    HiDatabase,
-    HiArrowRight,
-    HiLightningBolt,
-    HiStar,
-    HiCheckCircle,
-    HiShieldCheck,
-    HiBookOpen
-} from 'react-icons/hi';
+import { HiDatabase, HiArrowRight, HiLightningBolt, HiCheckCircle, HiBookOpen } from 'react-icons/hi';
 import { IconType } from 'react-icons';
+
+interface BuyOption {
+    label: string;
+    price: string;
+    note: string;
+    cta: string;
+    href: string;
+    primary?: boolean;
+}
 
 interface Service {
     title: string;
     icon: IconType;
-    iconColor: string;
-    bgColor: string;
-    borderColor: string;
-    buttonColor: string;
-    popular?: boolean;
-    popularTag?: string;
-    value: string;
+    tag?: string;
     description: string;
     features: string[];
-    deliverables: string[];
-    pricing: string;
-    timeline: string;
+    options: BuyOption[];
     guideLink?: string;
     guideLinkText?: string;
 }
 
+// Two services only. Server-side tracking is the lead offer; BigQuery builds on the data it collects.
+// Stats are platform-official figures only (Meta, Google).
+const stats = [
+    { value: '13%', label: 'Lower cost per result', source: 'Meta, CAPI + Pixel' },
+    { value: '8%', label: 'More attributed conversions', source: 'Meta, CAPI + Pixel' },
+    { value: '5–17%', label: 'More conversions recovered', source: 'Google, Enhanced Conversions' },
+];
+
+const services: Service[] = [
+    {
+        title: 'Server-Side Tracking',
+        icon: HiLightningBolt,
+        tag: 'Main service',
+        description:
+            'Your conversions go from your own subdomain straight to Meta, Google Ads and GA4, so ad blockers and browser limits stop eating them.',
+        features: [
+            'Server-side GTM on your own first-party subdomain',
+            'Meta Conversions API and Google Ads Enhanced Conversions',
+            'TikTok, Microsoft, LinkedIn, Pinterest or Floodlight if you need them',
+            'GA4 and dataLayer fixes so the data going out is right',
+            'Consent Mode v2',
+            'Monitoring and alerts after launch',
+        ],
+        options: [
+            {
+                label: 'Managed',
+                price: 'From $300/mo',
+                note: 'Plus one-time setup from $1,000. I host, monitor and maintain it.',
+                cta: 'Get a quote in 2 min',
+                href: '/quote',
+                primary: true,
+            },
+            {
+                label: 'Built in your Google Cloud',
+                price: '$4K–15K',
+                note: 'You own the infrastructure. Fixed quote after a $150 session.',
+                cta: 'Book a $150 session',
+                href: '/book-audit?service=tracking',
+            },
+        ],
+        guideLink: '/server-side-tagging-guide',
+        guideLinkText: 'Read the server-side tagging guide',
+    },
+    {
+        title: 'BigQuery Marketing Data',
+        icon: HiDatabase,
+        description:
+            'Put your GA4 and CRM data side by side in BigQuery you own, and send the deals that actually closed back to your ad platforms.',
+        features: [
+            'GA4 → BigQuery export with clean reporting tables',
+            'CRM data (HubSpot, Salesforce, Zoho, booking engines) joined with GA4',
+            'Closed deals sent back to Google Ads and Meta as conversions',
+            'Looker Studio dashboards',
+            'Cost limits and export monitoring',
+            'Runs in your own Google Cloud account, so the data stays yours',
+        ],
+        options: [
+            {
+                label: 'Add to a managed plan',
+                price: '+$200/mo',
+                note: 'GA4 export, reporting tables and dashboard upkeep.',
+                cta: 'Get a quote in 2 min',
+                href: '/quote',
+                primary: true,
+            },
+            {
+                label: 'CRM join or full warehouse',
+                price: 'Fixed quote',
+                note: 'Scoped in a $150 session, credited toward the project.',
+                cta: 'Book a $150 session',
+                href: '/book-audit?service=data-engineering',
+            },
+        ],
+    },
+];
+
 const ServicesSection: React.FC = () => {
-
-    const services: Service[] = [
-        {
-            title: "Server-Side & Attribution Engine",
-            icon: HiLightningBolt,
-            iconColor: "text-blue-600",
-            bgColor: "bg-blue-50",
-            borderColor: "hover:border-blue-400",
-            buttonColor: "bg-blue-600 hover:bg-blue-700",
-            popular: true,
-            popularTag: "Most Popular for DTC Brands",
-            value: "Captures 30-40% more conversion data you're currently losing. If you spend $50K/month on ads, that's $15K-20K in previously invisible conversions.",
-            description: "Stop revenue leaks. Get 100% accurate tracking for marketing spend, ensuring every dollar is attributed correctly with server-side accuracy.",
-            features: [
-                "Full Server-Side GTM Infrastructure",
-                "Facebook CAPI & Google Ads Enhanced Conversions",
-                "Ad blocker bypass (20-40% more data)",
-                "First-Party Identity Stitching",
-                "Advanced Cross-Channel Attribution",
-                "Consent Mode v2 Implementation"
-            ],
-            deliverables: [
-                "Fully deployed tracking infrastructure",
-                "Custom dataLayer & custom subdomain setup",
-                "SOP documentation & team training",
-                "30-day post-launch support & QA"
-            ],
-            pricing: "Typically $4K – $15K (fixed quote after a paid debug session)",
-            timeline: "3-4 weeks",
-            guideLink: "/server-side-tagging-guide",
-            guideLinkText: "Read the Complete Server-Side Tagging Guide"
-        },
-        {
-            title: "Enterprise Data & AI Warehouse",
-            icon: HiDatabase,
-            iconColor: "text-purple-600",
-            bgColor: "bg-purple-50",
-            borderColor: "hover:border-purple-400",
-            buttonColor: "bg-purple-600 hover:bg-purple-700",
-            value: "One client went from 2.1x to 9.5x ROAS in 6 months—$200K+ additional monthly revenue from better attribution and optimization.",
-            description: "Build a single source of truth for all marketing data, powering executive-level insights and automated GenAI reporting.",
-            features: [
-                "GA4 → BigQuery Real-time Pipeline",
-                "CRM & Shopify → BigQuery ETL",
-                "Custom SQL Attribution & LTV Models",
-                "GenAI Analytics Agent Integration",
-                "Automated Anomaly Detection Alerts",
-                "Executive Dashboards (Looker/PowerBI)"
-            ],
-            deliverables: [
-                "Production-ready BigQuery data warehouse",
-                "Custom SQL transformations & views",
-                "GenAI natural language query interface",
-                "Documentation & ongoing optimization plan"
-            ],
-            pricing: "Custom quote after a paid debug session",
-            timeline: "5-6 weeks"
-        }
-    ];
-
     return (
         <section id="services" className="pt-20 pb-10 bg-white">
             <div className="container mx-auto px-4">
-                {/* Section Header */}
-                <div className="text-center mb-16">
+                <div className="text-center mb-12">
                     <h2 className="text-4xl md:text-5xl font-extrabold text-navy-900 mb-4 uppercase tracking-tighter">
-                        Flagship Data Solutions
+                        Two Services, Done Properly
                     </h2>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-                        High-performance data infrastructure engineered for 8-figure brands. I build the systems that turn your data into profitable growth.
+                        Server-side tracking is what I build every day. BigQuery is how you get more out of the data it collects.
                     </p>
                 </div>
 
-                {/* Social Proof Stats Bar */}
-                <div className="max-w-5xl mx-auto mb-16">
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-                        <div className="text-center p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                            <div className="text-4xl font-black text-blue-600 mb-1">13%</div>
-                            <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">Lower CPA (Meta CAPI Data)</div>
+                <div className="max-w-5xl mx-auto mb-14 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    {stats.map((s) => (
+                        <div key={s.label} className="text-center p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
+                            <div className="text-4xl font-black text-blue-600 mb-1">{s.value}</div>
+                            <div className="text-xs font-bold text-navy-900 uppercase tracking-widest">{s.label}</div>
+                            <div className="text-[11px] text-gray-500 mt-1">{s.source}</div>
                         </div>
-                        <div className="text-center p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                            <div className="text-4xl font-black text-blue-600 mb-1">30-40%</div>
-                            <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">More Data Captured</div>
-                        </div>
-                        <div className="text-center p-6 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                            <div className="text-4xl font-black text-blue-600 mb-1">50+</div>
-                            <div className="text-xs font-bold text-gray-500 uppercase tracking-widest">Brands Served</div>
-                        </div>
-                    </div>
-
-                    <div className="bg-brand-highlight border border-blue-100 rounded-3xl p-8 lg:p-10 shadow-sm relative overflow-hidden">
-                        <div className="relative z-10 flex flex-col items-center text-center">
-                            <div className="flex gap-1 mb-4 text-yellow-400">
-                                {[...Array(5)].map((_, i) => <HiStar key={i} className="w-6 h-6" />)}
-                            </div>
-                            <p className="text-gray-600 italic text-xl lg:text-2xl leading-relaxed max-w-3xl mb-6">
-                                &quot;TagSpecialist transformed our data infrastructure. For the first time in two years, we finally know exactly where our next dollar should be spent. The ROI was immediate and massive.&quot;
-                            </p>
-                            <span className="block font-black text-navy-900 text-sm uppercase tracking-widest">
-                                — VP of Marketing, $50M+ DTC Fashion Brand
-                            </span>
-                        </div>
-                        <HiStar className="absolute -bottom-10 -right-10 w-48 h-48 text-blue-600/5 rotate-12" />
-                    </div>
+                    ))}
                 </div>
 
-                {/* Main Services Grid - Removed Motion wrapper to fix gap issues */}
                 <div className="grid lg:grid-cols-2 lg:max-w-6xl mx-auto gap-8 mb-8">
-                    {services.map((service, index) => {
-                        const IconComponent = service.icon;
+                    {services.map((service) => {
+                        const Icon = service.icon;
+                        const main = !!service.tag;
                         return (
                             <div
-                                key={index}
-                                className={`bg-gray-50 rounded-3xl p-8 border-2 ${service.popular ? 'border-blue-600 shadow-xl lg:scale-105 z-10' : 'border-gray-200'} transition-all duration-300 group hover:shadow-xl hover:bg-white flex flex-col relative`}
+                                key={service.title}
+                                className={`rounded-3xl p-8 border-2 flex flex-col ${main ? 'border-blue-600 bg-white shadow-xl' : 'border-gray-200 bg-gray-50'}`}
                             >
-                                {service.popular && (
-                                    <div className="bg-blue-600 text-white text-center py-2 text-[10px] font-black uppercase tracking-[0.2em] rounded-t-xl absolute top-0 left-0 right-0">
-                                        {service.popularTag}
+                                <div className="flex items-center justify-between mb-6">
+                                    <div className="p-4 bg-blue-50 rounded-2xl border border-gray-200">
+                                        <Icon className="w-8 h-8 text-blue-600" />
                                     </div>
-                                )}
-
-                                <div className={`flex items-start justify-between ${service.popular ? 'mt-6' : ''} mb-6`}>
-                                    <div className={`p-4 ${service.bgColor} rounded-2xl border border-gray-200 group-hover:scale-110 transition-transform`}>
-                                        <IconComponent className={`w-8 h-8 ${service.iconColor}`} />
-                                    </div>
-                                    <span className={`text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full ${service.bgColor} ${service.iconColor}`}>
-                                        {service.timeline}
-                                    </span>
-                                </div>
-
-                                <h3 className="text-2xl font-black text-navy-900 mb-4 leading-tight">
-                                    {service.title}
-                                </h3>
-                                <p className="text-gray-600 mb-8 leading-relaxed font-medium text-sm">
-                                    {service.description}
-                                </p>
-
-                                <div className="mb-8">
-                                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Core Capabilities</h4>
-                                    <ul className="space-y-3">
-                                        {service.features.map((feature, idx) => (
-                                            <li key={idx} className="flex items-start gap-3">
-                                                <HiCheckCircle className={`w-5 h-5 ${service.iconColor} mt-0.5 flex-shrink-0`} />
-                                                <span className="text-sm text-navy-900 font-bold">{feature}</span>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                <div className="mb-10">
-                                    <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4">Strategic Deliverables</h4>
-                                    <ul className="space-y-2">
-                                        {service.deliverables.map((deliverable, idx) => (
-                                            <li key={idx} className="text-xs text-gray-500 font-bold italic">
-                                                • {deliverable}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    {service.guideLink && (
-                                        <Link
-                                            href={service.guideLink}
-                                            className="inline-flex items-center gap-2 mt-4 text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors group"
-                                        >
-                                            <HiBookOpen className="w-4 h-4" />
-                                            <span className="underline underline-offset-2">{service.guideLinkText}</span>
-                                            <HiArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-                                        </Link>
+                                    {service.tag && (
+                                        <span className="text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-blue-600 text-white">
+                                            {service.tag}
+                                        </span>
                                     )}
                                 </div>
 
-                                <div className="pt-8 border-t border-gray-200 mt-auto">
-                                    <div className="mb-6">
-                                        <div className="flex items-baseline justify-between mb-2">
-                                            <span className="text-3xl font-black text-navy-900 tracking-tighter">
-                                                {service.pricing}
-                                            </span>
-                                        </div>
-                                        <div className="p-3 bg-blue-50 border-l-4 border-blue-600 rounded-r-lg">
-                                            <p className="text-xs font-bold text-blue-800 leading-relaxed">
-                                                <span className="text-blue-600">VALUE:</span> {service.value}
-                                            </p>
-                                        </div>
-                                    </div>
+                                <h3 className="text-2xl font-black text-navy-900 mb-3 leading-tight">{service.title}</h3>
+                                <p className="text-gray-600 mb-6 leading-relaxed font-medium">{service.description}</p>
 
-                                    <div className="flex items-center gap-2 text-[10px] text-gray-500 mb-4 justify-center font-bold uppercase tracking-widest">
-                                        <HiShieldCheck className="text-blue-500 text-base" />
-                                        <span>30-Day Satisfaction Guarantee</span>
-                                    </div>
+                                <ul className="space-y-3 mb-6">
+                                    {service.features.map((f) => (
+                                        <li key={f} className="flex items-start gap-3">
+                                            <HiCheckCircle className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
+                                            <span className="text-sm text-navy-900 font-semibold">{f}</span>
+                                        </li>
+                                    ))}
+                                </ul>
 
+                                {service.guideLink && (
                                     <Link
-                                        href="/book-audit"
-                                        className="w-full py-4 bg-orange-500 hover:bg-orange-600 text-white font-black rounded-xl transition-all duration-300 flex items-center justify-center gap-3 group uppercase text-xs tracking-[0.2em] shadow-lg hover:shadow-orange-500/25"
+                                        href={service.guideLink}
+                                        className="inline-flex items-center gap-2 mb-6 text-xs font-bold text-blue-600 hover:text-blue-700"
                                     >
-                                        <span>Reserve Your Build Slot</span>
-                                        <HiArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                                        <HiBookOpen className="w-4 h-4" />
+                                        <span className="underline underline-offset-2">{service.guideLinkText}</span>
                                     </Link>
+                                )}
+
+                                <div className="mt-auto pt-6 border-t border-gray-200 grid sm:grid-cols-2 gap-3">
+                                    {service.options.map((o) => (
+                                        <div key={o.label} className="rounded-2xl border border-gray-200 bg-white p-4 flex flex-col">
+                                            <p className="text-[10px] font-black uppercase tracking-widest text-gray-500">{o.label}</p>
+                                            <p className="text-2xl font-black text-navy-900 mt-1">{o.price}</p>
+                                            <p className="text-xs text-gray-600 mt-1 mb-4">{o.note}</p>
+                                            <Link
+                                                href={o.href}
+                                                className={`mt-auto inline-flex items-center justify-center gap-2 py-3 rounded-xl font-black uppercase text-[10px] tracking-widest transition-colors ${
+                                                    o.primary
+                                                        ? 'bg-orange-500 hover:bg-orange-600 text-white'
+                                                        : 'border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white'
+                                                }`}
+                                            >
+                                                {o.cta} <HiArrowRight />
+                                            </Link>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                         );
