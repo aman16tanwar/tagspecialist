@@ -11,6 +11,7 @@ import {
   META_CAPI_CPR_REDUCTION,
   Question,
   Quote,
+  QUESTIONS,
   SCOPING_FEE,
   SECTIONS,
   visibleQuestions,
@@ -56,6 +57,20 @@ export default function QuoteConfigurator() {
 
   useEffect(() => () => clearTimeout(advanceTimer.current), []);
 
+  // Pre-fill the first answer when arriving from the homepage teaser (/quote?spend=10-50k).
+  // Read in an effect, not during render: the page is statically exported, so the URL
+  // is only known in the browser. `ready` holds analytics until this has run.
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const spend = new URLSearchParams(window.location.search).get('spend');
+    const valid = QUESTIONS.find((q) => q.id === 'adSpend')?.options.some((o) => o.value === spend);
+    if (spend && valid) {
+      setAnswers({ adSpend: spend });
+      setIdx(1);
+    }
+    setReady(true);
+  }, []);
+
   const goTo = (next: number) => {
     clearTimeout(advanceTimer.current);
     setIdx(next);
@@ -63,6 +78,7 @@ export default function QuoteConfigurator() {
 
   // Fire analytics on screen change, not on every click.
   useEffect(() => {
+    if (!ready) return;
     if (current) track('quote_step', { quote_step: idx + 1, quote_question: current.id });
     else
       track('quote_shown', {
@@ -74,7 +90,7 @@ export default function QuoteConfigurator() {
         quote_ad_spend: answers.adSpend,
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx, showResult]);
+  }, [idx, showResult, ready]);
 
   const pick = (q: Question, value: string) => {
     if (q.multi) {

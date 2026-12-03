@@ -158,6 +158,7 @@ const Navbar = () => {
               </AnimatePresence>
             </div>
 
+            <Link href="/quote" className="text-blue-600 hover:text-blue-800 transition-colors duration-300 font-black text-xs uppercase tracking-[0.2em]">Get a Quote</Link>
             <Link href="/services#pricing" className="text-gray-900 hover:text-blue-600 transition-colors duration-300 font-black text-xs uppercase tracking-[0.2em]">Pricing</Link>
             <Link href="/case-studies" className="text-gray-900 hover:text-blue-600 transition-colors duration-300 font-black text-xs uppercase tracking-[0.2em]">Case Studies</Link>
             <Link href="/blogs" className="text-gray-900 hover:text-blue-600 transition-colors duration-300 font-black text-xs uppercase tracking-[0.2em]">Blog</Link>
@@ -216,7 +217,14 @@ const Navbar = () => {
                   <Link href="/about" onClick={() => setIsMobileMenuOpen(false)} className="block font-black text-sm uppercase tracking-widest text-navy-900">About</Link>
                 </div>
 
-                <div className="pt-6 border-t border-gray-100">
+                <div className="pt-6 border-t border-gray-100 space-y-3">
+                  <Link
+                    href="/quote"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block w-full py-4 border-2 border-blue-600 text-blue-700 font-black rounded-xl uppercase text-xs tracking-widest text-center"
+                  >
+                    Get a Quote in 2 Minutes
+                  </Link>
                   <Link
                     href="/book-audit"
                     onClick={() => setIsMobileMenuOpen(false)}

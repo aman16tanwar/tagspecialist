@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import QuoteTeaser from '@/components/home/QuoteTeaser';
 import Link from 'next/link';
 import { HiArrowRight, HiLightningBolt, HiDatabase } from 'react-icons/hi';
 import { motion } from 'framer-motion';
@@ -26,6 +27,7 @@ const NewHeroSection: React.FC = () => {
           <p className="text-xl text-gray-600 font-medium max-w-3xl mx-auto leading-relaxed">
             Browser restrictions, JavaScript failures, and siloed systems mean your campaigns optimize on incomplete signals. I build server-side tracking and unified data pipelines that capture accurate, consent-compliant data from every touchpoint.
           </p>
+          <QuoteTeaser />
         </div>
 
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 max-w-6xl mx-auto">
@@ -74,6 +76,13 @@ const NewHeroSection: React.FC = () => {
              >
                Fix My Tracking
                <HiArrowRight className="ml-2 w-5 h-5" />
+             </Link>
+             <Link
+               href="/quote"
+               className="mt-3 inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800"
+             >
+               Or get a price in 2 minutes
+               <HiArrowRight className="ml-1 w-4 h-4" />
              </Link>
           </motion.div>
 
