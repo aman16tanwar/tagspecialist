@@ -7,6 +7,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/partners',
   },
+  openGraph: {
+    title: 'Agency Partner Program | White-Label Data Engineering | Tag Specialist',
+    description: 'Become a TagSpecialist partner. White-label server-side tracking, BigQuery pipelines, and attribution modeling for marketing agencies.',
+    type: 'website',
+    url: '/partners',
+    siteName: 'TagSpecialist',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+  },
 };
 
 export default function PartnersPage() {

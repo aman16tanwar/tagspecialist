@@ -1,5 +1,5 @@
 /**
- * Canonical origin for the site, e.g. "https://tagspecialist.ca".
+ * Canonical origin for the site, e.g. "https://tagspecialist.io".
  *
  * This is deployment configuration, not application logic — it is the single
  * place the domain is written. Set NEXT_PUBLIC_SITE_URL in the environment
@@ -14,5 +14,5 @@
  * No trailing slash.
  */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tagspecialist.ca'
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tagspecialist.io'
 ).replace(/\/$/, '');

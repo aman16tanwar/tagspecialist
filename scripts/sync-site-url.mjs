@@ -9,7 +9,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const TARGET = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tagspecialist.ca').replace(/\/$/, '');
+const TARGET = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tagspecialist.io').replace(/\/$/, '');
 const FILES = ['public/robots.txt', 'public/llms.txt', 'public/llms-full.txt'];
 
 // Any origin we may have previously stamped in. Add old domains here when migrating.

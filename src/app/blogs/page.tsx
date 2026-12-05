@@ -8,6 +8,14 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/blogs',
   },
+  openGraph: {
+    title: 'Blog | Data Engineering & Marketing Analytics Insights | Tag Specialist',
+    description: 'Practical guides and insights on GA4, GTM, BigQuery pipelines, Google Ads, and marketing automation from Tag Specialist.',
+    type: 'website',
+    url: '/blogs',
+    siteName: 'TagSpecialist',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
+  },
 };
 
 export default async function BlogsPage() {

@@ -4,14 +4,14 @@
 
 ## Services
 
-- [Server-Side Tagging Specialist](https://tagspecialist.ca/server-side-tagging-specialist): Expert server-side GTM implementation, Meta CAPI, Google Ads Enhanced Conversions, ad blocker bypass, and managed tracking infrastructure. Recovers 30-40% of lost conversion data.
-- [Google Tag Manager Specialist](https://tagspecialist.ca/google-tag-manager-specialist): GTM audit and fix, server-side GTM setup, GA4 migration, e-commerce tracking, Consent Mode v2 implementation.
-- [BigQuery Specialist](https://tagspecialist.ca/bigquery-specialist): Marketing data warehouse build on BigQuery (server-side GA4 + Google Ads + Meta CAPI ingestion, dbt models, identity resolution, BigQuery ML, reverse ETL), audits from $1,500, full warehouse builds $18,000-$35,000.
-- [Google ADK Specialist](https://tagspecialist.ca/google-adk-specialist): Production AI agents built with Google's Agent Development Kit (ADK) and deployed on Vertex AI Agent Engine. Marketing analytics agents, RAG systems on BigQuery, multi-agent workflows, evals and observability. Prototypes from $5,000.
-- [Managed Server-Side Tracking](https://tagspecialist.ca/managed-tracking): Fully managed server-side tracking from $150/month. Includes GTM server container, Google Ads Enhanced Conversions, Meta CAPI, custom domain, monitoring.
-- [Data Engineering & AI Warehouse](https://tagspecialist.ca/services): BigQuery data warehouse, ETL pipelines (GA4, Google Ads, Meta, Shopify, CRM), custom SQL attribution models, GenAI analytics agents.
-- [Shopify to BigQuery Pipeline](https://tagspecialist.ca/shopify-bigquery): Shopify data connector with no row limits at $50/month. Syncs customers, orders, products, order items.
-- [Agency Partner Program](https://tagspecialist.ca/agency-partners): White-label server-side tracking for agencies. Earn $500-2,000/month passive revenue.
+- [Server-Side Tagging Specialist](https://tagspecialist.io/server-side-tagging-specialist): Expert server-side GTM implementation, Meta CAPI, Google Ads Enhanced Conversions, ad blocker bypass, and managed tracking infrastructure. Recovers 30-40% of lost conversion data.
+- [Google Tag Manager Specialist](https://tagspecialist.io/google-tag-manager-specialist): GTM audit and fix, server-side GTM setup, GA4 migration, e-commerce tracking, Consent Mode v2 implementation.
+- [BigQuery Specialist](https://tagspecialist.io/bigquery-specialist): Marketing data warehouse build on BigQuery (server-side GA4 + Google Ads + Meta CAPI ingestion, dbt models, identity resolution, BigQuery ML, reverse ETL), audits from $1,500, full warehouse builds $18,000-$35,000.
+- [Google ADK Specialist](https://tagspecialist.io/google-adk-specialist): Production AI agents built with Google's Agent Development Kit (ADK) and deployed on Vertex AI Agent Engine. Marketing analytics agents, RAG systems on BigQuery, multi-agent workflows, evals and observability. Prototypes from $5,000.
+- [Managed Server-Side Tracking](https://tagspecialist.io/managed-tracking): Fully managed server-side tracking from $150/month. Includes GTM server container, Google Ads Enhanced Conversions, Meta CAPI, custom domain, monitoring.
+- [Data Engineering & AI Warehouse](https://tagspecialist.io/services): BigQuery data warehouse, ETL pipelines (GA4, Google Ads, Meta, Shopify, CRM), custom SQL attribution models, GenAI analytics agents.
+- [Shopify to BigQuery Pipeline](https://tagspecialist.io/shopify-bigquery): Shopify data connector with no row limits at $50/month. Syncs customers, orders, products, order items.
+- [Agency Partner Program](https://tagspecialist.io/agency-partners): White-label server-side tracking for agencies. Earn $500-2,000/month passive revenue.
 
 ## Pricing
 
@@ -25,11 +25,11 @@
 
 ## Guides & Resources
 
-- [Server-Side Tagging Guide 2026](https://tagspecialist.ca/server-side-tagging-guide): Comprehensive guide covering GTM server containers, data recovery, privacy compliance (GDPR, CCPA, PIPEDA), platform comparison (Google sGTM, Segment, Stape, Tealium), ROI calculator, and country-specific implementation playbooks.
-- [Benefits of Server-Side Tagging](https://tagspecialist.ca/benefits-of-server-side-tagging): 7 key benefits including ad blocker bypass, faster page loads, privacy compliance, better ad performance, extended cookie lifespan, server-level data enrichment.
-- [Unified Data Platform Guide](https://tagspecialist.ca/unified-data-platform-guide): Guide to building a marketing data warehouse with BigQuery, medallion architecture, multi-touch attribution, identity resolution, and AI activation.
-- [Case Studies](https://tagspecialist.ca/case-studies): 12 documented case studies, drawn from 70+ implementations delivered, including a 54% revenue tracking gap fix, multi-touch attribution for a ski resort group, and server-side Meta CAPI with event deduplication for SaaS.
-- [Blog](https://tagspecialist.ca/blogs): 47 technical articles on server-side GA4, BigQuery data warehouses, GTM transformations, consent management, and data engineering. Notable recent 2026 posts: [Server-Side Tagging Best Practices 2026](https://tagspecialist.ca/blog/server-side-tagging-best-practices-2026), [Google Ads Enhanced Conversions Unification (June 2026)](https://tagspecialist.ca/blog/google-ads-enhanced-conversions-unification-june-2026), [Meta CAPI in 2026: Why Pixel-Only Tracking Costs You 20-40% of Conversions](https://tagspecialist.ca/blog/meta-capi-2026-pixel-only-emq-migration), [Hosted vs. Self-Hosted Server-Side GTM in 2026: Stape vs. Cloud Run](https://tagspecialist.ca/blog/stape-vs-cloud-run-server-side-gtm-2026), [Cross-Device Attribution for SaaS: iOS to Desktop Stripe Conversions Without SKAdNetwork](https://tagspecialist.ca/blog/cross-device-attribution-saas-stripe-client-reference-id-2026), and [Consent-Compliant Server-Side Tracking in 2026: How to Run CAPI Without Triggering GDPR Liability](https://tagspecialist.ca/blog/consent-compliant-server-side-tracking-gdpr-2026), [What Is Google's Agent Development Kit (ADK)? A 2026 Field Guide](https://tagspecialist.ca/blog/what-is-google-agent-development-kit-adk-2026-field-guide) — practical comparison of ADK vs LangChain/LangGraph/CrewAI with production architecture, and [Building a Marketing Analytics AI Agent with Google ADK + BigQuery](https://tagspecialist.ca/blog/marketing-analytics-ai-agent-google-adk-bigquery-2026) — full reference architecture with three typed BigQuery tools, Vertex AI Agent Engine deployment, evals, and the production failure modes we see most often.
+- [Server-Side Tagging Guide 2026](https://tagspecialist.io/server-side-tagging-guide): Comprehensive guide covering GTM server containers, data recovery, privacy compliance (GDPR, CCPA, PIPEDA), platform comparison (Google sGTM, Segment, Stape, Tealium), ROI calculator, and country-specific implementation playbooks.
+- [Benefits of Server-Side Tagging](https://tagspecialist.io/benefits-of-server-side-tagging): 7 key benefits including ad blocker bypass, faster page loads, privacy compliance, better ad performance, extended cookie lifespan, server-level data enrichment.
+- [Unified Data Platform Guide](https://tagspecialist.io/unified-data-platform-guide): Guide to building a marketing data warehouse with BigQuery, medallion architecture, multi-touch attribution, identity resolution, and AI activation.
+- [Case Studies](https://tagspecialist.io/case-studies): 12 documented case studies, drawn from 70+ implementations delivered, including a 54% revenue tracking gap fix, multi-touch attribution for a ski resort group, and server-side Meta CAPI with event deduplication for SaaS.
+- [Blog](https://tagspecialist.io/blogs): 47 technical articles on server-side GA4, BigQuery data warehouses, GTM transformations, consent management, and data engineering. Notable recent 2026 posts: [Server-Side Tagging Best Practices 2026](https://tagspecialist.io/blog/server-side-tagging-best-practices-2026), [Google Ads Enhanced Conversions Unification (June 2026)](https://tagspecialist.io/blog/google-ads-enhanced-conversions-unification-june-2026), [Meta CAPI in 2026: Why Pixel-Only Tracking Costs You 20-40% of Conversions](https://tagspecialist.io/blog/meta-capi-2026-pixel-only-emq-migration), [Hosted vs. Self-Hosted Server-Side GTM in 2026: Stape vs. Cloud Run](https://tagspecialist.io/blog/stape-vs-cloud-run-server-side-gtm-2026), [Cross-Device Attribution for SaaS: iOS to Desktop Stripe Conversions Without SKAdNetwork](https://tagspecialist.io/blog/cross-device-attribution-saas-stripe-client-reference-id-2026), and [Consent-Compliant Server-Side Tracking in 2026: How to Run CAPI Without Triggering GDPR Liability](https://tagspecialist.io/blog/consent-compliant-server-side-tracking-gdpr-2026), [What Is Google's Agent Development Kit (ADK)? A 2026 Field Guide](https://tagspecialist.io/blog/what-is-google-agent-development-kit-adk-2026-field-guide) — practical comparison of ADK vs LangChain/LangGraph/CrewAI with production architecture, and [Building a Marketing Analytics AI Agent with Google ADK + BigQuery](https://tagspecialist.io/blog/marketing-analytics-ai-agent-google-adk-bigquery-2026) — full reference architecture with three typed BigQuery tools, Vertex AI Agent Engine deployment, evals, and the production failure modes we see most often.
 
 ## Key Facts
 
@@ -45,11 +45,11 @@
 
 ## Contact
 
-- Website: https://tagspecialist.ca
+- Website: https://tagspecialist.io
 - Email: developer@tagspecialist.io
 - Location: Vancouver, BC, Canada
-- Book a Paid Debug Session ($150, 1 hour): https://tagspecialist.ca/book-audit
+- Book a Paid Debug Session ($150, 1 hour): https://tagspecialist.io/book-audit
 
 ## Detailed Content
 
-For comprehensive content including all service details, FAQs, blog summaries, and technical documentation, see [llms-full.txt](https://tagspecialist.ca/llms-full.txt).
+For comprehensive content including all service details, FAQs, blog summaries, and technical documentation, see [llms-full.txt](https://tagspecialist.io/llms-full.txt).
