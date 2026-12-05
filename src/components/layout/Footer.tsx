@@ -29,6 +29,17 @@ const Footer = () => {
                 <span className="text-blue-500 text-lg leading-none">🔒</span> GDPR Compliant
               </div>
             </div>
+            <a href="https://stape.io" target="_blank" rel="noopener" className="inline-block mt-6">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://cdn.stape.io/i/644286f038012250033022.svg"
+                alt="Stape partner"
+                width={130}
+                height={62}
+                style={{ objectFit: 'contain' }}
+                loading="lazy"
+              />
+            </a>
           </div>
 
           <div>
