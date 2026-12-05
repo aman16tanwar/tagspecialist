@@ -229,7 +229,7 @@ const CaseStudiesSection: React.FC = () => {
     ];
 
     const trustBadges: string[] = [
-        "10+ client implementations delivered",
+        "70+ client implementations delivered",
         "SaaS, E-Commerce, Hospitality, Fintech",
         "6 countries across 3 continents"
     ];
