@@ -195,7 +195,7 @@ export default function SSTSpecialistLanding() {
               Server-Side Tracking Expert
             </p>
             <h1 className="text-white text-[32px] lg:text-[52px] leading-[1.1] tracking-tight mb-6">
-              Server-Side Tracking Specialist:{' '}
+              Server-Side Tagging Specialist:{' '}
               <span className="text-orange-400">Expert Implementation for Better Data & Higher ROAS</span>
             </h1>
             <p className="text-gray-300 text-lg lg:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
