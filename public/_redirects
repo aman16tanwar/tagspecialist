@@ -51,3 +51,6 @@
 /blog/1779200000001 /blog/server-side-gtm-cloud-run-production-architecture-2026 301
 /blog/1779300000001 /blog/what-is-google-agent-development-kit-adk-2026-field-guide 301
 /blog/1779400000001 /blog/marketing-analytics-ai-agent-google-adk-bigquery-2026 301
+/blog/building-a-server-side-event-data-lake-gtm-sc-bigquery-cloud-run /blog/server-side-event-data-lake-gtm-sc-bigquery-cloud-run 301
+/blog/server-side-ab-testing-ga4-gtm-cloud-run /blog/server-side-ab-testing-ga4-gtm-cloud-run-firestore 301
+/blog/granular-consent-enforcement-server-side-ga4-cloud-run /blog/granular-consent-enforcement-server-side-ga4-cloud-run-cmp 301
