@@ -5,14 +5,14 @@ import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Benefits & Advantages of Server-Side Tagging | Why Switch from Client-Side',
-  description: 'The benefits and advantages of server-side tagging: 30-40% more conversion data, ad blocker bypass, faster page loads, GDPR/CCPA compliance, better attribution. Real results.',
+  description: 'The benefits and advantages of server-side tagging: more complete conversion data, first-party delivery, faster page loads, GDPR/CCPA compliance, better attribution. Real results.',
   keywords: 'benefits of server side tagging, advantages of server side tagging, server side tagging benefits, server side tagging advantages, why server side tagging, server side vs client side tagging, server side GTM benefits, server side tracking advantages',
   alternates: {
     canonical: '/benefits-of-server-side-tagging',
   },
   openGraph: {
     title: 'Benefits & Advantages of Server-Side Tagging | Why Switch from Client-Side',
-    description: 'The benefits and advantages of server-side tagging: 30-40% more conversion data, ad blocker bypass, faster page loads, and privacy compliance.',
+    description: 'The benefits and advantages of server-side tagging: more complete conversion data, first-party delivery, faster page loads, and privacy compliance.',
     type: 'article',
     url: '/benefits-of-server-side-tagging',
   },
@@ -48,7 +48,7 @@ export default function BenefitsOfServerSideTaggingPage() {
             name: 'What are the main benefits of server-side tagging?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The main benefits are: 30-40% more conversion data captured, bypass of ad blockers and ITP restrictions, faster website performance (fewer client-side scripts), GDPR/CCPA compliance through centralized data control, improved attribution accuracy across channels, and extended first-party cookie lifespans.',
+              text: 'The main benefits are: more complete conversion data, less loss to browser restrictions and some ad blockers, faster website performance (fewer client-side scripts), GDPR/CCPA compliance through centralized data control, improved attribution accuracy across channels, and extended first-party cookie lifespans.',
             },
           },
           {
@@ -56,7 +56,7 @@ export default function BenefitsOfServerSideTaggingPage() {
             name: 'What are the advantages of server-side tagging over client-side tagging?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'The main advantages of server-side tagging over client-side tagging are: (1) it bypasses ad blockers and ITP that block 30-40% of client-side tracking, (2) data is processed on a server you control where you can enforce consent, strip PII, and enrich events with CRM data, (3) first-party cookie lifespans extend from Safari\'s 7-day ITP limit to 400+ days, (4) the JavaScript footprint shrinks, improving Core Web Vitals and page load speed, and (5) server-to-server conversion events (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API) cannot be blocked by browsers. Google reports Enhanced Conversions recover 5-17% additional conversions, and Meta reports around 13% lower cost per action for advertisers running the Conversions API alongside the Pixel.',
+              text: 'The main advantages of server-side tagging over client-side tagging are: (1) first-party delivery reduces the data lost to browser restrictions and some ad blockers, (2) data is processed on a server you control where you can enforce consent, strip PII, and enrich events with CRM data, (3) first-party cookie lifespans extend from Safari\'s 7-day ITP limit to 400+ days, (4) the JavaScript footprint shrinks, improving Core Web Vitals and page load speed, and (5) server-to-server conversion events (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API) cannot be blocked by browsers. Google reports Enhanced Conversions recover 5-17% additional conversions, and Meta reports around 13% lower cost per action for advertisers running the Conversions API alongside the Pixel.',
             },
           },
           {
@@ -64,7 +64,7 @@ export default function BenefitsOfServerSideTaggingPage() {
             name: 'How much more conversion data does server-side tagging capture?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Server-side tagging typically captures 30-40% more conversion data compared to client-side tracking. This is because it bypasses ad blockers (used by 30-40% of users), avoids browser ITP restrictions, and uses first-party cookies with extended lifespans.',
+              text: 'It depends on how much signal your current setup is losing, which varies with your audience and browsers. Google reports Enhanced Conversions recover 5-17% additional conversions. The gain comes from first-party delivery, longer cookie lifespans and server-to-server conversion events.',
             },
           },
           {
@@ -88,7 +88,7 @@ export default function BenefitsOfServerSideTaggingPage() {
             name: 'How does server-side tagging affect ad platform performance?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Server-side tagging sends more complete and reliable conversion data to ad platforms like Google Ads and Meta. Case studies show up to +46% increase in Google Ads reported conversions and +90% increase in Meta conversions, leading to better algorithm optimization and lower cost per acquisition.',
+              text: 'Server-side tagging sends more complete and reliable conversion data to ad platforms like Google Ads and Meta. Google reports Enhanced Conversions recover 5-17% additional conversions, and a 2022 Meta study found 13% lower cost per result for advertisers running the Conversions API alongside the Pixel.',
             },
           },
         ],

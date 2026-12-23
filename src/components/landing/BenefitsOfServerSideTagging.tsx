@@ -5,7 +5,6 @@ import {
   HiShieldCheck,
   HiLightningBolt,
   HiChartBar,
-  HiArrowRight,
   HiDatabase,
   HiGlobe,
   HiClock,
@@ -13,8 +12,8 @@ import {
   HiChevronDown,
   HiChevronUp,
 } from 'react-icons/hi';
-import Link from 'next/link';
 import { useState } from 'react';
+import QuoteCtas from '@/components/cta/QuoteCtas';
 
 interface FAQ {
   q: string;
@@ -32,27 +31,27 @@ export default function BenefitsOfServerSideTagging() {
   const benefits = [
     {
       icon: HiChartBar,
-      title: 'Capture 30-40% More Conversion Data',
+      title: 'Capture More Complete Conversion Data',
       description:
         'Ad blockers and browser restrictions like ITP silently kill your conversion tracking. Server-side tagging bypasses these by routing data through your own server, capturing conversions that client-side tags miss entirely.',
-      stat: '+38%',
-      statLabel: 'average attribution accuracy improvement',
+      stat: '5–17%',
+      statLabel: 'more conversions with Enhanced Conversions (Google)',
     },
     {
       icon: HiShieldCheck,
       title: 'Ad Blocker & ITP Bypass',
       description:
-        '30-40% of users run ad blockers that prevent your Meta Pixel, Google Ads tag, and GA4 from firing. Server-side tagging uses your first-party domain, making tracking requests indistinguishable from normal site traffic.',
-      stat: '40%',
-      statLabel: 'of users block client-side tracking',
+        'Some visitors run ad blockers that prevent your Meta Pixel, Google Ads tag, and GA4 from firing. Server-side tagging uses your first-party domain, which reduces the data lost to browser restrictions and some ad blockers.',
+      stat: '1st-party',
+      statLabel: 'requests go through your own subdomain',
     },
     {
       icon: HiLightningBolt,
       title: 'Faster Website Performance',
       description:
         'Every client-side tag adds JavaScript that slows your page load. Server-side tagging moves this processing off the browser — fewer scripts, faster page loads, better Core Web Vitals, and improved SEO rankings.',
-      stat: '20-30%',
-      statLabel: 'faster page load times',
+      stat: 'Fewer',
+      statLabel: 'third-party scripts in the browser',
     },
     {
       icon: HiGlobe,
@@ -67,8 +66,8 @@ export default function BenefitsOfServerSideTagging() {
       title: 'Better Ad Platform Performance',
       description:
         'More complete conversion data means ad platform algorithms optimize better. Google Ads Smart Bidding and Meta Advantage+ need accurate signals. Server-side tagging feeds them the data they need to lower your CPA.',
-      stat: '+46%',
-      statLabel: 'increase in Google Ads reported conversions',
+      stat: '13%',
+      statLabel: 'lower cost per result, CAPI + Pixel (Meta, 2022)',
     },
     {
       icon: HiClock,
@@ -106,15 +105,15 @@ export default function BenefitsOfServerSideTagging() {
     },
     {
       q: 'What are the main benefits of server-side tagging?',
-      a: 'The key benefits are: 30-40% more conversion data captured (bypassing ad blockers and ITP), faster website performance (fewer client-side scripts), better privacy compliance (GDPR/CCPA), improved ad platform performance through more complete conversion signals, extended cookie lifespans for better attribution, and the ability to enrich data with CRM/business data at the server level.',
+      a: 'The key benefits are: more complete conversion data (less lost to browser restrictions and some ad blockers), faster website performance (fewer client-side scripts), better privacy compliance (GDPR/CCPA), improved ad platform performance through more complete conversion signals, extended cookie lifespans for better attribution, and the ability to enrich data with CRM/business data at the server level.',
     },
     {
       q: 'What are the advantages of server-side tagging over client-side tagging?',
-      a: 'The main advantages of server-side tagging over client-side tagging are: (1) it bypasses ad blockers and ITP restrictions that block 30-40% of client-side tracking, (2) it processes data on a server you control instead of in the browser, giving you a centralized point to enforce consent, strip PII, and enrich events with CRM data, (3) it extends first-party cookie lifespans from Safari\'s 7-day ITP limit to 400+ days, (4) it reduces the JavaScript footprint on your site, improving Core Web Vitals and page load speed, and (5) it sends server-to-server conversion events via APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API) that browsers cannot block. Google reports Enhanced Conversions recover 5-17% additional conversions, and Meta reports around 13% lower cost per action for advertisers running the Conversions API alongside the Pixel.',
+      a: 'The main advantages of server-side tagging over client-side tagging are: (1) first-party delivery reduces the data lost to browser restrictions and some ad blockers, (2) it processes data on a server you control instead of in the browser, giving you a centralized point to enforce consent, strip PII, and enrich events with CRM data, (3) it extends first-party cookie lifespans from Safari\'s 7-day ITP limit to 400+ days, (4) it reduces the JavaScript footprint on your site, improving Core Web Vitals and page load speed, and (5) it sends server-to-server conversion events via APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API) that browsers cannot block. Google reports Enhanced Conversions recover 5-17% additional conversions, and Meta reports around 13% lower cost per action for advertisers running the Conversions API alongside the Pixel.',
     },
     {
       q: 'How much does server-side tagging improve conversion tracking?',
-      a: 'It depends on how much signal your current setup is losing. This varies by industry and audience — sites with tech-savvy audiences (higher ad blocker usage) see even greater improvements. Google case studies report up to +46% increase in reported conversions, and Meta CAPI studies show up to +90% increase.',
+      a: 'It depends on how much signal your current setup is losing. This varies by industry and audience — sites with tech-savvy audiences (higher ad blocker usage) see even greater improvements. Google reports Enhanced Conversions recover 5-17% additional conversions.',
     },
     {
       q: 'Is server-side tagging worth the investment?',
@@ -158,24 +157,10 @@ export default function BenefitsOfServerSideTagging() {
               <span className="text-orange-400">Why Leading Brands Are Making the Switch</span>
             </h1>
             <p className="text-gray-300 text-lg lg:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
-              Ad blockers eat 30-40% of your conversion data. Browser restrictions shorten cookies to 7 days.
-              Your ad platforms are optimizing on incomplete signals. Server-side tagging fixes all of this.
+              Ad blockers hide some of your conversions. Browser restrictions shorten cookies to 7 days.
+              Your ad platforms are optimizing on incomplete signals. Server-side tagging helps recover some of that signal.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=tracking"
-                className="btn-primary text-center inline-flex items-center justify-center gap-2 group"
-              >
-                Book a $150 Debug Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/server-side-tagging-guide"
-                className="bg-white/10 text-white border-2 border-white/20 px-7 py-3.5 rounded-md font-heading font-semibold transition-all hover:bg-white/20 text-center"
-              >
-                Read the Full Technical Guide
-              </Link>
-            </div>
+            <QuoteCtas more={{ href: '/server-side-tagging-guide', label: 'Read the full technical guide' }} />
           </motion.div>
 
           {/* Stats Bar */}
@@ -183,13 +168,12 @@ export default function BenefitsOfServerSideTagging() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.6 }}
-            className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-16 max-w-4xl mx-auto"
+            className="grid sm:grid-cols-3 gap-4 mt-16 max-w-4xl mx-auto"
           >
             {[
-              { value: '+38%', label: 'Attribution Accuracy' },
-              { value: '30-40%', label: 'More Conversions Captured' },
-              { value: '+46%', label: 'Google Ads Conversions' },
-              { value: '+90%', label: 'Meta CAPI Conversions' },
+              { value: '13%', label: 'Lower cost per result, CAPI + Pixel (Meta, 2022)' },
+              { value: '5–17%', label: 'More conversions, Enhanced Conversions (Google)' },
+              { value: '7 days', label: 'Safari limit on browser-set cookies' },
             ].map((stat, i) => (
               <div key={i} className="text-center bg-white/5 border border-white/10 rounded-xl p-4">
                 <p className="text-2xl lg:text-3xl font-heading font-bold text-orange-400">
@@ -207,7 +191,7 @@ export default function BenefitsOfServerSideTagging() {
         <div className="content-container">
           <div className="max-w-4xl mx-auto">
             <p className="text-gray-700 text-base leading-relaxed">
-              <strong>The main benefits of server-side tagging</strong> are: capturing <strong>30-40% more conversion data</strong> by bypassing ad blockers and browser restrictions, improving website performance by <strong>40-60%</strong> through reduced client-side JavaScript, ensuring <strong>GDPR/CCPA privacy compliance</strong> with centralized data control, extending first-party cookie lifespans from <strong>7 days to 400+ days</strong>, improving ad platform performance (Google reports <strong>+46% conversions</strong>, Meta reports <strong>+90% conversions</strong>), and enabling server-level data enrichment before vendor transmission. Server-side tagging routes tracking data through your own server instead of loading scripts in the browser, giving you full control over what data reaches third-party platforms.
+              <strong>The main benefits of server-side tagging</strong> are: capturing <strong>more complete conversion data</strong>, improving website performance through reduced client-side JavaScript, ensuring <strong>GDPR/CCPA privacy compliance</strong> with centralized data control, extending first-party cookie lifespans from <strong>7 days to 400+ days</strong>, improving ad platform performance (Google reports <strong>5-17% more conversions</strong> with Enhanced Conversions, and a 2022 Meta study found <strong>13% lower cost per result</strong> with CAPI and the Pixel together), and enabling server-level data enrichment before vendor transmission. Server-side tagging routes tracking data through your own server instead of loading scripts in the browser, giving you full control over what data reaches third-party platforms.
             </p>
           </div>
         </div>
@@ -394,12 +378,12 @@ export default function BenefitsOfServerSideTagging() {
               {
                 client: 'B2B SaaS Company',
                 result: '35% Lower CPL',
-                detail: '40% more conversion signal through server-side Meta CAPI and Google Ads Enhanced Conversions.',
+                detail: 'More conversion signal through server-side Meta CAPI and Google Ads Enhanced Conversions.',
               },
               {
                 client: 'E-commerce (Shopify)',
-                result: '+90% Meta Conversions',
-                detail: 'Server-side CAPI implementation captured conversions blocked by iOS privacy and ad blockers.',
+                result: 'Server-Side CAPI Live',
+                detail: 'Server-side CAPI implementation to recover conversions lost to iOS privacy limits and ad blockers.',
               },
             ].map((cs, i) => (
               <motion.div
@@ -477,26 +461,12 @@ export default function BenefitsOfServerSideTagging() {
             viewport={{ once: true }}
             variants={fadeIn}
           >
-            <h2 className="text-white mb-4">Ready to Capture 30-40% More Conversions?</h2>
+            <h2 className="text-white mb-4">Ready to Recover Lost Conversions?</h2>
             <p className="text-blue-100 text-lg mb-8 max-w-2xl mx-auto">
               Book a 1-hour Tracking Debug Session ($150 USD). Bring your broken GTM, sGTM or GA4 setup, we debug it
               live, and you leave with it working or with a clear plan for what&apos;s left. The $150 is credited toward your project if you go ahead.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=tracking"
-                className="bg-orange-500 text-white px-8 py-4 rounded-md font-heading font-semibold hover:bg-orange-600 transition-all shadow-lg inline-flex items-center justify-center gap-2 group"
-              >
-                Book a $150 Debug Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/managed-tracking"
-                className="bg-white/10 text-white border-2 border-white/20 px-8 py-4 rounded-md font-heading font-semibold hover:bg-white/20 transition-all text-center"
-              >
-                See Managed Tracking Plans
-              </Link>
-            </div>
+            <QuoteCtas more={{ href: '/managed-tracking', label: 'See managed tracking plans' }} />
           </motion.div>
         </div>
       </section>

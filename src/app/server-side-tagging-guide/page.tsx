@@ -5,6 +5,7 @@ import BenefitsCountrySection from '@/components/guide/BenefitsCountrySection';
 import PlatformComparison from '@/components/guide/PlatformComparison';
 import ROICalculator from '@/components/guide/ROICalculator';
 import CountryPlaybooks from '@/components/guide/CountryPlaybooks';
+import { IMPLEMENTATION_COST } from '@/data/quoteRules';
 
 const navItems = [
   { id: 'executive-summary', label: 'Executive Summary' },
@@ -44,9 +45,9 @@ export default function ServerSideTaggingGuidePage() {
 
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6">
-                  <div className="text-3xl font-bold text-[#1d4ed8]">30-40%</div>
+                  <div className="text-3xl font-bold text-[#1d4ed8]">First-party</div>
                   <div className="text-sm font-semibold text-gray-900 mt-2">Recapture Lost Data</div>
-                  <div className="text-xs text-gray-500 mt-1">Recovery of conversion data blocked by ad blockers</div>
+                  <div className="text-xs text-gray-500 mt-1">Less data lost to browser limits and some ad blockers</div>
                 </div>
                 <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6">
                   <div className="text-3xl font-bold text-[#1d4ed8]">2x</div>
@@ -54,14 +55,14 @@ export default function ServerSideTaggingGuidePage() {
                   <div className="text-xs text-gray-500 mt-1">Meta ROAS doubled for Petrol Industries</div>
                 </div>
                 <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6">
-                  <div className="text-3xl font-bold text-[#1d4ed8]">40-60%</div>
+                  <div className="text-3xl font-bold text-[#1d4ed8]">Fewer</div>
                   <div className="text-sm font-semibold text-gray-900 mt-2">Boost Performance</div>
-                  <div className="text-xs text-gray-500 mt-1">Faster page loads with reduced JS</div>
+                  <div className="text-xs text-gray-500 mt-1">Third-party scripts in the browser</div>
                 </div>
                 <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6">
                   <div className="text-3xl font-bold text-[#1d4ed8]">Future</div>
                   <div className="text-sm font-semibold text-gray-900 mt-2">Privacy-First</div>
-                  <div className="text-xs text-gray-500 mt-1">Resilient to cookie deprecation</div>
+                  <div className="text-xs text-gray-500 mt-1">Works with short cookie lifetimes</div>
                 </div>
               </div>
             </section>
@@ -84,7 +85,7 @@ export default function ServerSideTaggingGuidePage() {
                 </div>
                 <div className="p-6">
                   <p className="text-gray-600 leading-relaxed mb-4">
-                    Traditional client-side tracking faces unprecedented challenges. Ad blockers affect 30-40% of users, browsers restrict third-party cookies, and privacy regulations demand compliance. The result? Critical data loss undermining marketing decisions.
+                    Traditional client-side tracking faces unprecedented challenges. Some visitors use ad blockers, Safari and Firefox restrict third-party cookies, and privacy regulations demand compliance. The result? Critical data loss undermining marketing decisions.
                   </p>
                   <p className="text-gray-600 leading-relaxed">
                     Server-side tagging solves this by routing data through your controlled server before reaching platforms, bypassing browser restrictions while maintaining compliance and improving accuracy.
@@ -202,7 +203,7 @@ export default function ServerSideTaggingGuidePage() {
                 {/* Table Rows */}
                 {[
                   { aspect: 'Data Processing', client: 'Browser executes JavaScript', server: 'Server processes requests' },
-                  { aspect: 'Performance Impact', client: 'Increases page load by 1-3s', server: 'Reduces load time by 40-60%' },
+                  { aspect: 'Performance Impact', client: 'Increases page load by 1-3s', server: 'Fewer scripts to load' },
                   { aspect: 'Ad Blocker Resistance', client: '20-30% data loss', server: '95%+ data capture' },
                   { aspect: 'Data Control', client: 'Third-party scripts dictate collection', server: 'Full governance over data flows' },
                   { aspect: 'Privacy Compliance', client: 'Limited control, potential PII leaks', server: 'Complete data sanitization, consent enforcement' },
@@ -266,7 +267,7 @@ export default function ServerSideTaggingGuidePage() {
               <div className="mb-12">
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Website Performance</h3>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  Eliminating client-side JavaScript execution delivers 40-60% faster page loads and improves Core Web Vitals scores by 25-35%.
+                  Eliminating client-side JavaScript execution can speed up page loads and improve Core Web Vitals.
                 </p>
 
                 <div className="grid grid-cols-3 gap-4">
@@ -292,7 +293,7 @@ export default function ServerSideTaggingGuidePage() {
               <div>
                 <h3 className="text-xl font-semibold text-gray-900 mb-4">Campaign Ads Performance</h3>
                 <p className="text-gray-600 leading-relaxed mb-6">
-                  Server-side implementations yield 30-40% more accurate data by bypassing ad blockers and browser restrictions.
+                  Server-side implementations reduce the data lost to browser restrictions and some ad blockers.
                 </p>
 
                 <div className="grid grid-cols-3 gap-4">
@@ -478,7 +479,7 @@ export default function ServerSideTaggingGuidePage() {
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-3">Implementation Investment</h3>
                   <p className="text-gray-600 text-sm leading-relaxed">
-                    Initial setup costs typically range from $5,000–$15,000 for mid-market deployments. Monthly operational expenses average $500–$2,000 for cloud hosting and maintenance.
+                    {IMPLEMENTATION_COST}
                   </p>
                 </div>
                 <div>
@@ -515,18 +516,10 @@ export default function ServerSideTaggingGuidePage() {
                 </div>
                 <div className="p-6">
               <p className="text-gray-600 leading-relaxed mb-8">
-                Server-side tagging adoption accelerated 180% in 2024–2025 as Chrome solidified third-party cookie restrictions. By 2027, 65% of enterprise digital marketing stacks will rely on server-side architectures.
+                Google dropped its plan to phase out third-party cookies in Chrome, but Safari and Firefox still restrict them, and consent rules keep tightening. First-party, server-side collection works under all of these conditions.
               </p>
 
-              <div className="grid grid-cols-3 gap-4">
-                <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6 text-center">
-                  <div className="text-3xl font-bold text-[#1d4ed8]">180%</div>
-                  <div className="text-sm text-gray-600 mt-2">Adoption growth 2024-2025</div>
-                </div>
-                <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6 text-center">
-                  <div className="text-3xl font-bold text-[#1d4ed8]">65%</div>
-                  <div className="text-sm text-gray-600 mt-2">Enterprise adoption by 2027</div>
-                </div>
+              <div className="grid grid-cols-1 gap-4">
                 <div className="bg-[#eff6ff] border border-[#bfdbfe] rounded-xl p-6 text-center">
                   <div className="text-3xl font-bold text-[#1d4ed8]">2025</div>
                   <div className="text-sm text-gray-600 mt-2">US opt-out signals enforced</div>
@@ -583,16 +576,16 @@ export default function ServerSideTaggingGuidePage() {
 
                 <div className="flex gap-4">
                   <Link
-                    href="/book-audit"
+                    href="/quote"
                     className="px-6 py-3 bg-orange-500 text-white font-semibold rounded-lg hover:bg-orange-600 transition-colors shadow-lg hover:shadow-orange-500/25"
                   >
-                    Get Started Today
+                    Get a price
                   </Link>
                   <Link
-                    href="/book-audit"
+                    href="/book-audit?service=tracking"
                     className="px-6 py-3 bg-white text-gray-800 font-semibold rounded-lg hover:bg-gray-50 transition-colors border border-gray-200"
                   >
-                    Schedule Consultation
+                    Book a $150 debug session
                   </Link>
                 </div>
 

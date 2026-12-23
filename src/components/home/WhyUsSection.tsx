@@ -7,12 +7,10 @@ const WhyUsSection: React.FC = () => {
     "Run by a senior data engineer — not a sales team",
     "10 years building tracking & data infrastructure for enterprise ad campaigns",
     "You work directly with the engineer (No Account Managers)",
-    "Proven Results: 30-40% More Conversions Captured",
     "Enterprise-Grade Engineering (GCP/BigQuery)",
     "No Vendor Lock-in (Own Your Data)",
     "Custom SA360, DV360, and Floodlight integrations",
-    "10x more customizable than Supermetrics/Funnel",
-    "Costs 80% less long term than enterprise SaaS"
+    "10x more customizable than Supermetrics/Funnel"
   ];
 
   return (

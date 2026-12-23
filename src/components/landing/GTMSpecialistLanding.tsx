@@ -17,6 +17,8 @@ import {
 import Link from 'next/link';
 import { useState } from 'react';
 import TestimonialsSection from '@/components/testimonials/TestimonialsSection';
+import QuoteCtas from '@/components/cta/QuoteCtas';
+import { OWN_CLOUD_BUILD, PLANS, usd } from '@/data/quoteRules';
 
 interface FAQ {
   q: string;
@@ -49,7 +51,7 @@ export default function GTMSpecialistLanding() {
       icon: HiServer,
       title: 'Server-Side GTM Implementation',
       description:
-        'Full server-side Google Tag Manager setup with conversion APIs. Capture 30-40% more conversions by bypassing ad blockers and ITP restrictions.',
+        'Full server-side Google Tag Manager setup with conversion APIs. Reduces the data lost to browser restrictions and some ad blockers.',
       deliverables: [
         'Server-side GTM container (Cloud Run)',
         'Google Ads Enhanced Conversions',
@@ -146,7 +148,7 @@ export default function GTMSpecialistLanding() {
     },
     {
       q: 'How much does it cost to hire a Google Tag Manager expert?',
-      a: 'It depends on scope. A GTM audit and fix typically costs $1,500-$5,000. Full server-side GTM with conversion APIs typically runs $4,000-$15,000. Ongoing managed tracking plans start at $300/month. I quote transparent, fixed prices — no hourly billing surprises. Book a 1-hour paid debug session ($150) and I scope larger projects after that session.',
+      a: `It depends on scope. A GTM audit and fix typically costs $1,500-$5,000. Server-side GTM with conversion APIs starts at ${usd(PLANS.starter.setupFrom)} for setup on a managed plan, or typically runs ${OWN_CLOUD_BUILD} when built in your own Google Cloud. Ongoing managed tracking plans start at ${usd(PLANS.starter.monthly)}/month. I quote transparent, fixed prices — no hourly billing surprises. Book a 1-hour paid debug session ($150) and I scope larger projects after that session.`,
     },
     {
       q: 'Do I need a GTM specialist or can I do it myself?',
@@ -197,21 +199,7 @@ export default function GTMSpecialistLanding() {
               Stop losing conversions to broken tags and incomplete tracking. You work directly with a senior specialist with 10 years
               of experience building measurement infrastructure for DTC brands, agencies, and enterprises.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=tracking"
-                className="btn-primary text-center inline-flex items-center justify-center gap-2 group"
-              >
-                Book a $150 Debug Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/case-studies"
-                className="bg-white/10 text-white border-2 border-white/20 px-7 py-3.5 rounded-md font-heading font-semibold transition-all hover:bg-white/20 text-center"
-              >
-                See the Results
-              </Link>
-            </div>
+            <QuoteCtas more={{ href: '/case-studies', label: 'See past projects' }} />
 
             {/* Trust Signals */}
             <div className="flex flex-wrap gap-6 justify-center mt-12 text-gray-400 text-sm">
@@ -237,7 +225,7 @@ export default function GTMSpecialistLanding() {
         <div className="content-container">
           <div className="max-w-4xl mx-auto">
             <p className="text-gray-700 text-base leading-relaxed">
-              <strong>A Google Tag Manager specialist</strong> implements and manages tracking tags, conversion pixels, and analytics scripts across your website using GTM. Services include GTM container audits and fixes, server-side GTM implementation with Meta CAPI and Google Ads Enhanced Conversions, GA4 migration, e-commerce tracking for Shopify and WooCommerce, Consent Mode v2 setup, and cross-domain tracking. How much conversion signal you recover depends on how much your current setup is losing: Google reports Enhanced Conversions recover <strong>5-17% additional conversions</strong>, and Meta reports around <strong>13% lower cost per action</strong> for advertisers running the Conversions API alongside the Pixel. A GTM audit costs <strong>$1,500-$5,000</strong>, full server-side implementation typically runs <strong>$4,000-$15,000</strong>, and managed tracking plans start at <strong>$300/month</strong>.
+              <strong>A Google Tag Manager specialist</strong> implements and manages tracking tags, conversion pixels, and analytics scripts across your website using GTM. Services include GTM container audits and fixes, server-side GTM implementation with Meta CAPI and Google Ads Enhanced Conversions, GA4 migration, e-commerce tracking for Shopify and WooCommerce, Consent Mode v2 setup, and cross-domain tracking. How much conversion signal you recover depends on how much your current setup is losing: Google reports Enhanced Conversions recover <strong>5-17% additional conversions</strong>, and Meta reports around <strong>13% lower cost per action</strong> for advertisers running the Conversions API alongside the Pixel. A GTM audit costs <strong>$1,500-$5,000</strong>, server-side setup starts at <strong>{usd(PLANS.starter.setupFrom)}</strong> on a managed plan (typically <strong>{OWN_CLOUD_BUILD}</strong> built in your own Google Cloud), and managed tracking plans start at <strong>{usd(PLANS.starter.monthly)}/month</strong>.
             </p>
           </div>
         </div>
@@ -375,14 +363,14 @@ export default function GTMSpecialistLanding() {
                   <td className="px-6 py-4 text-gray-600">New GA4 migration and e-commerce tracking</td>
                 </tr>
                 <tr className="bg-white">
-                  <td className="px-6 py-4 font-semibold text-navy-900">Server-Side GTM (Full)</td>
-                  <td className="px-6 py-4 text-orange-600 font-bold whitespace-nowrap">$4,000 – $15,000</td>
+                  <td className="px-6 py-4 font-semibold text-navy-900">Server-Side GTM (your own Google Cloud)</td>
+                  <td className="px-6 py-4 text-orange-600 font-bold whitespace-nowrap">{OWN_CLOUD_BUILD}</td>
                   <td className="px-6 py-4 text-gray-700 whitespace-nowrap">3–4 weeks</td>
                   <td className="px-6 py-4 text-gray-600">Meta CAPI, Enhanced Conversions, ad blocker bypass</td>
                 </tr>
                 <tr className="bg-gray-50">
-                  <td className="px-6 py-4 font-semibold text-navy-900">Managed Tracking</td>
-                  <td className="px-6 py-4 text-orange-600 font-bold whitespace-nowrap">From $300/month</td>
+                  <td className="px-6 py-4 font-semibold text-navy-900">Server-Side GTM (managed)</td>
+                  <td className="px-6 py-4 text-orange-600 font-bold whitespace-nowrap">From {usd(PLANS.starter.monthly)}/month<br />+ setup from {usd(PLANS.starter.setupFrom)}</td>
                   <td className="px-6 py-4 text-gray-700 whitespace-nowrap">Ongoing</td>
                   <td className="px-6 py-4 text-gray-600">Monitoring, maintenance, monthly fixes</td>
                 </tr>
@@ -402,10 +390,10 @@ export default function GTMSpecialistLanding() {
 
           <div className="mt-8 text-center">
             <Link
-              href="/book-audit?service=tracking"
+              href="/quote"
               className="btn-primary inline-flex items-center justify-center gap-2 group"
             >
-              Get a Fixed-Price Quote
+              Get a price
               <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
@@ -534,21 +522,7 @@ export default function GTMSpecialistLanding() {
               Book a 1-hour Tracking Debug Session ($150 USD). Bring your broken GTM, sGTM or GA4 setup, we debug it
               live, and you leave with it working or with a clear plan for what&apos;s left. The $150 is credited toward your project if you go ahead.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=tracking"
-                className="bg-orange-500 text-white px-8 py-4 rounded-md font-heading font-semibold hover:bg-orange-600 transition-all shadow-lg inline-flex items-center justify-center gap-2 group"
-              >
-                Book a $150 Debug Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/services"
-                className="bg-white/10 text-white border-2 border-white/20 px-8 py-4 rounded-md font-heading font-semibold hover:bg-white/20 transition-all text-center"
-              >
-                View All Services
-              </Link>
-            </div>
+            <QuoteCtas more={{ href: '/services', label: 'View all services' }} />
           </motion.div>
         </div>
       </section>

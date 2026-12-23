@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Server-Side Tagging Guide 2026 | Complete Implementation Guide',
-  description: 'Comprehensive server-side tagging guide covering GTM server containers, data recovery (30-40%), privacy compliance (GDPR, CCPA), platform comparison, and ROI calculator. Learn how to implement server-side tracking for better data accuracy.',
+  description: 'Comprehensive server-side tagging guide covering GTM server containers, data recovery, privacy compliance (GDPR, CCPA), platform comparison, and ROI calculator. Learn how to implement server-side tracking for better data accuracy.',
   keywords: [
     'server-side tagging',
     'server-side GTM',
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Server-Side Tagging Guide 2026 | Complete Implementation Guide',
-    description: 'Learn how server-side tagging recovers 30-40% of lost conversion data, improves site speed by 40-60%, and ensures privacy compliance. Includes ROI calculator and platform comparison.',
+    description: 'Learn how server-side tagging recovers lost conversion data, reduces browser scripts, and ensures privacy compliance. Includes ROI calculator and platform comparison.',
     type: 'article',
     url: '/server-side-tagging-guide',
     images: [
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Server-Side Tagging Guide 2026 | TagSpecialist',
-    description: 'Recover 30-40% lost data, improve site speed 40-60%, ensure GDPR/CCPA compliance with server-side tagging.'
+    description: 'Recover lost conversion data, reduce browser scripts, support GDPR/CCPA compliance with server-side tagging.'
   },
   alternates: {
     canonical: '/server-side-tagging-guide'
@@ -86,7 +86,7 @@ const jsonLd = {
           name: 'What is server-side tagging?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Server-side tagging is a data collection method where tracking requests are routed through your own server before being sent to analytics and advertising platforms. This bypasses browser restrictions, ad blockers, and improves data accuracy by 30-40%.'
+            text: 'Server-side tagging is a data collection method where tracking requests are routed through your own server before being sent to analytics and advertising platforms. First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers.'
           }
         },
         {
@@ -94,7 +94,7 @@ const jsonLd = {
           name: 'How much data can server-side tagging recover?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Server-side tagging typically recovers 30-40% of conversion data that is lost due to ad blockers, browser privacy features, and cookie restrictions. Some implementations have seen up to 78% data recovery rates.'
+            text: 'It depends on how much signal your current setup is losing. Google reports Enhanced Conversions recover 5-17% additional conversions.'
           }
         },
         {
@@ -118,7 +118,7 @@ const jsonLd = {
           name: 'How does server-side tagging improve website performance?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'By moving tracking scripts from the browser to the server, server-side tagging reduces JavaScript execution on the client side, improving page load times by 40-60% and Core Web Vitals scores by 25-35%.'
+            text: 'By moving tracking scripts from the browser to the server, server-side tagging reduces JavaScript execution on the client side, which can improve page load times and Core Web Vitals.'
           }
         }
       ]

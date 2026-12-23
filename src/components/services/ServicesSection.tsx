@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { HiDatabase, HiArrowRight, HiLightningBolt, HiCheckCircle, HiBookOpen } from 'react-icons/hi';
 import { IconType } from 'react-icons';
+import { BIGQUERY_MONTHLY, OWN_CLOUD_BUILD, PLANS, usd } from '@/data/quoteRules';
 
 interface BuyOption {
     label: string;
@@ -39,7 +40,7 @@ const services: Service[] = [
         icon: HiLightningBolt,
         tag: 'Main service',
         description:
-            'Your conversions go from your own subdomain straight to Meta, Google Ads and GA4, so ad blockers and browser limits stop eating them.',
+            'Your conversions go from your own subdomain straight to Meta, Google Ads and GA4, which reduces the data lost to browser restrictions and some ad blockers.',
         features: [
             'Server-side GTM on your own first-party subdomain',
             'Meta Conversions API and Google Ads Enhanced Conversions',
@@ -51,15 +52,15 @@ const services: Service[] = [
         options: [
             {
                 label: 'Managed',
-                price: 'From $300/mo',
-                note: 'Plus one-time setup from $1,000. I host, monitor and maintain it.',
-                cta: 'Get a quote in 2 min',
+                price: `From ${usd(PLANS.starter.monthly)}/mo`,
+                note: `Plus one-time setup from ${usd(PLANS.starter.setupFrom)}. I host, monitor and maintain it.`,
+                cta: 'Get a price',
                 href: '/quote',
                 primary: true,
             },
             {
                 label: 'Built in your Google Cloud',
-                price: '$4K–15K',
+                price: OWN_CLOUD_BUILD,
                 note: 'You own the infrastructure. Fixed quote after a $150 session.',
                 cta: 'Book a $150 session',
                 href: '/book-audit?service=tracking',
@@ -84,9 +85,9 @@ const services: Service[] = [
         options: [
             {
                 label: 'Add to a managed plan',
-                price: '+$200/mo',
+                price: `+${usd(BIGQUERY_MONTHLY)}/mo`,
                 note: 'GA4 export, reporting tables and dashboard upkeep.',
-                cta: 'Get a quote in 2 min',
+                cta: 'Get a price',
                 href: '/quote',
                 primary: true,
             },
@@ -106,9 +107,9 @@ const ServicesSection: React.FC = () => {
         <section id="services" className="pt-20 pb-10 bg-white">
             <div className="container mx-auto px-4">
                 <div className="text-center mb-12">
-                    <h2 className="text-4xl md:text-5xl font-extrabold text-navy-900 mb-4 uppercase tracking-tighter">
-                        Two Services, Done Properly
-                    </h2>
+                    <h1 className="text-4xl md:text-5xl font-extrabold text-navy-900 mb-4 uppercase tracking-tighter">
+                        Server-Side Tracking and BigQuery Services
+                    </h1>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                         Server-side tracking is what I build every day. BigQuery is how you get more out of the data it collects.
                     </p>

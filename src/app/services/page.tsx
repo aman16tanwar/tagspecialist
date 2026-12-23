@@ -5,17 +5,18 @@ import PricingSection from '@/components/pricing/PricingSection';
 import TestimonialsSection from '@/components/testimonials/TestimonialsSection';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
+import { BIGQUERY_MONTHLY, OWN_CLOUD_BUILD, PLANS, usd } from '@/data/quoteRules';
 
 export const metadata: Metadata = {
   title: 'Server-Side Tracking & BigQuery Marketing Data Services',
-  description: 'Two services: server-side tracking (Meta CAPI, Google Ads Enhanced Conversions, GA4) managed from $300/month, and BigQuery marketing data that joins GA4 with your CRM.',
+  description: `Two services: server-side tracking (Meta CAPI, Google Ads Enhanced Conversions, GA4) managed from ${usd(PLANS.starter.monthly)}/month, and BigQuery marketing data that joins GA4 with your CRM.`,
   keywords: 'server-side tracking services, GA4 implementation, BigQuery data warehouse, GTM specialist services, conversion tracking, Meta CAPI, data engineering services',
   alternates: {
     canonical: '/services',
   },
   openGraph: {
     title: 'Server-Side Tracking & BigQuery Marketing Data | Tag Specialist',
-    description: 'Server-side tracking managed from $300/month, plus BigQuery marketing data that joins GA4 with your CRM.',
+    description: `Server-side tracking managed from ${usd(PLANS.starter.monthly)}/month, plus BigQuery marketing data that joins GA4 with your CRM.`,
     type: 'website',
     url: '/services',
   },
@@ -39,7 +40,7 @@ export default function ServicesPage() {
           {
             '@type': 'Offer',
             name: 'Server-Side Tracking',
-            description: 'Server-side GTM on your own subdomain with Meta CAPI, Google Ads Enhanced Conversions, GA4 and Consent Mode v2. Managed plans from $300/month, or built in your own Google Cloud.',
+            description: `Server-side GTM on your own subdomain with Meta CAPI, Google Ads Enhanced Conversions, GA4 and Consent Mode v2. Managed plans from ${usd(PLANS.starter.monthly)}/month, or built in your own Google Cloud.`,
           },
           {
             '@type': 'Offer',
@@ -56,7 +57,7 @@ export default function ServicesPage() {
             name: 'What server-side tracking services do you offer?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Full server-side GTM implementation including Google Ads Enhanced Conversions, Meta Conversion API (CAPI), ad blocker bypass, first-party identity stitching, cross-channel attribution, and Consent Mode v2. Managed plans start at $300/month plus a one-time setup from $1,000. Projects built in your own Google Cloud are fixed-quoted after a $150 paid session and typically run $4,000-$15,000.',
+              text: `Full server-side GTM implementation including Google Ads Enhanced Conversions, Meta Conversion API (CAPI), ad blocker bypass, first-party identity stitching, cross-channel attribution, and Consent Mode v2. Managed plans start at ${usd(PLANS.starter.monthly)}/month plus a one-time setup from ${usd(PLANS.starter.setupFrom)}. Projects built in your own Google Cloud typically run ${OWN_CLOUD_BUILD} and are fixed-quoted after a $150 paid session.`,
             },
           },
           {
@@ -64,7 +65,7 @@ export default function ServicesPage() {
             name: 'How much does BigQuery marketing data cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'BigQuery reporting can be added to any managed tracking plan for $200/month. Larger work, such as joining CRM data with GA4 or sending closed deals back to the ad platforms, is fixed-quoted after a $150 paid session. BigQuery runs in your own Google Cloud account, so the data stays yours.',
+              text: `BigQuery reporting can be added to any managed tracking plan for ${usd(BIGQUERY_MONTHLY)}/month. Larger work, such as joining CRM data with GA4 or sending closed deals back to the ad platforms, is fixed-quoted after a $150 paid session. BigQuery runs in your own Google Cloud account, so the data stays yours.`,
             },
           },
           {

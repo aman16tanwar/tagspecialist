@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { HiArrowRight, HiTrendingUp, HiTrendingDown } from 'react-icons/hi';
 import Link from 'next/link';
+import { PLANS, usd } from '@/data/quoteRules';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -213,14 +214,14 @@ export default function BeforeAfterDashboard() {
             <div className="text-center sm:text-left">
               <p className="font-bold text-lg">Want this for your account?</p>
               <p className="text-gray-400 text-sm">
-                $1,500 setup + $300/mo managed hosting — delivered in 1 week.
+                Setup from {usd(PLANS.starter.setupFrom)} + {usd(PLANS.starter.monthly)}/mo managed hosting — delivered in 1 week.
               </p>
             </div>
             <Link
-              href="/book-audit?service=conversion-api"
+              href="/quote"
               className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold px-6 py-3 rounded-md transition-colors whitespace-nowrap group"
             >
-              Book a Paid Session
+              Get a price
               <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

@@ -1,7 +1,7 @@
-// Pricing rules for the server-side quote configurator.
+// Single source of truth for pricing. Every page, FAQ, schema block and the quote tool
+// reads plan prices from here. Change a price here, never in a component.
 //
-// ⚠️ ALL NUMBERS ARE PLACEHOLDERS. Edit this file, not the component.
-// Hours/cost logic stays internal: the UI only ever shows the final range,
+// Per-answer setup costs stay internal: the UI only ever shows the final range,
 // the recommended plan and the monthly fee, never per-item amounts.
 
 export type PlanId = 'starter' | 'growth' | 'multi';
@@ -11,6 +11,7 @@ export interface Plan {
   name: string;
   monthly: number; // USD
   monthlyPrefix?: string; // e.g. "from"
+  setupFrom: number; // USD, one-time. Also the lowest setup price a quote can show.
   blurb: string;
   includes: string[]; // what the monthly fee covers, shown on the quote result
 }
@@ -20,6 +21,7 @@ export const PLANS: Record<PlanId, Plan> = {
     id: 'starter',
     name: 'Starter',
     monthly: 300,
+    setupFrom: 1000,
     blurb: 'One site, GA4 plus Meta CAPI and Google Ads Enhanced Conversions.',
     includes: [
       'Server-side GTM hosting on your own first-party subdomain',
@@ -35,6 +37,7 @@ export const PLANS: Record<PlanId, Plan> = {
     id: 'growth',
     name: 'Growth',
     monthly: 550,
+    setupFrom: 1500,
     blurb: 'Several ad platforms, Consent Mode and weekly monitoring.',
     includes: [
       'Server-side GTM hosting for up to 3 sites',
@@ -52,6 +55,7 @@ export const PLANS: Record<PlanId, Plan> = {
     name: 'Multi-property',
     monthly: 950,
     monthlyPrefix: 'from',
+    setupFrom: 2500,
     blurb: 'Multiple sites, booking engines or Floodlight.',
     includes: [
       'Server-side GTM hosting for 4+ sites or booking engines',
@@ -65,6 +69,30 @@ export const PLANS: Record<PlanId, Plan> = {
     ],
   },
 };
+
+export const usd = (n: number) =>
+  `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2 })}`;
+
+/** "$300" or "from $950". */
+export const monthlyPrice = (p: Plan) => `${p.monthlyPrefix ? `${p.monthlyPrefix} ` : ''}${usd(p.monthly)}`;
+
+/** BigQuery reporting add-on, per month, on any plan. */
+export const BIGQUERY_MONTHLY = 200;
+
+export const BILLING_TERMS = 'USD, billed monthly in advance. 3-month minimum.';
+
+/** Builds in the client's own Google Cloud account. Not a managed plan. */
+export const OWN_CLOUD_BUILD = '$4,000–$15,000';
+
+/** The approved answer to "what does implementation cost?", used in copy, FAQs and schema. */
+export const IMPLEMENTATION_COST = `One-time setup starts at ${usd(PLANS.starter.setupFrom)} for a single site. Larger or custom builds are quoted at a fixed price after scoping. Ongoing managed tracking starts at ${usd(PLANS.starter.monthly)}/month.`;
+
+/** Partner discounts off the monthly fee. */
+export const PARTNER_DISCOUNT = { affiliate: 0.15, agency: 0.25, enterprise: 0.35 } as const;
+
+/** What a partner keeps per client per month, lowest plan to highest: "$45–142.50". */
+export const partnerMargin = (low: number, high: number = low) =>
+  `${usd(PLANS.starter.monthly * low)}–${usd(PLANS.multi.monthly * high).slice(1)}`;
 
 /** What the BigQuery reporting add-on covers each month. */
 export const BIGQUERY_INCLUDES = [
@@ -101,7 +129,6 @@ export interface Option {
   monthlyLabel?: string; // shown in the monthly breakdown
   plan?: PlanId; // minimum plan this answer requires
   needsScoping?: boolean; // can't be priced honestly up front
-  custom?: string; // shown as "quoted at scoping" line item
   note?: string; // caveat shown on the result
   access?: string[]; // access-checklist item ids
   lowSpend?: boolean; // managed tracking probably isn't worth it at this spend
@@ -114,7 +141,6 @@ export interface Question {
   label: string;
   help?: string;
   multi?: boolean;
-  optional?: boolean;
   showIf?: (a: Answers) => boolean;
   options: Option[];
 }
@@ -124,14 +150,11 @@ export type Answers = Record<string, string | string[] | undefined>;
 export const SECTIONS = [
   { id: 'setup', title: 'Your setup' },
   { id: 'platforms', title: 'Ad platforms' },
-  { id: 'data', title: 'Data (optional)' },
+  { id: 'data', title: 'Data' },
 ] as const;
 
-const has = (a: Answers, q: string, v: string) => {
-  const x = a[q];
-  return Array.isArray(x) ? x.includes(v) : x === v;
-};
-
+// Five questions at most. GTM, GA4, dataLayer, consent and DNS are checked in scoping
+// instead, so the range states what it assumes (QUOTE_ASSUMPTIONS).
 export const QUESTIONS: Question[] = [
   // ── Section 1: current setup ──────────────────────────────
   {
@@ -165,54 +188,7 @@ export const QUESTIONS: Question[] = [
       { value: 'woo', label: 'WooCommerce', setup: 100 },
       { value: 'custom', label: 'Custom ecommerce', setup: 400 },
       { value: 'leadgen', label: 'Lead generation (forms)', setup: 100 },
-      { value: 'hotel', label: 'Hotel with a booking engine', setup: 850, plan: 'growth', access: ['bookingEngine'] },
-    ],
-  },
-  {
-    id: 'engine',
-    section: 'setup',
-    label: 'Which booking engine?',
-    showIf: (a) => a.siteType === 'hotel',
-    options: [
-      { value: 'synxis', label: 'SynXis' },
-      { value: 'cloudbeds', label: 'Cloudbeds' },
-      { value: 'mews', label: 'Mews' },
-      { value: 'siteminder', label: 'SiteMinder' },
-      { value: 'other', label: 'Other', needsScoping: true },
-    ],
-  },
-  {
-    id: 'gtm',
-    section: 'setup',
-    label: 'Do you have Google Tag Manager installed?',
-    options: [
-      { value: 'clean', label: 'Yes, and it’s organized', access: ['gtm'] },
-      { value: 'messy', label: 'Yes, but it’s messy', setup: 350, access: ['gtm'] },
-      { value: 'none', label: 'No', setup: 300 },
-      { value: 'unsure', label: 'Not sure', setup: 200, access: ['gtm'] },
-    ],
-  },
-  {
-    id: 'ga4',
-    section: 'setup',
-    label: 'Is GA4 set up correctly?',
-    help: 'Most sites we review have GA4 issues they don’t know about.',
-    options: [
-      { value: 'good', label: 'Yes, we trust the numbers', access: ['ga4'] },
-      { value: 'off', label: 'Installed, but numbers look off', setup: 550, access: ['ga4'] },
-      { value: 'none', label: 'Not installed', setup: 400 },
-      { value: 'unsure', label: 'Not sure', setup: 600, needsScoping: true, access: ['ga4'] },
-    ],
-  },
-  {
-    id: 'dataLayer',
-    section: 'setup',
-    label: 'Does your site already send purchase/lead events to the dataLayer?',
-    options: [
-      { value: 'yes', label: 'Yes, with full details' },
-      { value: 'partial', label: 'Partly', setup: 350 },
-      { value: 'no', label: 'No', setup: 650, note: 'Your developer may need to add dataLayer code. We provide the spec.' },
-      { value: 'unsure', label: 'Not sure', setup: 350 },
+      { value: 'hotel', label: 'Hotel with a booking engine', setup: 850, plan: 'growth', needsScoping: true, access: ['bookingEngine'] },
     ],
   },
 
@@ -233,33 +209,11 @@ export const QUESTIONS: Question[] = [
       { value: 'floodlight', label: 'Floodlight (CM360)', setup: 600, plan: 'multi', access: ['floodlight'] },
     ],
   },
-  {
-    id: 'consent',
-    section: 'platforms',
-    label: 'Consent Mode v2 / cookie banner?',
-    options: [
-      { value: 'have', label: 'Already set up' },
-      { value: 'need', label: 'Need it', setup: 400, plan: 'growth' },
-      { value: 'unsure', label: 'Not sure', setup: 200 },
-    ],
-  },
-  {
-    id: 'dns',
-    section: 'platforms',
-    label: 'Can you add a DNS record for your domain?',
-    help: 'Needed for a first-party tracking subdomain like sgtm.yoursite.com.',
-    options: [
-      { value: 'yes', label: 'Yes, I can', access: ['dns'] },
-      { value: 'other', label: 'Someone else manages it', setup: 75, access: ['dnsContact'] },
-      { value: 'unsure', label: 'Don’t know', setup: 150, access: ['dnsContact'] },
-    ],
-  },
 
-  // ── Section 3: data & warehouse (optional) ────────────────
+  // ── Section 3: data ───────────────────────────────────────
   {
     id: 'bigquery',
     section: 'data',
-    optional: true,
     label: 'Send your GA4 data to BigQuery?',
     options: [
       { value: 'no', label: 'No thanks' },
@@ -270,72 +224,18 @@ export const QUESTIONS: Question[] = [
         // $200 so Starter + BigQuery = $500. Covers export health checks, cost limits,
         // clean reporting tables and dashboard upkeep. Prices must only go up as
         // services are added, so this stays an add-on rather than a flat bundle.
-        monthly: 200,
+        monthly: BIGQUERY_MONTHLY,
         monthlyLabel: 'BigQuery reporting',
         note: 'BigQuery usage is billed to your own Google Cloud account (usually a few dollars a month).',
         access: ['gcp'],
       },
-      { value: 'have', label: 'Already connected', access: ['gcp'] },
-    ],
-  },
-  {
-    id: 'gcpAccount',
-    section: 'data',
-    optional: true,
-    label: 'Do you have a Google Cloud account?',
-    showIf: (a) => a.bigquery === 'yes' || a.bigquery === 'have' || (!!a.crm && a.crm !== 'none'),
-    options: [
-      { value: 'yes', label: 'Yes, use ours' },
-      {
-        value: 'no',
-        label: 'No, set one up for us',
-        setup: 125,
-        note: 'We create and manage the project for you. The data is yours, and ownership transfers to your Google account whenever you ask.',
-      },
-    ],
-  },
-  {
-    id: 'crm',
-    section: 'data',
-    optional: true,
-    label: 'Connect your CRM data with GA4?',
-    options: [
-      { value: 'none', label: 'No' },
-      { value: 'hubspot', label: 'HubSpot', custom: 'CRM + GA4 join (HubSpot)', access: ['crm'] },
-      { value: 'salesforce', label: 'Salesforce', custom: 'CRM + GA4 join (Salesforce)', access: ['crm'] },
-      { value: 'zoho', label: 'Zoho', custom: 'CRM + GA4 join (Zoho)', access: ['crm'] },
-      { value: 'pms', label: 'Booking engine / PMS', custom: 'Booking/PMS + GA4 join', access: ['crm'] },
-      { value: 'sheet', label: 'Spreadsheet', custom: 'Spreadsheet + GA4 join', access: ['crm'] },
-      { value: 'other', label: 'Other', custom: 'CRM + GA4 join', access: ['crm'] },
-    ],
-  },
-  {
-    id: 'joinKey',
-    section: 'data',
-    optional: true,
-    label: 'Do your CRM records store a GA4 client ID, gclid, or order/booking ID?',
-    help: 'This shared ID is what lets us match CRM records to website visits.',
-    showIf: (a) => !!a.crm && a.crm !== 'none',
-    options: [
-      { value: 'yes', label: 'Yes' },
-      { value: 'no', label: 'No', note: 'The CRM join starts from go-live. Past records can’t be matched without a shared ID.' },
-      { value: 'unsure', label: 'Not sure' },
-    ],
-  },
-  {
-    id: 'crmOutput',
-    section: 'data',
-    optional: true,
-    multi: true,
-    label: 'What do you want from the combined data?',
-    showIf: (a) => !!a.crm && a.crm !== 'none',
-    options: [
-      { value: 'dashboard', label: 'A Looker Studio dashboard' },
-      { value: 'offline', label: 'Send closed deals back to Google Ads / Meta' },
-      { value: 'raw', label: 'Raw tables for our analyst' },
     ],
   },
 ];
+
+/** Shown next to every price range: what the number does and does not cover. */
+export const QUOTE_ASSUMPTIONS =
+  'Assumes GA4, Google Tag Manager and your site’s purchase or lead events already work. If they need fixing, or you need Consent Mode v2 on Starter, I quote that separately before any work starts.';
 
 // ── Access checklist (what the client grants after accepting) ──
 export const ACCESS_ITEMS: Record<string, { label: string; how: string }> = {
@@ -349,11 +249,12 @@ export const ACCESS_ITEMS: Record<string, { label: string; how: string }> = {
   pinterest: { label: 'Pinterest: Ads account access', how: 'Business Manager → Partners' },
   floodlight: { label: 'Campaign Manager 360: Floodlight configuration access', how: 'CM360 → User profiles' },
   dns: { label: 'DNS: add one CNAME or A record', how: 'We send the exact record to add' },
-  dnsContact: { label: 'DNS: contact details for whoever manages your domain', how: 'Your IT person, web host or agency' },
   bookingEngine: { label: 'Booking engine: admin access or a support contact', how: 'Needed for cross-domain tracking' },
   gcp: { label: 'Google Cloud: BigQuery access for our service account', how: 'IAM → grant access (we send the exact roles)' },
-  crm: { label: 'CRM: API access or an export user', how: 'Read-only where possible' },
 };
+
+/** Needed for every build, whatever the answers. */
+const BASE_ACCESS = ['gtm', 'ga4', 'dns'];
 
 // ── Quote calculation ──────────────────────────────────────
 export interface Quote {
@@ -365,7 +266,6 @@ export interface Quote {
   needsScoping: boolean;
   lowSpend: boolean;
   spendFloor: number;
-  customItems: string[];
   notes: string[];
   access: string[];
 }
@@ -380,9 +280,8 @@ export function computeQuote(a: Answers): Quote {
   let needsScoping = false;
   let lowSpend = false;
   let spendFloor = 0;
-  const customItems: string[] = [];
   const notes: string[] = [];
-  const access = new Set<string>();
+  const access = new Set<string>(BASE_ACCESS);
 
   for (const q of visibleQuestions(a)) {
     const raw = a[q.id];
@@ -399,7 +298,6 @@ export function computeQuote(a: Answers): Quote {
       if (o.needsScoping) needsScoping = true;
       if (o.lowSpend) lowSpend = true;
       if (o.spendFloor) spendFloor = o.spendFloor;
-      if (o.custom) customItems.push(o.custom);
       if (o.note) notes.push(o.note);
       o.access?.forEach((x) => access.add(x));
     }
@@ -411,15 +309,17 @@ export function computeQuote(a: Answers): Quote {
   if (platforms.length >= 4) plan = maxPlan(plan, 'multi');
   else if (platforms.length >= 3) plan = maxPlan(plan, 'growth');
 
-  if (has(a, 'crmOutput', 'offline')) customItems.push('Closed deals sent back to the ad platforms');
-
   // Round to clean numbers: ranges should look considered, not computed.
   const round = (n: number) => Math.round(n / 50) * 50;
 
+  // Never quote below the plan's published setup price, and keep the range's width when it is.
+  const setupMin = Math.max(PLANS[plan].setupFrom, round(total * (1 - RANGE_BAND.below)));
+  const width = (1 + RANGE_BAND.above) / (1 - RANGE_BAND.below);
+
   return {
     plan: PLANS[plan],
-    setupMin: round(total * (1 - RANGE_BAND.below)),
-    setupMax: round(total * (1 + RANGE_BAND.above)),
+    setupMin,
+    setupMax: Math.max(round(setupMin * width), round(total * (1 + RANGE_BAND.above))),
     monthly: PLANS[plan].monthly + monthlyAddOns,
     monthlyItems: monthlyItems.length
       ? [{ label: `${PLANS[plan].name} plan`, amount: PLANS[plan].monthly }, ...monthlyItems]
@@ -427,7 +327,6 @@ export function computeQuote(a: Answers): Quote {
     needsScoping,
     lowSpend,
     spendFloor,
-    customItems,
     notes,
     access: Array.from(access),
   };

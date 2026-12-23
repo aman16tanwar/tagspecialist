@@ -14,6 +14,8 @@ import {
   HiChevronUp
 } from 'react-icons/hi';
 import Link from 'next/link';
+import QuoteCtas from '@/components/cta/QuoteCtas';
+import { BIGQUERY_MONTHLY, BILLING_TERMS, META_CAPI_CPR_REDUCTION, OWN_CLOUD_BUILD, PLANS, monthlyPrice, usd } from '@/data/quoteRules';
 
 interface PricingTier {
   name: string;
@@ -34,6 +36,7 @@ interface Stat {
   value: string;
   label: string;
   source: string;
+  href?: string;
 }
 
 export default function ManagedTrackingLanding() {
@@ -41,17 +44,16 @@ export default function ManagedTrackingLanding() {
   const [adSpend, setAdSpend] = useState<number>(5000);
 
   const stats: Stat[] = [
-    { value: '40-70%', label: 'Conversion data lost to blockers', source: 'Industry Average' },
-    { value: '+46%', label: 'Increase in Google Ads conversions', source: 'Google Case Study' },
-    { value: '+90%', label: 'Increase in Meta conversions', source: 'WooCommerce Study' },
-    { value: '-13%', label: 'Lower cost per result', source: 'Meta CAPI Data' },
+    { value: '13%', label: 'Lower cost per result, CAPI + Pixel', source: 'Meta study, 2022', href: 'https://tealium.com/?p=94971' },
+    { value: '5–17%', label: 'More conversions, Enhanced Conversions', source: 'Reported by Google' },
+    { value: `${usd(PLANS.starter.monthly)}/mo`, label: 'Starting price, hosting and monitoring included', source: 'See plans', href: '#pricing' },
   ];
 
   const pricingTiers: PricingTier[] = [
     {
       name: 'Starter',
-      price: '$300',
-      setupFee: 'from $1,000',
+      price: monthlyPrice(PLANS.starter),
+      setupFee: `from ${usd(PLANS.starter.setupFrom)}`,
       description: '1 site, GA4 plus Meta and Google Ads',
       bestFor: 'Single-brand stores and lead-gen sites',
       features: [
@@ -66,8 +68,8 @@ export default function ManagedTrackingLanding() {
     },
     {
       name: 'Growth',
-      price: '$550',
-      setupFee: 'from $1,500',
+      price: monthlyPrice(PLANS.growth),
+      setupFee: `from ${usd(PLANS.growth.setupFrom)}`,
       description: 'Up to 3 sites, three ad platforms',
       bestFor: 'Brands advertising on several platforms',
       features: [
@@ -83,8 +85,8 @@ export default function ManagedTrackingLanding() {
     },
     {
       name: 'Multi-property',
-      price: 'from $950',
-      setupFee: 'from $2,500',
+      price: monthlyPrice(PLANS.multi),
+      setupFee: `from ${usd(PLANS.multi.setupFrom)}`,
       description: 'Hotel groups, booking engines, Floodlight',
       bestFor: 'Multi-site groups and booking engines',
       features: [
@@ -109,7 +111,7 @@ export default function ManagedTrackingLanding() {
     },
     {
       q: 'Do I own the tracking infrastructure?',
-      a: 'The infrastructure runs on my managed cloud environment. This keeps costs low and ensures reliability. If you prefer to own your infrastructure, check out the implementation projects starting at $4,000, scoped from a $1,200 audit.',
+      a: `The infrastructure runs on my managed cloud environment. This keeps costs low and ensures reliability. If you prefer to own your infrastructure, I also build in your own Google Cloud account. Those projects typically run ${OWN_CLOUD_BUILD}, with a fixed quote after a $150 session.`,
     },
     {
       q: 'What platforms do you support?',
@@ -134,11 +136,9 @@ export default function ManagedTrackingLanding() {
   ];
 
   // ROI Calculator
-  const missedConversions = Math.round(adSpend / 50 * 0.4); // Assuming $50 CPA, 40% missed
-  const recoveredValue = missedConversions * 50;
-  const cpaSavings = Math.round(adSpend * 0.15);
-  const totalBenefit = recoveredValue + cpaSavings;
-  const roi = Math.round(totalBenefit / 550);
+  // Meta's published average cost-per-result reduction, set against the Starter plan.
+  const monthlyGain = Math.round(adSpend * META_CAPI_CPR_REDUCTION);
+  const net = monthlyGain - PLANS.starter.monthly;
 
   return (
     <div className="min-h-screen bg-white">
@@ -157,25 +157,12 @@ export default function ManagedTrackingLanding() {
                 Managed Server-Side Tracking
               </span>
               <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight text-white">
-                Stop Losing <span className="text-blue-400">40-70%</span> of Your Conversion Data
+                Managed Server-Side Tracking for <span className="text-blue-400">Google Ads, Meta and GA4</span>
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
                 You shouldn&apos;t have to manage cloud servers, monitor infrastructure health, or debug tracking pipelines. I own and maintain the entire server-side tracking stack — you focus on your business, I keep the data flowing.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  href="/quote"
-                  className="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-orange-500/25 text-lg inline-block"
-                >
-                  Get Your Quote - From $300/mo
-                </Link>
-                <a
-                  href="#calculator"
-                  className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl transition-all border border-white/20 text-lg"
-                >
-                  Calculate Your ROI
-                </a>
-              </div>
+              <QuoteCtas more={{ href: '#calculator', label: 'Estimate your return' }} />
             </motion.div>
           </div>
 
@@ -184,13 +171,15 @@ export default function ManagedTrackingLanding() {
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto"
+            className="mt-16 grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto"
           >
             {stats.map((stat, i) => (
               <div key={i} className="text-center p-6 bg-white/5 backdrop-blur-sm rounded-2xl border border-white/10">
                 <div className="text-3xl md:text-4xl font-black text-blue-400 mb-2">{stat.value}</div>
                 <div className="text-sm text-blue-100 mb-1">{stat.label}</div>
-                <div className="text-xs text-blue-300/60">{stat.source}</div>
+                <div className="text-xs text-blue-200">
+                  {stat.href ? <a href={stat.href} className="underline underline-offset-2">{stat.source}</a> : stat.source}
+                </div>
               </div>
             ))}
           </motion.div>
@@ -207,9 +196,9 @@ export default function ManagedTrackingLanding() {
 
             <div className="grid md:grid-cols-2 gap-8">
               {[
-                { icon: '🚫', title: 'Ad Blockers', desc: '30-40% of users block tracking pixels. Your conversions disappear.' },
-                { icon: '🍎', title: 'iOS Privacy', desc: 'App Tracking Transparency decimated Meta tracking. CAPI fixes it.' },
-                { icon: '🍪', title: 'Cookie Death', desc: 'Safari ITP, Chrome deprecation. First-party server-side survives.' },
+                { icon: '🚫', title: 'Ad Blockers', desc: 'Some visitors block tracking pixels, so their conversions never reach your ad platforms.' },
+                { icon: '🍎', title: 'iOS Privacy', desc: 'App Tracking Transparency decimated Meta tracking. CAPI helps recover some of that signal.' },
+                { icon: '🍪', title: 'Short Cookie Lifetimes', desc: 'Safari ITP limits how long browser-set cookies last, so later purchases lose their source.' },
                 { icon: '📉', title: 'Wasted Spend', desc: 'Missing data = bad optimization = higher CPAs = lost revenue.' },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 p-6 bg-white rounded-xl shadow-sm border border-gray-100">
@@ -233,13 +222,13 @@ export default function ManagedTrackingLanding() {
               Server-Side Tracking: The Fix
             </h2>
             <p className="text-xl text-gray-600 text-center mb-12 max-w-3xl mx-auto">
-              I move tracking from the browser to the server. Ad blockers can&apos;t block what they can&apos;t see.
+              I move tracking from the browser to the server. First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers.
             </p>
 
             <div className="grid md:grid-cols-3 gap-8">
               {[
                 { icon: HiServer, title: 'Server Infrastructure', desc: 'Your own cloud container, fully managed. No technical skills needed.' },
-                { icon: HiShieldCheck, title: 'Bypass Blockers', desc: 'Custom Loader technology captures 40% more data that blockers miss.' },
+                { icon: HiShieldCheck, title: 'First-Party Delivery', desc: 'Tracking loads from your own subdomain, which reduces the data lost along the way.' },
                 { icon: HiChartBar, title: 'Better ROAS', desc: 'Complete data = smarter bidding = lower CPAs = more profit.' },
                 { icon: HiLightningBolt, title: 'Faster Site', desc: 'Fewer client-side scripts = faster load times = better UX.' },
                 { icon: HiClock, title: 'Set & Forget', desc: 'Monitored 24/7, updates handled. You just run your business.' },
@@ -319,13 +308,13 @@ export default function ManagedTrackingLanding() {
               Calculate Your ROI
             </h2>
             <p className="text-xl text-blue-100 text-center mb-12">
-              See how much revenue you&apos;re leaving on the table
+              Based on Meta&apos;s average of 13% lower cost per result with CAPI and the Pixel together. Your result will vary.
             </p>
 
             <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-white/20">
               <div className="mb-8">
                 <label className="block text-blue-200 mb-3 font-semibold">
-                  Your Monthly Ad Spend: <span className="text-white font-black">${adSpend.toLocaleString()}</span>
+                  Your Monthly Meta Ad Spend: <span className="text-white font-black">${adSpend.toLocaleString()}</span>
                 </label>
                 <input
                   type="range"
@@ -344,25 +333,25 @@ export default function ManagedTrackingLanding() {
 
               <div className="grid md:grid-cols-3 gap-6 mb-8">
                 <div className="bg-white/10 rounded-xl p-6 text-center">
-                  <div className="text-3xl font-black text-orange-400 mb-2">~{missedConversions}</div>
-                  <div className="text-sm text-blue-200">Conversions you&apos;re missing/month</div>
+                  <div className="text-3xl font-black text-orange-400 mb-2">{usd(monthlyGain)}</div>
+                  <div className="text-sm text-blue-200">Potential saving/month at 13%</div>
                 </div>
                 <div className="bg-white/10 rounded-xl p-6 text-center">
-                  <div className="text-3xl font-black text-blue-400 mb-2">${cpaSavings.toLocaleString()}</div>
-                  <div className="text-sm text-blue-200">Potential CPA savings (15%)</div>
+                  <div className="text-3xl font-black text-blue-400 mb-2">{usd(PLANS.starter.monthly)}</div>
+                  <div className="text-sm text-blue-200">Starter plan/month</div>
                 </div>
                 <div className="bg-white/10 rounded-xl p-6 text-center">
-                  <div className="text-3xl font-black text-blue-400 mb-2">{roi}x</div>
-                  <div className="text-sm text-blue-200">Potential ROI on $250/mo</div>
+                  <div className="text-3xl font-black text-blue-400 mb-2">{net < 0 ? `-${usd(-net)}` : usd(net)}</div>
+                  <div className="text-sm text-blue-200">Net/month, before setup</div>
                 </div>
               </div>
 
               <div className="text-center">
                 <Link
-                  href="/book-audit"
+                  href="/quote"
                   className="px-8 py-4 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-orange-500/25 text-lg inline-block"
                 >
-                  Book a Paid Session
+                  Get a price
                 </Link>
               </div>
             </div>
@@ -378,7 +367,7 @@ export default function ManagedTrackingLanding() {
               Simple, Transparent Pricing
             </h2>
             <p className="text-xl text-gray-600">
-              USD, billed monthly in advance. 3-month minimum. Add BigQuery reporting to any plan for +$200/month.
+              {BILLING_TERMS} Add BigQuery reporting to any plan for +{usd(BIGQUERY_MONTHLY)}/month.
             </p>
             <Link href="/quote" className="inline-block mt-4 text-blue-600 font-semibold hover:underline">
               Not sure which plan? Get a price range for your setup in 2 minutes →
@@ -424,7 +413,7 @@ export default function ManagedTrackingLanding() {
                         : 'bg-navy-900 text-white hover:bg-navy-800'
                     }`}
                   >
-                    Get Started
+                    Get a price
                   </Link>
                   <p className="text-xs text-gray-500 text-center mt-4">Best for: {tier.bestFor}</p>
                 </div>
@@ -527,7 +516,7 @@ export default function ManagedTrackingLanding() {
                 </ul>
                 <div className="mt-6 pt-6 border-t border-blue-200">
                   <p className="text-sm text-gray-600 mb-4">
-                    Then add managed hosting from <span className="font-semibold text-blue-600">$300/month</span> to keep it running.
+                    Then add managed hosting from <span className="font-semibold text-blue-600">{usd(PLANS.starter.monthly)}/month</span> to keep it running.
                   </p>
                   <Link
                     href="/services"
@@ -583,14 +572,9 @@ export default function ManagedTrackingLanding() {
             Ready to Recover Your Lost Conversions?
           </h2>
           <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Join businesses capturing 40-70% more conversion data. Setup takes just 1-5 days.
+            Five questions, and you see the price before giving an email. Setup takes 1-5 business days.
           </p>
-          <Link
-            href="/book-audit"
-            className="px-10 py-5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl transition-all shadow-lg hover:shadow-orange-500/25 text-lg inline-block"
-          >
-            Book a Paid Session
-          </Link>
+          <QuoteCtas />
           <p className="mt-6 text-blue-300 text-sm">
             1-hour Tracking Debug Session — $150 USD. Credited toward your project if you go ahead.
           </p>

@@ -6,6 +6,7 @@ import { HiMenu, HiX, HiChevronDown, HiArrowRight, HiCheckCircle } from 'react-i
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Logo from '../brand/Logo';
+import { PLANS, usd } from '@/data/quoteRules';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -24,7 +25,7 @@ const Navbar = () => {
 
   // Two services only: server-side tracking leads, BigQuery builds on it.
   const setupPackages = [
-    { name: 'Server-Side Tracking', desc: 'Meta CAPI, Google Ads and GA4 through your own subdomain. Managed from $300/mo.', timeline: 'Setup + monthly', icon: '⚡', id: 'server-side', popular: true, href: '/managed-tracking' },
+    { name: 'Server-Side Tracking', desc: `Meta CAPI, Google Ads and GA4 through your own subdomain. Managed from ${usd(PLANS.starter.monthly)}/mo.`, timeline: 'Setup + monthly', icon: '⚡', id: 'server-side', popular: true, href: '/managed-tracking' },
     { name: 'BigQuery Marketing Data', desc: 'GA4 and CRM data in BigQuery you own, with closed deals sent back to the ad platforms.', timeline: 'Add-on or project', icon: '🗄️', id: 'bigquery', href: '/bigquery-specialist' }
   ];
 

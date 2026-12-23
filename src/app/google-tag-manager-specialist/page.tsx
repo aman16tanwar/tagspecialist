@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import GTMSpecialistLanding from '@/components/landing/GTMSpecialistLanding';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
+import { OWN_CLOUD_BUILD, PLANS, usd } from '@/data/quoteRules';
 
 export const metadata: Metadata = {
   title: 'Google Tag Manager Specialist for Hire | Senior Expert, 10 Years',
@@ -80,7 +81,7 @@ export default function GTMSpecialistPage() {
             name: 'How much does it cost to hire a Google Tag Manager expert?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'GTM specialist costs vary by scope. A basic GTM audit and fix typically ranges from $1,500-$5,000. Full server-side GTM implementation with conversion APIs typically runs $4,000-$15,000. Ongoing managed tracking services start at $300/month. At Tag Specialist, we offer transparent pricing with no hidden fees.',
+              text: `GTM specialist costs vary by scope. A basic GTM audit and fix typically ranges from $1,500-$5,000. Server-side GTM with conversion APIs starts at ${usd(PLANS.starter.setupFrom)} for setup on a managed plan, or typically runs ${OWN_CLOUD_BUILD} when built in your own Google Cloud. Ongoing managed tracking services start at ${usd(PLANS.starter.monthly)}/month. At Tag Specialist, we offer transparent pricing with no hidden fees.`,
             },
           },
           {

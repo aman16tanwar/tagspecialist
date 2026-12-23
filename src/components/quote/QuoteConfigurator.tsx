@@ -7,15 +7,19 @@ import {
   ACCESS_ITEMS,
   Answers,
   BIGQUERY_INCLUDES,
+  BIGQUERY_MONTHLY,
   computeQuote,
   META_CAPI_CPR_REDUCTION,
   Question,
   Quote,
   QUESTIONS,
+  QUOTE_ASSUMPTIONS,
   SCOPING_FEE,
   SECTIONS,
+  usd,
   visibleQuestions,
 } from '@/data/quoteRules';
+import { submitLead } from '@/lib/leads';
 
 // Reuses the existing paid $150 session. Swap for a dedicated scoping event later if wanted.
 const SCOPING_CAL_LINK = 'tagspecialist/1-hour-tracking-debug-session';
@@ -31,8 +35,6 @@ const track = (event: string, params: Record<string, unknown> = {}) => {
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event, ...params });
 };
-
-const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 const picked = (a: Answers, id: string): string[] => {
   const raw = a[id];
@@ -106,17 +108,15 @@ export default function QuoteConfigurator() {
     advanceTimer.current = setTimeout(() => setIdx((i) => i + 1), reduce ? 0 : 280);
   };
 
-  const skipToResult = () => goTo(visible.length);
-
-  // Summary passed to Cal.com's notes field so answers land in the booking.
-  const calUrl = useMemo(() => {
+  // The quote plus every answer: goes into the Cal.com booking notes and the emailed lead.
+  const summary = useMemo(() => {
     const lines = visible.filter((q) => picked(answers, q.id).length).map((q) => `${q.label} ${answerLabel(q, answers)}`);
-    const summary = [
+    return [
       `Quote: ${quote.plan.name}, setup ${usd(quote.setupMin)}–${usd(quote.setupMax)}, monthly ${usd(quote.monthly)}`,
       ...lines,
     ].join('\n');
-    return `https://cal.com/${SCOPING_CAL_LINK}?notes=${encodeURIComponent(summary)}`;
   }, [answers, quote, visible]);
+  const calUrl = `https://cal.com/${SCOPING_CAL_LINK}?notes=${encodeURIComponent(summary)}`;
 
   // Stepper state per section.
   const steps = [
@@ -204,7 +204,6 @@ export default function QuoteConfigurator() {
                     onPick={pick}
                     onBack={idx > 0 ? () => goTo(idx - 1) : undefined}
                     onNext={() => goTo(idx + 1)}
-                    onSkip={current.optional ? skipToResult : undefined}
                   />
                 </motion.div>
               ) : (
@@ -212,6 +211,7 @@ export default function QuoteConfigurator() {
                   <Result
                     quote={quote}
                     calUrl={calUrl}
+                    summary={summary}
                     onBack={() => goTo(visible.length - 1)}
                     onRestart={() => {
                       setAnswers({});
@@ -234,14 +234,12 @@ function QuestionCard({
   onPick,
   onBack,
   onNext,
-  onSkip,
 }: {
   q: Question;
   answers: Answers;
   onPick: (q: Question, v: string) => void;
   onBack?: () => void;
   onNext: () => void;
-  onSkip?: () => void;
 }) {
   const sel = picked(answers, q.id);
   return (
@@ -284,11 +282,6 @@ function QuestionCard({
           <span />
         )}
         <div className="flex items-center gap-4">
-          {onSkip && (
-            <button onClick={onSkip} className="text-sm font-bold text-gray-500 hover:text-navy-900">
-              Skip to my quote
-            </button>
-          )}
           {/* Single choice auto-advances; multi choice (and returning to a question) needs a button. */}
           {(q.multi || sel.length > 0) && (
             <button
@@ -329,11 +322,13 @@ const CheckList = ({ items }: { items: string[] }) => (
 function Result({
   quote,
   calUrl,
+  summary,
   onBack,
   onRestart,
 }: {
   quote: Quote;
   calUrl: string;
+  summary: string;
   onBack: () => void;
   onRestart: () => void;
 }) {
@@ -358,7 +353,7 @@ function Result({
       <div className="grid grid-cols-2 gap-3 mt-4">
         <div className="rounded-2xl bg-navy-900 text-white p-4 md:p-5">
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-300">Setup, one-time</p>
-          <p className="text-xl md:text-3xl font-black mt-1">
+          <p className="text-xl md:text-3xl font-black mt-1 text-white">
             {usd(quote.setupMin)}–{usd(quote.setupMax)}
           </p>
         </div>
@@ -371,11 +366,12 @@ function Result({
         </div>
       </div>
       <p className="text-xs text-gray-500 mt-2">USD · monthly billed in advance · 3-month minimum</p>
+      <p className="text-sm text-gray-700 mt-3">{QUOTE_ASSUMPTIONS}</p>
 
       {quote.spendFloor >= 10000 && (
         <p className="mt-3 text-sm text-gray-700">
-          Meta reports on average {Math.round(META_CAPI_CPR_REDUCTION * 100)}% lower cost per result with CAPI. At your spend, that&apos;s
-          about <strong>{usd(Math.round(quote.spendFloor * META_CAPI_CPR_REDUCTION))}+/month</strong>.
+          Meta reports on average {Math.round(META_CAPI_CPR_REDUCTION * 100)}% lower cost per result with CAPI. On {usd(quote.spendFloor)}/month of Meta
+          spend, that&apos;s about <strong>{usd(Math.round(quote.spendFloor * META_CAPI_CPR_REDUCTION))}/month</strong>.
         </p>
       )}
 
@@ -396,24 +392,20 @@ function Result({
         </a>
       </div>
 
+      <QuoteLeadForm summary={summary} />
+
       {/* Details, folded away */}
       <div className="mt-4">
         <Details title={`What ${usd(quote.monthly)}/month includes`}>
           <CheckList items={quote.plan.includes} />
           {hasBigQuery && (
             <>
-              <p className="font-semibold mt-3 mb-1.5">BigQuery reporting (+$200)</p>
+              <p className="font-semibold mt-3 mb-1.5">BigQuery reporting (+{usd(BIGQUERY_MONTHLY)})</p>
               <CheckList items={BIGQUERY_INCLUDES} />
             </>
           )}
           <p className="text-xs text-gray-500 mt-3">Extra work beyond included hours is billed hourly. Unused hours don’t roll over.</p>
         </Details>
-
-        {quote.customItems.length > 0 && (
-          <Details title="Quoted separately">
-            <CheckList items={quote.customItems} />
-          </Details>
-        )}
 
         {quote.access.length > 0 && (
           <Details title="Access you’ll need to give">
@@ -448,5 +440,96 @@ function Result({
         </button>
       </div>
     </div>
+  );
+}
+
+// For visitors who are not ready to pay for a session. The price is already on screen;
+// this only asks for an email so the quote can be followed up.
+function QuoteLeadForm({ summary }: { summary: string }) {
+  const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
+  const [botcheck, setBotcheck] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (status === 'sending') return;
+    setStatus('sending');
+    try {
+      await submitLead({
+        email,
+        subject: `QUOTE LEAD: ${website || email}`,
+        message: `Website: ${website || 'N/A'}\n\n${summary}`,
+        botcheck,
+      });
+      setStatus('sent');
+    } catch (error) {
+      console.error('Quote lead failed:', error);
+      setStatus('error');
+    }
+  };
+
+  if (status === 'sent') {
+    return (
+      <p role="status" className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 p-5 text-sm font-semibold text-navy-900">
+        Thanks, I have your answers. I&apos;ll look at your setup and reply to {email}.
+      </p>
+    );
+  }
+
+  const input =
+    'w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-blue-600 focus:outline-none text-sm text-navy-900';
+  return (
+    <form onSubmit={onSubmit} className="mt-4 rounded-2xl border-2 border-gray-200 p-5">
+      <p className="font-black text-navy-900">Not ready to book? Send me this quote.</p>
+      <p className="text-xs text-gray-500 mt-0.5 mb-3">Free. I&apos;ll read your answers and reply by email.</p>
+      <div className="grid sm:grid-cols-[1fr_1fr_auto] gap-2">
+        <input
+          type="email"
+          required
+          autoComplete="email"
+          aria-label="Your email"
+          placeholder="Your email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className={input}
+        />
+        <input
+          type="text"
+          autoComplete="url"
+          aria-label="Your website (optional)"
+          placeholder="Website (optional)"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+          className={input}
+        />
+        <button
+          type="submit"
+          disabled={status === 'sending'}
+          className="bg-navy-900 hover:bg-navy-800 disabled:opacity-60 text-white font-black px-5 py-3 rounded-xl uppercase tracking-widest text-xs transition-colors whitespace-nowrap"
+        >
+          {status === 'sending' ? 'Sending…' : 'Send'}
+        </button>
+      </div>
+      <input
+        type="text"
+        name="botcheck"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        value={botcheck}
+        onChange={(e) => setBotcheck(e.target.value)}
+        className="hidden"
+      />
+      {status === 'error' && (
+        <p role="alert" className="mt-3 text-sm text-red-700">
+          That didn&apos;t send. Please try again, or email{' '}
+          <a className="font-semibold underline" href="mailto:developer@tagspecialist.io">
+            developer@tagspecialist.io
+          </a>
+          .
+        </p>
+      )}
+    </form>
   );
 }

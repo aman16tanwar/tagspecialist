@@ -96,10 +96,10 @@ const ShopifyBigQueryLanding = () => {
                             </Link>
 
                             <Link
-                                href="/blog/shopify-bigquery-pipeline-tutorial"
+                                href="/blog/shopify-server-side-tracking-comparison-gtm-cloud-run-elevar-stape"
                                 className="px-8 py-4 bg-white/10 text-white font-semibold rounded-sm border border-white/20 hover:bg-white/20 shadow-lg transform transition-all duration-200 hover:scale-105 uppercase text-sm tracking-wide"
                             >
-                                DIY Tutorial →
+                                Compare Shopify tracking options →
                             </Link>
                         </div>
 

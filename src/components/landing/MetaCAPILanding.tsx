@@ -14,6 +14,8 @@ import {
 import Link from 'next/link';
 import { useState } from 'react';
 import BeforeAfterDashboard from '@/components/landing/BeforeAfterDashboard';
+import QuoteCtas from '@/components/cta/QuoteCtas';
+import { PLANS, usd } from '@/data/quoteRules';
 
 interface FAQ {
   q: string;
@@ -100,7 +102,7 @@ export default function MetaCAPILanding() {
   const faqs: FAQ[] = [
     {
       q: 'What is the Meta Conversion API?',
-      a: 'The Meta Conversion API (also called CAPI) is a direct server-to-server connection between your website and Meta. It sends conversion data straight from your server to Facebook and Instagram ads — bypassing ad blockers and browser privacy restrictions like iOS 17 ATT. Meta uses this data to optimize ad delivery and report accurate conversions. Per Meta\'s own published averages, advertisers running CAPI alongside the Pixel see a 13% lower cost per acquisition and 8% more attributed conversions on average. Recovery in tech-heavy or ad-blocker-heavy verticals can be substantially higher.',
+      a: 'The Meta Conversion API (also called CAPI) is a direct server-to-server connection between your website and Meta. It sends conversion data straight from your server to Facebook and Instagram ads — bypassing ad blockers and browser privacy restrictions like iOS 17 ATT. Meta uses this data to optimize ad delivery and report accurate conversions. Per Meta\'s own published averages, advertisers running CAPI alongside the Pixel see a 13% lower cost per acquisition and 8% more attributed conversions on average.',
     },
     {
       q: 'Will this break my current Meta Pixel or Google Ads tracking?',
@@ -119,12 +121,12 @@ export default function MetaCAPILanding() {
       a: 'Ad platforms: Meta Conversion API (Facebook + Instagram), Google Ads Enhanced Conversions, GA4 server-side, TikTok Events API, Pinterest Conversion API, Snapchat CAPI, and LinkedIn Conversions API. E-commerce platforms: Shopify, Shopify Plus, WooCommerce, Magento, BigCommerce, and custom-built sites.',
     },
     {
-      q: 'Is the $300/month managed hosting required, or can I just pay the $1,500 setup?',
-      a: 'Managed hosting is required — they\'re sold as one bundled package, not separate optional tiers. The $1,500 covers building your Meta CAPI and Google Ads Enhanced Conversions setup; the $300/mo covers what keeps it running: cloud infrastructure on Google Cloud Run, 24/7 uptime monitoring, automatic scaling for traffic spikes, alert routing, monthly performance reviews, and unlimited tracking-issue support. Without managed hosting, the infrastructure has nowhere to live and no one watching it.',
+      q: `Is the ${usd(PLANS.starter.monthly)}/month managed hosting required, or can I just pay for setup?`,
+      a: `Managed hosting is required — they're sold as one bundled package, not separate optional tiers. Setup (from ${usd(PLANS.starter.setupFrom)}) covers building your Meta CAPI and Google Ads Enhanced Conversions setup; the ${usd(PLANS.starter.monthly)}/mo covers what keeps it running: cloud infrastructure on Google Cloud Run, 24/7 uptime monitoring, automatic scaling for traffic spikes, alert routing, monthly performance reviews, and unlimited tracking-issue support. Without managed hosting, the infrastructure has nowhere to live and no one watching it.`,
     },
     {
-      q: 'Why $1,500 — what is the catch?',
-      a: 'No catch — $1,500 covers about 20 hours of setup work, which is realistic because I\'ve built Conversion API implementations for a decade and have a tight process. The $1,500 is intentionally an accessible entry point. My business model is the bundled monthly managed hosting and clients who later expand into bigger projects (data warehouses, attribution modeling). The setup gets you working Conversion APIs and lets you experience the work before any larger commitment.',
+      q: `Why does setup start at ${usd(PLANS.starter.setupFrom)} — what is the catch?`,
+      a: 'No catch — it is an accessible entry point, and I\'ve built Conversion API implementations for a decade and have a tight process. My business model is the bundled monthly managed hosting and clients who later expand into bigger projects (data warehouses, attribution modeling). The setup gets you working Conversion APIs and lets you experience the work before any larger commitment.',
     },
     {
       q: 'What if I want to cancel or move to my own setup later?',
@@ -157,30 +159,16 @@ export default function MetaCAPILanding() {
             </h1>
             <p className="text-gray-300 text-lg lg:text-xl max-w-3xl mx-auto mb-4 leading-relaxed">
               Done-for-you Meta Conversion API + Google Ads Enhanced Conversions setup.{' '}
-              <strong className="text-white">$1,500 setup + $300/mo managed hosting.</strong> Delivered in
+              <strong className="text-white">Setup from {usd(PLANS.starter.setupFrom)} + {usd(PLANS.starter.monthly)}/mo managed hosting.</strong> Delivered in
               1 week, no Google Cloud account needed.
             </p>
             <p className="text-gray-400 text-base max-w-2xl mx-auto mb-8">
               Meta reports a <strong className="text-gray-200">13% lower CPA</strong> and{' '}
               <strong className="text-gray-200">8% more attributed conversions</strong> for CAPI users.
               Google reports up to <strong className="text-gray-200">17% conversion lift</strong> with
-              Enhanced Conversions. I&apos;ve seen up to 40% recovery in tech-heavy verticals.
+              Enhanced Conversions.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=conversion-api"
-                className="btn-primary text-center inline-flex items-center justify-center gap-2 group"
-              >
-                Book a Paid Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="#estimate-recovery"
-                className="bg-white/10 text-white border-2 border-white/20 px-7 py-3.5 rounded-md font-heading font-semibold transition-all hover:bg-white/20 text-center inline-flex items-center justify-center gap-2"
-              >
-                Estimate Your Recovery
-              </Link>
-            </div>
+            <QuoteCtas service="conversion-api" more={{ href: '#estimate-recovery', label: 'Estimate your recovery' }} />
 
             {/* Above-the-fold trust strip */}
             <div className="mt-10 pt-8 border-t border-white/10">
@@ -482,11 +470,12 @@ export default function MetaCAPILanding() {
                 Single Site Package
               </p>
               <div className="mb-2">
-                <span className="text-5xl font-black text-navy-900">$1,500</span>
+                <span className="text-gray-500 mr-1">from</span>
+                <span className="text-5xl font-black text-navy-900">{usd(PLANS.starter.setupFrom)}</span>
                 <span className="text-gray-500 ml-2">one-time setup</span>
               </div>
               <div className="mb-6 pb-6 border-b border-gray-200">
-                <span className="text-2xl font-bold text-navy-900">+ $300</span>
+                <span className="text-2xl font-bold text-navy-900">+ {usd(PLANS.starter.monthly)}</span>
                 <span className="text-gray-500 ml-2">/mo managed hosting</span>
               </div>
               <p className="text-gray-600 text-sm mb-6 leading-relaxed">
@@ -514,10 +503,10 @@ export default function MetaCAPILanding() {
                 </li>
               </ul>
               <Link
-                href="/book-audit?service=conversion-api"
+                href="/quote"
                 className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-md transition-colors"
               >
-                Get Started
+                Get a price
               </Link>
             </div>
 
@@ -527,45 +516,45 @@ export default function MetaCAPILanding() {
                 Multi-Site Package
               </p>
               <div className="mb-2">
-                <span className="text-5xl font-black">$1,500</span>
+                <span className="text-gray-400 mr-1">from</span>
+                <span className="text-5xl font-black">{usd(PLANS.growth.setupFrom)}</span>
                 <span className="text-gray-400 ml-2">one-time setup</span>
               </div>
               <div className="mb-6 pb-6 border-b border-white/20">
-                <span className="text-2xl font-bold">+ $220</span>
+                <span className="text-2xl font-bold">+ {usd(PLANS.growth.monthly)}</span>
                 <span className="text-gray-400 ml-2">/mo managed hosting</span>
               </div>
               <p className="text-gray-300 text-sm mb-6 leading-relaxed">
-                For brands or agencies running 2 sites. Same setup work covers both sites, hosted on one
-                unified plan. Saves $80/mo vs. two single-site plans.
+                The Growth plan: up to 3 sites and three ad platforms, hosted on one unified plan.
               </p>
               <ul className="space-y-2 mb-8 flex-1">
                 <li className="flex items-start gap-2 text-sm text-gray-300">
                   <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> Everything in Single Site Package
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-300">
-                  <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> 2 sites configured + hosted on one plan
+                  <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> Up to 3 sites configured + hosted on one plan
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-300">
                   <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> Unified monitoring dashboard across sites
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-300">
-                  <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> Save $80/mo vs. two single-site plans
+                  <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> Costs less per month than two single-site plans
                 </li>
                 <li className="flex items-start gap-2 text-sm text-gray-300">
                   <HiCheck className="w-4 h-4 text-green-400 flex-shrink-0 mt-0.5" /> 3-month minimum, billed monthly in advance
                 </li>
               </ul>
               <Link
-                href="/book-audit?service=conversion-api"
+                href="/quote"
                 className="block w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 rounded-md transition-colors"
               >
-                Get Started
+                Get a price
               </Link>
             </div>
           </div>
 
           <p className="text-center text-gray-500 text-sm mt-8">
-            Running 3+ sites or an agency?{' '}
+            Running 4+ sites or an agency?{' '}
             <Link href="/book-audit?service=conversion-api" className="text-blue-600 hover:underline font-semibold">
               Let&apos;s chat about a volume plan.
             </Link>
@@ -755,13 +744,7 @@ export default function MetaCAPILanding() {
               Book a 1-hour paid debug session ($150 USD). We debug your Conversion API setup live, and you
               leave with it working or with a clear plan for what&apos;s left.
             </p>
-            <Link
-              href="/book-audit?service=conversion-api"
-              className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-lg px-10 py-5 rounded-md transition-all shadow-2xl hover:shadow-orange-500/40 group"
-            >
-              Book a Paid Session
-              <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-            </Link>
+            <QuoteCtas service="conversion-api" />
 
             <div className="flex flex-wrap gap-6 justify-center mt-10 text-gray-400 text-sm">
               <span className="flex items-center gap-2">
@@ -783,13 +766,13 @@ export default function MetaCAPILanding() {
         <div className="flex items-center justify-between gap-3">
           <div className="flex-1 min-w-0">
             <p className="font-bold text-sm text-navy-900 truncate">Recover Lost Conversions</p>
-            <p className="text-xs text-gray-500 truncate">$1,500 + $300/mo · 1-week delivery</p>
+            <p className="text-xs text-gray-500 truncate">From {usd(PLANS.starter.setupFrom)} + {usd(PLANS.starter.monthly)}/mo · 1-week delivery</p>
           </div>
           <Link
-            href="/book-audit?service=conversion-api"
+            href="/quote"
             className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-4 py-2.5 rounded-md text-sm whitespace-nowrap flex items-center gap-1"
           >
-            Book a Paid Session
+            Get a price
             <HiArrowRight className="text-xs" />
           </Link>
         </div>

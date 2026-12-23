@@ -25,7 +25,7 @@ TagSpecialist is a specialist practice run by a senior data engineer focused on 
 ## Service Line 1: Marketing Analytics & Tracking
 
 ### Server-Side Tagging Implementation
-We deploy server-side Google Tag Manager containers on Google Cloud Run with custom domain routing for first-party data collection. This bypasses ad blockers and browser restrictions, recovering 30-40% of conversion data that client-side tracking misses.
+We deploy server-side Google Tag Manager containers on Google Cloud Run with custom domain routing for first-party data collection. First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers.
 
 **What's included:**
 - Server-side GTM container deployment on Cloud Run
@@ -46,16 +46,19 @@ Comprehensive audit of existing Google Tag Manager setup including broken tag id
 Full GA4 setup through GTM with custom events, e-commerce tracking, enhanced measurement, cross-domain tracking, and BigQuery export configuration.
 
 ### Managed Server-Side Tracking
-Ongoing managed tracking infrastructure starting at $150/month:
-- Starter ($150/mo): 1 domain, 100K pageviews, GTM server container, Google Ads + Meta CAPI
-- Growth ($250/mo): 3 domains, 500K pageviews, adds TikTok + Pinterest APIs
-- Scale ($350/mo): 5 domains, 1M pageviews, dedicated resources, cross-domain tracking
+Ongoing managed tracking infrastructure starting at $300/month:
+- Starter: $300/month, setup from $1,000 (1 site, GA4, Meta CAPI, Google Ads Enhanced Conversions)
+- Growth: $550/month, setup from $1,500 (up to 3 sites, three ad platforms, Consent Mode v2)
+- Multi-property: from $950/month, setup from $2,500 (4+ sites, booking engines, Floodlight)
+- BigQuery reporting add-on: $200/month on any plan
+- Built in your own Google Cloud: typically $4,000-$15,000, fixed quote after a $150 session
+- All managed plans are in USD, billed monthly in advance, with a 3-month minimum
 
 ---
 
 ## Service Line 2: Data Engineering & AI
 
-### Enterprise Data & AI Warehouse ($28,000)
+### Enterprise Data & AI Warehouse (fixed quote after scoping)
 - GA4 to BigQuery real-time pipeline
 - CRM and Shopify to BigQuery ETL
 - Custom SQL attribution and LTV models
@@ -90,14 +93,11 @@ Production AI agents built with Google's Agent Development Kit, deployed on Vert
 
 | Package | Price | Timeline | Best For |
 |---------|-------|----------|----------|
-| Tracking Audit & Strategy | $3,500 | 1-2 weeks | Any stage |
-| Analytics Foundation | $12,000 | 2-3 weeks | $1M-$5M revenue |
-| Server-Side Infrastructure | $18,500 | 3-4 weeks | $5M-$20M revenue |
-| Complete Data Infrastructure | $28,000 | 5-6 weeks | $20M-$100M+ revenue |
-| Managed Tracking | $150-350/mo | Ongoing | Existing GTM/GA4 users |
-| Essentials Retainer | $3,500/mo | Ongoing | Stable tracking needs |
-| Growth Retainer | $7,500/mo | Ongoing | High-growth brands |
-| Scale Retainer | $14,000/mo | Ongoing | Enterprise organizations |
+| Starter | $300/mo, setup from $1,000 | Ongoing | 1 site |
+| Growth | $550/mo, setup from $1,500 | Ongoing | Up to 3 sites, three ad platforms |
+| Multi-property | from $950/mo, setup from $2,500 | Ongoing | 4+ sites, booking engines, Floodlight |
+| BigQuery reporting add-on | $200/mo | Ongoing | Any managed plan |
+| Built in your own Google Cloud | $4,000-$15,000 | 2-4 weeks | Teams that want to own the infrastructure |
 | Shopify to BigQuery | $50/mo | Ongoing | Shopify merchants |
 
 ---
@@ -110,10 +110,10 @@ Production AI agents built with Google's Agent Development Kit, deployed on Vert
 A: Server-side tagging is a data collection method where tracking requests are routed through your own server before being sent to analytics and advertising platforms. Instead of loading tracking scripts in the user's browser (client-side), the data flows from browser to your server to vendor endpoints. This bypasses ad blockers, avoids browser restrictions like ITP, and gives you full control over what data is shared with third parties.
 
 **Q: How much more data does server-side tagging capture?**
-A: How much additional conversion data server-side tagging captures depends on how much signal the current setup is losing. This is because it bypasses ad blockers (used by 30-40% of users), avoids browser ITP restrictions, and uses first-party cookies with 400+ day lifespans instead of 7-day limits. Google case studies show +46% increase in Google Ads reported conversions. Meta studies show +90% increase in reported conversions and 13% lower cost per result.
+A: How much additional conversion data server-side tagging captures depends on how much signal the current setup is losing. First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers. Google reports Enhanced Conversions recover 5-17% additional conversions, and a 2022 Meta study found 13% lower cost per result for advertisers running the Conversions API alongside the Pixel.
 
 **Q: How much does server-side tagging cost?**
-A: Server-side tagging implementation typically ranges from $8,000 to $18,500 depending on complexity. This includes server container setup, conversion API integrations, custom domain configuration, and testing. Ongoing managed tracking starts at $150/month for infrastructure hosting and monitoring. Cloud hosting costs are typically $50-200/month on Google Cloud.
+A: One-time setup starts at $1,000 for a single site. Larger or custom builds are quoted at a fixed price after scoping. Ongoing managed tracking starts at $300/month.
 
 **Q: How long does server-side tagging implementation take?**
 A: A typical implementation takes 2-4 weeks including architecture design, server container deployment, conversion API setup, parallel testing alongside existing client-side tracking, and data validation.
@@ -155,19 +155,15 @@ A: BigQuery allows granular data ownership, complex SQL transformations, histori
 - **Solution:** BigQuery platform with medallion architecture, SHA-256 hashing, conversion path analysis, user segmentation
 - **Results:** 6+ data sources unified, deduplicated attribution, high/med/low user segmentation
 
-### Fixed 54% Revenue Tracking Gap for SaaS Platform
-- **Challenge:** Over half of conversion revenue was not being tracked
-- **Solution:** Server-side tracking implementation with Meta CAPI
-- **Results:** 54% revenue gap closed, accurate attribution restored
+### Fixed 40% Revenue Tracking Gap for SaaS Platform
+- **Challenge:** GA4 showed $31K while actual revenue was $52K, so about 40% of revenue was missing
+- **Solution:** Fixed purchase events across subscription and credit plan flows, then extended with server-side Meta CAPI
+- **Results:** Tracked revenue before the fix was 60% of actual; Meta, Google Ads and TikTok purchase tracking fixed
 
 ### Multi-Store Shopify-to-BigQuery Pipeline for Nordic Agency
 - **Challenge:** Agency needed centralized data across multiple Shopify stores
 - **Solution:** Custom BigQuery pipeline with real-time sync
 - **Results:** Unified reporting, no row limits, full data ownership
-
-### One Client Case Study
-- Went from 2.1x to 9.5x ROAS in 6 months
-- $200K+ additional monthly revenue from better attribution and optimization
 
 ---
 
@@ -224,7 +220,7 @@ Our blog covers deep technical topics in server-side tracking and data engineeri
 - Google Ads Enhanced Conversions Unification June 2026 (migration from legacy GCLID-based offline imports to Enhanced Conversions for Leads via Data Manager API, 63-day upload window, daily sync requirement) — https://tagspecialist.io/blog/google-ads-enhanced-conversions-unification-june-2026
 - Meta CAPI in 2026: Pixel-Only Tracking Costs 20-40% of Conversions (dual-tracking architecture with shared event_id, EMQ 8.0+ target, hashing requirements, consent gating, common audit failures) — https://tagspecialist.io/blog/meta-capi-2026-pixel-only-emq-migration
 - Hosted vs. Self-Hosted Server-Side GTM in 2026: Stape vs. Cloud Run (decision framework comparing managed hosting and self-hosted sGTM, cost models for both paths, when each wins, migration patterns between them, common architectural mistakes) — https://tagspecialist.io/blog/stape-vs-cloud-run-server-side-gtm-2026
-- Cross-Device Attribution for SaaS: iOS App Discovery to Desktop Stripe Conversions Without SKAdNetwork (Stripe client_reference_id pattern, Universal Links setup, email-fallback matching, webhook reconciliation, recovers 40-70% more attributed revenue for mobile-discovered SaaS) — https://tagspecialist.io/blog/cross-device-attribution-saas-stripe-client-reference-id-2026
+- Cross-Device Attribution for SaaS: iOS App Discovery to Desktop Stripe Conversions Without SKAdNetwork (Stripe client_reference_id pattern, Universal Links setup, email-fallback matching, webhook reconciliation) — https://tagspecialist.io/blog/cross-device-attribution-saas-stripe-client-reference-id-2026
 - Consent-Compliant Server-Side Tracking in 2026 (Consent Mode v2 + certified CMP + server-side gating architecture, GDPR risk for non-gated CAPI tags, server-container consent variable patterns, EEA enforcement realities, audit pitfalls) — https://tagspecialist.io/blog/consent-compliant-server-side-tracking-gdpr-2026
 - Stape vs Addingwell vs Self-Hosted Server-Side GTM: An Honest 2026 Comparison (managed SaaS vs Cloud Run, total cost of ownership including engineering hours, decision framework, when each wins, migration patterns) — https://tagspecialist.io/blog/stape-vs-addingwell-vs-self-hosted-server-side-gtm-2026
 - Server-Side GTM on Cloud Run in 2026: Production Architecture, Costs & Gotchas (full production architecture with Cloud Load Balancing, Cloud Armor WAF, sidecar enrichment services, BigQuery sinks, CI/CD, monitoring, and 8 production failure modes) — https://tagspecialist.io/blog/server-side-gtm-cloud-run-production-architecture-2026

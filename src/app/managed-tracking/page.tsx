@@ -2,17 +2,18 @@ import type { Metadata } from 'next';
 import ManagedTrackingLanding from '@/components/landing/ManagedTrackingLanding';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
+import { BIGQUERY_MONTHLY, PLANS, usd } from '@/data/quoteRules';
 
 export const metadata: Metadata = {
-  title: 'Managed Server-Side Tracking | Tag Specialist',
-  description: 'Stop losing 40-70% of your conversion data. Fully managed server-side tracking for Google Ads, Meta CAPI, and more. From $300/month.',
+  title: 'Managed Server-Side Tracking',
+  description: `Managed server-side tracking for Google Ads, Meta and GA4. I set it up, host it and monitor it on your own subdomain. From ${usd(PLANS.starter.monthly)}/month, setup from ${usd(PLANS.starter.setupFrom)}.`,
   keywords: 'server-side tracking, Google Tag Manager server, Meta CAPI, conversion API, ad blocker bypass, managed tracking',
   alternates: {
     canonical: '/managed-tracking',
   },
   openGraph: {
     title: 'Managed Server-Side Tracking | Tag Specialist',
-    description: 'Stop losing 40-70% of your conversion data. Fully managed server-side tracking from $300/month.',
+    description: `Server-side tracking set up, hosted and monitored for you. From ${usd(PLANS.starter.monthly)}/month.`,
     type: 'website',
     url: '/managed-tracking',
   },
@@ -36,11 +37,11 @@ export default function ManagedTrackingPage() {
           {
             '@type': 'Offer',
             name: 'Starter',
-            price: '300',
+            price: String(PLANS.starter.monthly),
             priceCurrency: 'USD',
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
-              price: '300',
+              price: String(PLANS.starter.monthly),
               priceCurrency: 'USD',
               billingDuration: 'P1M',
             },
@@ -48,11 +49,11 @@ export default function ManagedTrackingPage() {
           {
             '@type': 'Offer',
             name: 'Growth',
-            price: '550',
+            price: String(PLANS.growth.monthly),
             priceCurrency: 'USD',
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
-              price: '550',
+              price: String(PLANS.growth.monthly),
               priceCurrency: 'USD',
               billingDuration: 'P1M',
             },
@@ -60,11 +61,11 @@ export default function ManagedTrackingPage() {
           {
             '@type': 'Offer',
             name: 'Multi-property',
-            price: '950',
+            price: String(PLANS.multi.monthly),
             priceCurrency: 'USD',
             priceSpecification: {
               '@type': 'UnitPriceSpecification',
-              price: '950',
+              price: String(PLANS.multi.monthly),
               priceCurrency: 'USD',
               billingDuration: 'P1M',
             },
@@ -79,7 +80,7 @@ export default function ManagedTrackingPage() {
             name: 'How much does managed server-side tracking cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Managed server-side tracking starts at $300/month (Starter: 1 site, GA4 plus Meta CAPI and Google Ads Enhanced Conversions). Growth is $550/month (up to 3 sites, three ad platforms, Consent Mode v2) and Multi-property starts at $950/month (4+ sites, booking engines, Floodlight). BigQuery reporting adds $200/month to any plan. One-time setup starts at $1,000, $1,500 and $2,500. All plans are billed monthly in advance with a 3-month minimum.',
+              text: `Managed server-side tracking starts at ${usd(PLANS.starter.monthly)}/month (Starter: 1 site, GA4 plus Meta CAPI and Google Ads Enhanced Conversions). Growth is ${usd(PLANS.growth.monthly)}/month (up to 3 sites, three ad platforms, Consent Mode v2) and Multi-property starts at ${usd(PLANS.multi.monthly)}/month (4+ sites, booking engines, Floodlight). BigQuery reporting adds ${usd(BIGQUERY_MONTHLY)}/month to any plan. One-time setup starts at ${usd(PLANS.starter.setupFrom)}, ${usd(PLANS.growth.setupFrom)} and ${usd(PLANS.multi.setupFrom)}. All plans are billed monthly in advance with a 3-month minimum.`,
             },
           },
           {
@@ -95,7 +96,7 @@ export default function ManagedTrackingPage() {
             name: 'How much more conversion data will I capture?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Recovery depends on how much signal the current setup is losing. Google case studies report +46% increase in Google Ads conversions and Meta studies show +90% increase in reported conversions, with 13% lower cost per result.',
+              text: 'Recovery depends on how much signal the current setup is losing. Google reports Enhanced Conversions recover 5-17% additional conversions, and a 2022 Meta study found 13% lower cost per result for advertisers running the Conversions API alongside the Pixel.',
             },
           },
         ],

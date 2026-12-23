@@ -5,6 +5,7 @@ import QuoteTeaser from '@/components/home/QuoteTeaser';
 import Link from 'next/link';
 import { HiArrowRight, HiLightningBolt, HiDatabase } from 'react-icons/hi';
 import { motion } from 'framer-motion';
+import { PLANS, usd } from '@/data/quoteRules';
 
 const NewHeroSection: React.FC = () => {
 
@@ -62,7 +63,7 @@ const NewHeroSection: React.FC = () => {
                </li>
                <li className="flex items-center gap-2">
                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
-                 Managed Hosting (Starts at $300/mo)
+                 Managed Hosting (Starts at {usd(PLANS.starter.monthly)}/mo)
                </li>
                <li className="flex items-center gap-2">
                  <span className="w-1.5 h-1.5 bg-blue-500 rounded-full"></span>
@@ -71,17 +72,17 @@ const NewHeroSection: React.FC = () => {
              </ul>
 
              <Link
-               href="/book-audit?service=tracking"
+               href="/quote"
                className="mt-auto inline-flex items-center justify-center px-8 py-4 bg-orange-500 text-white font-bold rounded-lg hover:bg-orange-600 transition-colors w-full sm:w-auto shadow-lg hover:shadow-orange-500/25"
              >
-               Fix My Tracking
+               Get a price in 2 minutes
                <HiArrowRight className="ml-2 w-5 h-5" />
              </Link>
              <Link
-               href="/quote"
+               href="/book-audit?service=tracking"
                className="mt-3 inline-flex items-center text-sm font-bold text-blue-600 hover:text-blue-800"
              >
-               Or get a price in 2 minutes
+               Or book a $150 debug session
                <HiArrowRight className="ml-1 w-4 h-4" />
              </Link>
           </motion.div>

@@ -41,7 +41,7 @@ export default function CaseStudiesPage() {
   return (
     <div className="pt-20">
       <JsonLd data={caseStudySchema} />
-      <CaseStudiesSection />
+      <CaseStudiesSection heading="h1" />
     </div>
   );
 }

@@ -2,17 +2,19 @@ import type { Metadata } from 'next';
 import SSTSpecialistLanding from '@/components/landing/SSTSpecialistLanding';
 import JsonLd from '@/components/seo/JsonLd';
 import { SITE_URL } from '@/lib/site';
+import { IMPLEMENTATION_COST, PLANS, usd } from '@/data/quoteRules';
 
 export const metadata: Metadata = {
-  title: 'Server-Side Tagging Specialist for Hire | GTM, Meta CAPI, Google Ads',
-  description: 'Hire a server-side tracking & tagging specialist. GTM server-side, Meta CAPI, Google Ads Enhanced Conversions on Cloud Run. 10 years of enterprise experience.',
+  // absolute: the full title is already at Google's display limit without the brand suffix.
+  title: { absolute: 'Server-Side Tagging Specialist | GTM, Meta CAPI & Google Ads' },
+  description: `Server-side tracking implementation by a senior specialist: server-side GTM, Meta CAPI and Google Ads Enhanced Conversions. Setup from ${usd(PLANS.starter.setupFrom)}, managed from ${usd(PLANS.starter.monthly)}/month.`,
   keywords: 'server-side tagging specialist, server-side tracking specialist, server-side tracking expert, server side tagging implementation, GTM server-side specialist, server-side tracking consultant, hire server-side tagging expert, managed server-side tracking, conversion API specialist, tagging specialist, server-side tagging agency',
   alternates: {
     canonical: '/server-side-tagging-specialist',
   },
   openGraph: {
-    title: 'Server-Side Tagging Specialist for Hire | GTM, Meta CAPI, Google Ads',
-    description: 'Hire a server-side tracking & tagging specialist. GTM server-side, Meta CAPI, Google Ads Enhanced Conversions on Cloud Run. 10 years of enterprise experience.',
+    title: 'Server-Side Tagging Specialist | GTM, Meta CAPI & Google Ads',
+    description: `Server-side tracking implementation by a senior specialist: server-side GTM, Meta CAPI and Google Ads Enhanced Conversions. Setup from ${usd(PLANS.starter.setupFrom)}, managed from ${usd(PLANS.starter.monthly)}/month.`,
     type: 'website',
     url: '/server-side-tagging-specialist',
   },
@@ -58,7 +60,7 @@ export default function SSTSpecialistPage() {
               itemOffered: {
                 '@type': 'Service',
                 name: 'Managed Server-Side Tracking',
-                description: 'Ongoing managed server-side tracking infrastructure with monitoring, maintenance, and optimization starting at $300/month.',
+                description: `Ongoing managed server-side tracking infrastructure with monitoring, maintenance, and optimization starting at ${usd(PLANS.starter.monthly)}/month.`,
               },
             },
           ],
@@ -72,7 +74,7 @@ export default function SSTSpecialistPage() {
             name: 'What does a server-side tagging specialist do?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'A server-side tagging specialist implements and manages server-side tracking infrastructure. This includes deploying GTM server containers on cloud platforms, setting up Conversion APIs for Meta, Google, and TikTok, configuring custom domains for first-party cookies, and bypassing ad blockers to capture 30-40% more conversion data that client-side tracking misses.',
+              text: 'A server-side tagging specialist implements and manages server-side tracking infrastructure. This includes deploying GTM server containers on cloud platforms, setting up Conversion APIs for Meta, Google, and TikTok, configuring custom domains for first-party cookies, and recovering conversion data that client-side tracking misses.',
             },
           },
           {
@@ -88,7 +90,7 @@ export default function SSTSpecialistPage() {
             name: 'How much does server-side tagging implementation cost?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Server-side tagging implementation typically ranges from $4,000 to $15,000 depending on complexity. This includes the server container setup, conversion API integrations, custom domain configuration, and testing. Ongoing managed tracking starts at $300/month for infrastructure hosting and monitoring.',
+              text: IMPLEMENTATION_COST,
             },
           },
           {
@@ -96,7 +98,7 @@ export default function SSTSpecialistPage() {
             name: 'How much more conversion data does server-side tagging capture?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Server-side tagging typically captures 30-40% more conversion data compared to client-side tracking. This is because server-side implementation bypasses ad blockers (used by 30-40% of users), avoids browser ITP restrictions, and uses first-party cookies with extended lifespans of 400+ days instead of 7 days.',
+              text: 'It depends on how much signal your current setup is losing. Google reports Enhanced Conversions recover 5-17% additional conversions, and a 2022 Meta study found 13% lower cost per result for advertisers running the Conversions API alongside the Pixel. First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers.',
             },
           },
           {
@@ -124,7 +126,7 @@ export default function SSTSpecialistPage() {
           '@type': 'SpeakableSpecification',
           cssSelector: ['h1', '[data-speakable]'],
         },
-        description: 'A server-side tagging specialist implements GTM server containers, conversion APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), and managed tracking infrastructure. Server-side tagging recovers 30-40% of conversion data lost to ad blockers and browser restrictions. Implementation typically takes 2-4 weeks and costs $4,000-$15,000 with managed tracking from $300/month.',
+        description: `A server-side tagging specialist implements GTM server containers, conversion APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), and managed tracking infrastructure. First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers. Implementation typically takes 2-4 weeks. Setup starts at ${usd(PLANS.starter.setupFrom)} for a single site, with managed tracking from ${usd(PLANS.starter.monthly)}/month.`,
       },
     ],
   };

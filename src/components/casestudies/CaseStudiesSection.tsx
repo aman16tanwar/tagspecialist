@@ -43,7 +43,8 @@ interface PortfolioProject {
     tools: string[];
 }
 
-const CaseStudiesSection: React.FC = () => {
+// `heading` is h1 on /case-studies, where this section is the page title.
+const CaseStudiesSection: React.FC<{ heading?: 'h1' | 'h2' }> = ({ heading: Heading = 'h2' }) => {
 
     const mainCase: MainCase = {
         client: "Multi-Resort Ski Group",
@@ -74,13 +75,12 @@ const CaseStudiesSection: React.FC = () => {
     const portfolioProjects: PortfolioProject[] = [
         {
             category: "REVENUE TRACKING FIX",
-            title: "Fixed 54% Revenue Tracking Gap for SaaS Platform",
+            title: "Fixed 40% Revenue Tracking Gap for SaaS Platform",
             industry: "SaaS / Subscriptions",
-            problem: "A 54% discrepancy between GA4 ($31K) and actual revenue ($52K via Stripe + RevenueCat). Missing purchase events across subscription and credit plan flows meant the marketing team was optimizing against incomplete data.",
+            problem: "GA4 showed $31K while actual revenue was $52K (Stripe + RevenueCat), so about 40% of revenue was missing. Purchase events weren't firing across subscription and credit plan flows, so the marketing team was optimizing against incomplete data.",
             solution: "Audited the full GTM container, implemented a Stripe-to-dataLayer fix distinguishing purchase types, built new conversion tags for Meta, Google Ads, and TikTok with full QA, then extended with server-side Meta CAPI.",
             highlights: [
-                "$21K in missing conversions recovered",
-                "Tracking accuracy: 54% → 99%",
+                "Tracked revenue before the fix: 60% of actual",
                 "3 ad platforms fixed (Meta, Google, TikTok)",
                 "Complete Notion documentation for handoff"
             ],
@@ -239,9 +239,9 @@ const CaseStudiesSection: React.FC = () => {
             <div className="container mx-auto px-4">
                 {/* Section Header */}
                 <div className="text-center mb-20">
-                    <h2 className="text-4xl md:text-5xl font-extrabold text-navy-900 mb-6">
+                    <Heading className="text-4xl md:text-5xl font-extrabold text-navy-900 mb-6">
                         Real Projects. <span className="text-blue-600">Real Implementation Details.</span>
-                    </h2>
+                    </Heading>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
                         Every project below was delivered hands-on — no outsourcing, no templates, no junior handoff. From revenue tracking fixes to full data pipelines, here&apos;s the work I actually ship.
                     </p>

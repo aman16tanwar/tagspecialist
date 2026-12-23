@@ -63,7 +63,7 @@ const PartnersSection: React.FC = () => {
     const capabilities: Capability[] = [
         { icon: HiLightningBolt, title: "Stop Client Churn", desc: "Fix the attribution gaps that make your ad performance look worse than it actually is." },
         { icon: HiDatabase, title: "No Tech Overhead", desc: "Stop trying to hire a $150K/year engineer. Bring in a senior specialist on-demand for complex builds." },
-        { icon: HiTrendingUp, title: "Scale Your ROAS", desc: "Give your media buyers the 100% accurate data they need to optimize and scale budgets confidently." }
+        { icon: HiTrendingUp, title: "Scale Your ROAS", desc: "Give your media buyers the more complete data they need to optimize and scale budgets confidently." }
     ];
 
     return (

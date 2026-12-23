@@ -11,6 +11,7 @@ import {
   HiTrendingUp,
   HiShieldCheck,
 } from 'react-icons/hi';
+import { PARTNER_DISCOUNT, PLANS, partnerMargin, usd } from '@/data/quoteRules';
 
 interface PartnerTier {
   name: string;
@@ -27,7 +28,7 @@ export default function AgencyPartnerLanding() {
       name: 'Affiliate',
       clients: '1-4 clients',
       discount: '15% off',
-      margin: 'Keep $15-45/client',
+      margin: `Keep ${partnerMargin(PARTNER_DISCOUNT.affiliate)}/client`,
       features: [
         'Partner pricing on all tiers',
         'Co-branded reports',
@@ -40,7 +41,7 @@ export default function AgencyPartnerLanding() {
       name: 'Agency',
       clients: '5-19 clients',
       discount: '25% off',
-      margin: 'Keep $25-75/client',
+      margin: `Keep ${partnerMargin(PARTNER_DISCOUNT.agency)}/client`,
       features: [
         'Everything in Affiliate',
         'White-label dashboard option',
@@ -54,7 +55,7 @@ export default function AgencyPartnerLanding() {
       name: 'Enterprise',
       clients: '20+ clients',
       discount: '35% off',
-      margin: 'Keep $35-105/client',
+      margin: `Keep ${partnerMargin(PARTNER_DISCOUNT.enterprise)}/client`,
       features: [
         'Everything in Agency',
         'Fully white-labeled solution',
@@ -71,7 +72,7 @@ export default function AgencyPartnerLanding() {
     {
       icon: HiCurrencyDollar,
       title: 'Recurring Revenue',
-      desc: 'Earn $15-105 per client per month. Build predictable MRR without doing the technical work.',
+      desc: `Earn ${partnerMargin(PARTNER_DISCOUNT.affiliate, PARTNER_DISCOUNT.enterprise)} per client per month. Build predictable MRR without doing the technical work.`,
     },
     {
       icon: HiTemplate,
@@ -100,14 +101,11 @@ export default function AgencyPartnerLanding() {
     },
   ];
 
-  const calculateEarnings = (clients: number, avgTier: number) => {
-    const margins = [30, 50, 75]; // Starter, Growth, Scale margins at 25% discount
-    const monthly = clients * margins[avgTier];
-    const annual = monthly * 12;
-    return { monthly, annual };
-  };
-
-  const earnings = calculateEarnings(10, 1); // 10 clients, Growth tier avg
+  // Worked example: 10 clients on Growth at the Agency discount.
+  const exampleClients = 10;
+  const growthPrice = PLANS.growth.monthly;
+  const partnerCost = growthPrice * (1 - PARTNER_DISCOUNT.agency);
+  const monthlyProfit = exampleClients * (growthPrice - partnerCost);
 
   return (
     <div className="min-h-screen bg-white">
@@ -126,7 +124,7 @@ export default function AgencyPartnerLanding() {
                 Agency Partner Program
               </span>
               <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight text-white">
-                Add <span className="text-blue-400">$500-2,000/mo</span> to Your Agency Revenue
+                Add <span className="text-blue-400">Server-Side Tracking</span> to Your Agency&apos;s Services
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto">
                 Offer server-side tracking to your clients. I handle the tech, you keep the margin. White-label available.
@@ -189,17 +187,17 @@ export default function AgencyPartnerLanding() {
 
             <div className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 md:p-12 border border-white/20">
               <div className="text-center mb-8">
-                <p className="text-blue-200 mb-2">Example: 10 clients on Growth tier ($250/mo)</p>
-                <p className="text-blue-200 mb-4">Your cost: $187/mo per client (25% partner discount)</p>
+                <p className="text-blue-200 mb-2">Example: {exampleClients} clients on Growth ({usd(growthPrice)}/mo)</p>
+                <p className="text-blue-200 mb-4">Your cost: {usd(partnerCost)}/mo per client (25% partner discount)</p>
               </div>
 
               <div className="grid md:grid-cols-3 gap-6 mb-8">
                 <div className="bg-white/10 rounded-xl p-6 text-center">
-                  <div className="text-4xl font-black text-blue-400 mb-2">${earnings.monthly}</div>
+                  <div className="text-4xl font-black text-blue-400 mb-2">{usd(monthlyProfit)}</div>
                   <div className="text-sm text-blue-200">Monthly Profit</div>
                 </div>
                 <div className="bg-white/10 rounded-xl p-6 text-center">
-                  <div className="text-4xl font-black text-blue-400 mb-2">${earnings.annual.toLocaleString()}</div>
+                  <div className="text-4xl font-black text-blue-400 mb-2">{usd(monthlyProfit * 12)}</div>
                   <div className="text-sm text-blue-200">Annual Profit</div>
                 </div>
                 <div className="bg-white/10 rounded-xl p-6 text-center">

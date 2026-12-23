@@ -3,7 +3,6 @@
 import { motion } from 'framer-motion';
 import {
   HiCheck,
-  HiArrowRight,
   HiShieldCheck,
   HiServer,
   HiCog,
@@ -15,6 +14,8 @@ import {
 import Link from 'next/link';
 import { useState } from 'react';
 import TestimonialsSection from '@/components/testimonials/TestimonialsSection';
+import QuoteCtas from '@/components/cta/QuoteCtas';
+import { BILLING_TERMS, IMPLEMENTATION_COST, OWN_CLOUD_BUILD, PLANS, SCOPING_FEE, monthlyPrice, usd } from '@/data/quoteRules';
 
 interface FAQ {
   q: string;
@@ -73,7 +74,7 @@ export default function SSTSpecialistLanding() {
       icon: HiShieldCheck,
       title: 'Managed Server-Side Tracking',
       description:
-        'Ongoing monitoring, maintenance, and optimization of your server-side tracking infrastructure. Starting at $300/mo — I handle everything so you can focus on growth.',
+        `Ongoing monitoring, maintenance, and optimization of your server-side tracking infrastructure. Starting at ${usd(PLANS.starter.monthly)}/mo — I handle everything so you can focus on growth.`,
       deliverables: [
         'Infrastructure monitoring & uptime',
         'Tag & event maintenance',
@@ -101,9 +102,9 @@ export default function SSTSpecialistLanding() {
         'No account managers, no middlemen. You work directly with the engineer building and maintaining your server-side setup.',
     },
     {
-      title: '30-40% More Data Captured',
+      title: 'More Complete Conversion Data',
       description:
-        'Server-side tagging bypasses ad blockers and ITP restrictions, recovering conversion data that client-side tracking simply cannot see.',
+        'First-party, server-side delivery reduces the data lost to browser restrictions and some ad blockers.',
     },
     {
       title: 'ROI-First Approach',
@@ -147,15 +148,15 @@ export default function SSTSpecialistLanding() {
   const faqs: FAQ[] = [
     {
       q: 'What does a server-side tagging specialist do?',
-      a: 'A server-side tagging specialist designs, implements, and maintains server-side tracking infrastructure that processes analytics and advertising tags on a cloud server instead of in the visitor\'s browser. This includes deploying server-side GTM containers on Google Cloud Run, configuring first-party cookie domains, integrating conversion APIs for platforms like Meta, Google Ads, and TikTok, and ensuring event deduplication between client-side and server-side streams. As a server-side tagging specialist, I go beyond basic setup — I architect measurement systems that recover the 30-40% of conversion data lost to ad blockers and browser privacy restrictions.',
+      a: 'A server-side tagging specialist designs, implements, and maintains server-side tracking infrastructure that processes analytics and advertising tags on a cloud server instead of in the visitor\'s browser. This includes deploying server-side GTM containers on Google Cloud Run, configuring first-party cookie domains, integrating conversion APIs for platforms like Meta, Google Ads, and TikTok, and ensuring event deduplication between client-side and server-side streams. As a server-side tagging specialist, I go beyond basic setup — I architect measurement systems that recover conversion data lost to ad blockers and browser privacy restrictions.',
     },
     {
       q: 'Is a server-side tracking specialist the same as a server-side tagging specialist?',
-      a: 'Yes — "server-side tracking specialist" and "server-side tagging specialist" describe the same role with different terminology. Both implement server-side tag management (typically Google Tag Manager Server-Side on Cloud Run), conversion API integrations (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), first-party cookie configuration, and ad blocker bypass. Marketing teams often say "server-side tracking specialist" while engineering teams say "server-side tagging specialist," but the deliverables are identical: capture 30-40% more conversions and feed cleaner data to your ad platforms.',
+      a: 'Yes — "server-side tracking specialist" and "server-side tagging specialist" describe the same role with different terminology. Both implement server-side tag management (typically Google Tag Manager Server-Side on Cloud Run), conversion API integrations (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), first-party cookie configuration, and ad blocker bypass. Marketing teams often say "server-side tracking specialist" while engineering teams say "server-side tagging specialist," but the deliverables are identical: capture more conversions and feed cleaner data to your ad platforms.',
     },
     {
       q: 'How much does server-side tagging implementation cost?',
-      a: 'Server-side tagging implementation typically ranges from $4,000 to $15,000 depending on scope. A basic server-side GTM setup with one or two conversion APIs starts around $4,000-$8,000. A full implementation with multiple CAPI integrations (Meta, Google Ads, TikTok, Pinterest), custom domain, first-party cookies, and parallel tracking validation runs $8,000-$15,000. Ongoing managed server-side tracking starts at $300/month. Cloud hosting on Google Cloud Run typically costs $30-$100/month depending on traffic. Larger projects are scoped after a 1-hour paid debug session ($150).',
+      a: `${IMPLEMENTATION_COST} If you want it built in your own Google Cloud account, those projects typically run ${OWN_CLOUD_BUILD}, quoted after a ${usd(SCOPING_FEE)} session that is credited toward the work.`,
     },
     {
       q: 'How much more data will server-side tagging capture?',
@@ -195,28 +196,13 @@ export default function SSTSpecialistLanding() {
               Server-Side Tracking Expert
             </p>
             <h1 className="text-white text-[32px] lg:text-[52px] leading-[1.1] tracking-tight mb-6">
-              Server-Side Tagging Specialist:{' '}
-              <span className="text-orange-400">Expert Implementation for Better Data & Higher ROAS</span>
+              Hire a <span className="text-orange-400">Server-Side Tagging Specialist</span>
             </h1>
             <p className="text-gray-300 text-lg lg:text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
-              Ad blockers and browser restrictions are silently killing 30-40% of your conversion data. I recover that
-              lost signal — so your ad platforms optimize on complete, accurate data.
+              Server-side tracking implementation for Google Ads, Meta and GA4. I set it up on your own subdomain, test it
+              against real orders or leads, and keep it running, so your ad platforms optimize on more complete data.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=tracking"
-                className="btn-primary text-center inline-flex items-center justify-center gap-2 group"
-              >
-                Book a $150 Debug Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/case-studies"
-                className="bg-white/10 text-white border-2 border-white/20 px-7 py-3.5 rounded-md font-heading font-semibold transition-all hover:bg-white/20 text-center"
-              >
-                See the Results
-              </Link>
-            </div>
+            <QuoteCtas more={{ href: '/case-studies', label: 'See past projects' }} />
 
             {/* Trust Signals */}
             <div className="flex flex-wrap gap-6 justify-center mt-12 text-gray-400 text-sm">
@@ -246,10 +232,9 @@ export default function SSTSpecialistLanding() {
               implements and manages server-side tracking infrastructure that routes data through your own server instead of
               relying on browser-based scripts. This includes deploying GTM server containers on Google Cloud Run, integrating
               conversion APIs (Meta CAPI, Google Ads Enhanced Conversions, TikTok Events API), configuring custom domains for
-              first-party cookies, and bypassing ad blockers. As of 2026, server-side tracking typically recovers
-              <strong> 30-40% of conversion data</strong> lost to ad blockers and browser restrictions like ITP. Implementation
-              takes <strong>2-4 weeks</strong> and costs between <strong>$4,000 and $15,000</strong>, with ongoing managed
-              tracking available from <strong>$300/month</strong>.
+              first-party cookies, and
+              deduplicating events. It reduces the data lost to browser restrictions like ITP and some ad blockers.
+              Implementation takes <strong>2-4 weeks</strong>. {IMPLEMENTATION_COST}
             </p>
           </div>
         </div>
@@ -265,7 +250,7 @@ export default function SSTSpecialistLanding() {
             variants={fadeIn}
             className="text-center mb-16"
           >
-            <h2>Server-Side Tracking Services</h2>
+            <h2>Server-Side Tracking Implementation Services</h2>
             <p className="text-gray-600 text-lg mt-4 max-w-2xl mx-auto">
               End-to-end server-side tracking — from initial deployment to ongoing managed infrastructure.
             </p>
@@ -337,6 +322,62 @@ export default function SSTSpecialistLanding() {
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Case study */}
+      <section className="section-padding bg-white">
+        <div className="content-container max-w-4xl">
+          <p className="text-blue-600 font-heading font-semibold text-sm uppercase tracking-wider mb-3">Case study</p>
+          <h2>Server-Side Meta CAPI for SaaS Subscription Platform</h2>
+          <p className="text-gray-600 text-lg mt-4 leading-relaxed">
+            After fixing a revenue tracking gap, the client needed server-side tracking to recover conversion signals lost
+            to ad blockers and iOS privacy restrictions. I built the full server-side Meta CAPI implementation on Cloud
+            Run, with Stripe webhooks, event deduplication and first-party GTM hosting on a custom subdomain.
+          </p>
+          <ul className="grid sm:grid-cols-2 gap-3 mt-6">
+            {[
+              'Cloud Run server-side infrastructure deployed',
+              'Stripe webhook → Meta CAPI pipeline',
+              'Client-side and server-side event deduplication',
+              'First-party subdomain for tracking requests',
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-gray-700">
+                <HiCheck className="w-5 h-5 text-green-500 flex-shrink-0 mt-0.5" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Link href="/case-studies" className="inline-block mt-6 text-blue-600 font-semibold hover:underline">
+            Read more server-side tracking case studies →
+          </Link>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" className="section-padding bg-gray-50">
+        <div className="content-container">
+          <div className="text-center mb-12">
+            <h2>What Server-Side Tracking Implementation Costs</h2>
+            <p className="text-gray-600 text-lg mt-4 max-w-2xl mx-auto">{IMPLEMENTATION_COST}</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+            {Object.values(PLANS).map((plan) => (
+              <div key={plan.id} className="bg-white border border-gray-200 rounded-xl p-8 flex flex-col">
+                <h3 className="text-xl mb-2">{plan.name}</h3>
+                <p className="text-3xl font-heading font-bold text-navy-900">
+                  {monthlyPrice(plan)}
+                  <span className="text-base font-normal text-gray-500">/month</span>
+                </p>
+                <p className="text-sm text-gray-500 mt-1 mb-4">One-time setup from {usd(plan.setupFrom)}</p>
+                <p className="text-gray-600 mb-6">{plan.blurb}</p>
+                <Link href="/quote" className="mt-auto text-blue-600 font-semibold hover:underline">
+                  Get a price →
+                </Link>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-gray-500 text-sm mt-6">{BILLING_TERMS}</p>
         </div>
       </section>
 
@@ -416,11 +457,10 @@ export default function SSTSpecialistLanding() {
                     <HiChevronDown className="w-5 h-5 text-gray-500 flex-shrink-0" />
                   )}
                 </button>
-                {activeFaq === i && (
-                  <div className="px-6 pb-5">
-                    <p className="text-gray-600 leading-relaxed">{faq.a}</p>
-                  </div>
-                )}
+                {/* Always in the HTML so search engines can read the answers; hidden until opened. */}
+                <div className={activeFaq === i ? 'px-6 pb-5' : 'hidden'}>
+                  <p className="text-gray-600 leading-relaxed">{faq.a}</p>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -436,26 +476,12 @@ export default function SSTSpecialistLanding() {
             viewport={{ once: true }}
             variants={fadeIn}
           >
-            <h2 className="text-white mb-4">Stop Losing 30-40% of Your Conversion Data</h2>
+            <h2 className="text-white mb-4">Get a Price for Your Server-Side Setup</h2>
             <p className="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">
-              Book a 1-hour Tracking Debug Session ($150 USD). Bring your broken GTM, sGTM or GA4 setup, we debug it
-              live, and you leave with it working or with a clear plan for what&apos;s left. The $150 is credited toward your project if you go ahead.
+              Five questions, no email needed to see the price. Rather have me look first? Book a 1-hour debug session and the
+              fee is credited toward your project if you go ahead.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href="/book-audit?service=tracking"
-                className="bg-orange-500 text-white px-8 py-4 rounded-md font-heading font-semibold hover:bg-orange-600 transition-all shadow-lg inline-flex items-center justify-center gap-2 group"
-              >
-                Book a $150 Debug Session
-                <HiArrowRight className="group-hover:translate-x-1 transition-transform" />
-              </Link>
-              <Link
-                href="/services"
-                className="bg-white/10 text-white border-2 border-white/20 px-8 py-4 rounded-md font-heading font-semibold hover:bg-white/20 transition-all text-center"
-              >
-                View All Services
-              </Link>
-            </div>
+            <QuoteCtas more={{ href: '/services', label: 'View all services' }} />
           </motion.div>
         </div>
       </section>
