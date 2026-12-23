@@ -73,6 +73,21 @@ export default function QuoteConfigurator() {
     setReady(true);
   }, []);
 
+  // Called only once Web3Forms has accepted the lead. One conversion per visit, even if the
+  // visitor starts over and sends again. No personal data: never add email, website or message.
+  const leadTracked = useRef(false);
+  const trackLead = () => {
+    if (leadTracked.current) return;
+    leadTracked.current = true;
+    track('quote_lead_submit', {
+      plan: quote.plan.id,
+      monthly_price: quote.monthly,
+      currency: 'USD',
+      ad_spend_range: answers.adSpend,
+      site_type: answers.siteType,
+    });
+  };
+
   const goTo = (next: number) => {
     clearTimeout(advanceTimer.current);
     setIdx(next);
@@ -212,6 +227,7 @@ export default function QuoteConfigurator() {
                     quote={quote}
                     calUrl={calUrl}
                     summary={summary}
+                    onLeadAccepted={trackLead}
                     onBack={() => goTo(visible.length - 1)}
                     onRestart={() => {
                       setAnswers({});
@@ -323,12 +339,14 @@ function Result({
   quote,
   calUrl,
   summary,
+  onLeadAccepted,
   onBack,
   onRestart,
 }: {
   quote: Quote;
   calUrl: string;
   summary: string;
+  onLeadAccepted: () => void;
   onBack: () => void;
   onRestart: () => void;
 }) {
@@ -392,7 +410,7 @@ function Result({
         </a>
       </div>
 
-      <QuoteLeadForm summary={summary} quote={quote} />
+      <QuoteLeadForm summary={summary} onAccepted={onLeadAccepted} />
 
       {/* Details, folded away */}
       <div className="mt-4">
@@ -445,7 +463,7 @@ function Result({
 
 // For visitors who are not ready to pay for a session. The price is already on screen;
 // this only asks for an email so the quote can be followed up.
-function QuoteLeadForm({ summary, quote }: { summary: string; quote: Quote }) {
+function QuoteLeadForm({ summary, onAccepted }: { summary: string; onAccepted: () => void }) {
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [botcheck, setBotcheck] = useState('');
@@ -463,13 +481,7 @@ function QuoteLeadForm({ summary, quote }: { summary: string; quote: Quote }) {
         botcheck,
       });
       setStatus('sent');
-      // Only after the lead is accepted. Never add the email or website: no personal data in analytics.
-      track('quote_lead_submit', {
-        quote_plan: quote.plan.id,
-        quote_setup_min: quote.setupMin,
-        quote_setup_max: quote.setupMax,
-        quote_monthly: quote.monthly,
-      });
+      onAccepted();
     } catch (error) {
       console.error('Quote lead failed:', error);
       setStatus('error');

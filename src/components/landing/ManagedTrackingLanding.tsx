@@ -14,6 +14,7 @@ import {
   HiChevronUp
 } from 'react-icons/hi';
 import Link from 'next/link';
+import { UPTIME_SLA } from '@/lib/site';
 import QuoteCtas from '@/components/cta/QuoteCtas';
 import { BIGQUERY_MONTHLY, BILLING_TERMS, META_CAPI_CPR_REDUCTION, OWN_CLOUD_BUILD, PLANS, monthlyPrice, usd } from '@/data/quoteRules';
 
@@ -123,7 +124,7 @@ export default function ManagedTrackingLanding() {
     },
     {
       q: 'What happens if tracking breaks?',
-      a: 'Automated monitoring runs 24/7 and catches issues before you do. The 99.5% uptime SLA means your data keeps flowing. If something does break, I fix it at no extra cost.',
+      a: `Automated monitoring runs 24/7 and catches issues before you do. The ${UPTIME_SLA} uptime SLA means your data keeps flowing. If something does break, I fix it at no extra cost.`,
     },
     {
       q: 'Can I cancel anytime?',

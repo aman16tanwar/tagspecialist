@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { UPTIME_SLA } from '@/lib/site';
 import { HiArrowLeft, HiClipboardCheck, HiClock, HiSupport, HiExclamation } from 'react-icons/hi';
 
 const ServiceLevelAgreement = () => {
@@ -71,6 +72,16 @@ const ServiceLevelAgreement = () => {
                       </tbody>
                   </table>
               </div>
+            </section>
+
+            <section className="mb-10">
+              <h2 className="text-2xl font-bold text-navy-900 mb-4 flex items-center">
+                  <HiClipboardCheck className="w-6 h-6 text-green-600 mr-3" />
+                  Uptime
+              </h2>
+              <p className="text-gray-700">
+                  <strong>{UPTIME_SLA} monthly uptime</strong> for managed services. Scheduled maintenance and outages caused by third-party providers do not count as downtime.
+              </p>
             </section>
 
             <section className="mb-10">

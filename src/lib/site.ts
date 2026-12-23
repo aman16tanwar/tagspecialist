@@ -16,3 +16,6 @@
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://tagspecialist.io'
 ).replace(/\/$/, '');
+
+/** Monthly uptime commitment for managed tracking. Used in the Terms, the SLA and FAQs. */
+export const UPTIME_SLA = '99.5%';

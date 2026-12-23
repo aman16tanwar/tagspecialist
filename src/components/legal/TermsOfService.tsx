@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { UPTIME_SLA } from '@/lib/site';
 import { HiArrowLeft, HiDocumentText, HiCheckCircle } from 'react-icons/hi';
 
 const TermsOfService = () => {
@@ -122,7 +123,7 @@ const TermsOfService = () => {
                 <div className="flex items-start">
                   <HiCheckCircle className="w-5 h-5 text-green-600 mr-2 mt-0.5" />
                   <span className="text-gray-700">
-                    <strong className="text-navy-900">Uptime:</strong> 99.9% uptime for managed services (excluding scheduled maintenance)
+                    <strong className="text-navy-900">Uptime:</strong> {UPTIME_SLA} monthly uptime for managed services (excluding scheduled maintenance and third-party outages)
                   </span>
                 </div>
                 <div className="flex items-start">
