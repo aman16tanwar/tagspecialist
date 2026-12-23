@@ -392,7 +392,7 @@ function Result({
         </a>
       </div>
 
-      <QuoteLeadForm summary={summary} />
+      <QuoteLeadForm summary={summary} quote={quote} />
 
       {/* Details, folded away */}
       <div className="mt-4">
@@ -445,7 +445,7 @@ function Result({
 
 // For visitors who are not ready to pay for a session. The price is already on screen;
 // this only asks for an email so the quote can be followed up.
-function QuoteLeadForm({ summary }: { summary: string }) {
+function QuoteLeadForm({ summary, quote }: { summary: string; quote: Quote }) {
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
   const [botcheck, setBotcheck] = useState('');
@@ -463,6 +463,13 @@ function QuoteLeadForm({ summary }: { summary: string }) {
         botcheck,
       });
       setStatus('sent');
+      // Only after the lead is accepted. Never add the email or website: no personal data in analytics.
+      track('quote_lead_submit', {
+        quote_plan: quote.plan.id,
+        quote_setup_min: quote.setupMin,
+        quote_setup_max: quote.setupMax,
+        quote_monthly: quote.monthly,
+      });
     } catch (error) {
       console.error('Quote lead failed:', error);
       setStatus('error');
